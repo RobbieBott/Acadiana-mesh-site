@@ -333,27 +333,47 @@
 
   // ── claim a repeater ─────────────────────────────────────────
   function claimFormHtml(r) {
+    var a = account(), u = a && a.record;
     return '<form class="rd-claim" id="rd-claim" hidden novalidate>' +
-      '<p class="rd-muted">Tell us who you are. An admin checks every claim and emails you when you can sign in and edit <strong>' + esc(r.name) + '</strong>. Your email is never shown publicly.</p>' +
-      '<div class="rd-claim-grid">' +
-      '<label><span>Your name <em>*</em></span><input name="name" maxlength="100" autocomplete="name" required></label>' +
-      '<label><span>Email <em>*</em></span><input name="email" type="email" autocomplete="email" required></label>' +
-      '<label><span>Callsign</span><input name="callsign" maxlength="20" autocomplete="off" class="rd-upper"></label>' +
-      '</div>' +
+      (u
+        ? '<p class="rd-muted">You’re signed in as <strong>' + esc(u.name || u.email) + '</strong> (' + esc(u.email) + '). An admin checks every claim; once it’s approved, <strong>' + esc(r.name) + '</strong> shows up under your repeaters on the manage page.</p>' +
+          '<input type="hidden" name="name" value="' + esc(u.name || u.email) + '"><input type="hidden" name="email" value="' + esc(u.email) + '">' +
+          (u.callsign ? '<input type="hidden" name="callsign" value="' + esc(u.callsign) + '">'
+            : '<div class="rd-claim-grid"><label><span>Callsign</span><input name="callsign" maxlength="20" autocomplete="off" class="rd-upper"></label></div>')
+        : '<p class="rd-muted">Tell us who you are. An admin checks every claim and emails you when you can sign in and edit <strong>' + esc(r.name) + '</strong>. Your email is never shown publicly. Already have an account? <a href="' + esc(MANAGE) + '">Sign in</a> first and we’ll use it.</p>' +
+          '<div class="rd-claim-grid">' +
+          '<label><span>Your name <em>*</em></span><input name="name" maxlength="100" autocomplete="name" required></label>' +
+          '<label><span>Email <em>*</em></span><input name="email" type="email" autocomplete="email" required></label>' +
+          '<label><span>Callsign</span><input name="callsign" maxlength="20" autocomplete="off" class="rd-upper"></label>' +
+          '</div>') +
       '<label><span>How do you know it’s yours?</span><textarea name="note" rows="2" maxlength="1000" placeholder="e.g. It’s on my house in Rayne, I built it in March"></textarea></label>' +
       '<label class="rd-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>' +
       '<div class="rd-claim-actions"><button type="button" class="rd-linkbtn" data-claim-cancel>Cancel</button><button type="submit" class="rd-btn">Send claim</button></div>' +
       '<p class="rd-claim-msg" aria-live="polite"></p>' +
       '</form>';
   }
+  // signed-in requests carry the account so the server uses its name and email
+  function authHeaders() {
+    var h = { 'Content-Type': 'application/json' }, a = account();
+    if (a) h.Authorization = a.token;
+    return h;
+  }
+  // focus the first field the person actually has to fill in
+  function firstField(form) {
+    return [].slice.call(form.querySelectorAll('input:not([type=hidden]):not([tabindex="-1"]), textarea')).filter(function (el) { return !el.closest('[hidden]'); })[0];
+  }
   // ── message the owner (relayed by the server; the owner's address stays private) ──
   function msgFormHtml(r) {
+    var a = account(), u = a && a.record;
     return '<form class="rd-claim" id="rd-msg" hidden novalidate>' +
-      '<p class="rd-muted">We’ll email your message to the owner of <strong>' + esc(r.name) + '</strong>. They can reply to you directly. Their email address isn’t shown here.</p>' +
-      '<div class="rd-claim-grid">' +
-      '<label><span>Your name <em>*</em></span><input name="name" maxlength="100" autocomplete="name" required></label>' +
-      '<label><span>Your email <em>*</em></span><input name="email" type="email" autocomplete="email" required></label>' +
-      '</div>' +
+      '<p class="rd-muted">We’ll email your message to the owner of <strong>' + esc(r.name) + '</strong>. They can reply to you directly. Their email address isn’t shown here.' +
+      (u ? ' Sending as <strong>' + esc(u.name || u.email) + '</strong> (' + esc(u.email) + ').' : '') + '</p>' +
+      (u
+        ? '<input type="hidden" name="name" value="' + esc(u.name || u.email) + '"><input type="hidden" name="email" value="' + esc(u.email) + '">'
+        : '<div class="rd-claim-grid">' +
+          '<label><span>Your name <em>*</em></span><input name="name" maxlength="100" autocomplete="name" required></label>' +
+          '<label><span>Your email <em>*</em></span><input name="email" type="email" autocomplete="email" required></label>' +
+          '</div>') +
       '<label><span>Message <em>*</em></span><textarea name="message" rows="4" maxlength="2000" required></textarea></label>' +
       '<label class="rd-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>' +
       '<div class="rd-claim-actions"><button type="button" class="rd-linkbtn" data-msg-cancel>Cancel</button><button type="submit" class="rd-btn">Send message</button></div>' +
@@ -366,7 +386,7 @@
     form.hidden = !open;
     var c = form.parentNode.querySelector(cta); if (c) c.hidden = open;
     claimOpen = open || !!document.querySelector('#rd-claim:not([hidden]), #rd-msg:not([hidden])');
-    if (open) form.name.focus();
+    if (open) { var f1 = firstField(form); if (f1) f1.focus(); }
   }
   $('rd-d-body').addEventListener('click', function (e) {
     if (e.target.closest('[data-msg]')) toggleForm('rd-msg', '.rd-msg-cta', true);
@@ -379,11 +399,11 @@
     var msg = form.querySelector('.rd-claim-msg'), btn = form.querySelector('button[type=submit]');
     var say = function (t, bad) { msg.textContent = t; msg.className = 'rd-claim-msg ' + (bad ? 'bad' : 'ok'); };
     var data = { repeater: current.id, name: form.name.value.trim(), email: form.email.value.trim(), message: form.message.value.trim(), website: form.website.value };
-    if (!data.name) { say('Please enter your name.', true); form.name.focus(); return; }
-    if (!/^\S+@\S+\.\S+$/.test(data.email)) { say('Please enter a valid email so they can reply.', true); form.email.focus(); return; }
+    if (!data.name) { say('Please enter your name.', true); if (form.name.type !== 'hidden') form.name.focus(); return; }
+    if (!/^\S+@\S+\.\S+$/.test(data.email)) { say('Please enter a valid email so they can reply.', true); if (form.email.type !== 'hidden') form.email.focus(); return; }
     if (data.message.length < 10) { say('Please write a little more.', true); form.message.focus(); return; }
     btn.disabled = true;
-    fetch(API + '/api/directory/message', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+    fetch(API + '/api/directory/message', { method: 'POST', headers: authHeaders(), body: JSON.stringify(data) })
       .then(function (res) {
         if (res.ok) {
           claimOpen = !!document.querySelector('#rd-claim:not([hidden])');
@@ -405,7 +425,7 @@
     if (e.target.closest('[data-claim]')) {
       claimOpen = true; form.hidden = false;
       var cta = form.parentNode.querySelector('.rd-claim-cta'); if (cta) cta.hidden = true;
-      form.name.focus();
+      var f1 = firstField(form); if (f1) f1.focus();
     } else if (e.target.closest('[data-claim-cancel]')) {
       claimOpen = false; form.hidden = true;
       var cta2 = form.parentNode.querySelector('.rd-claim-cta'); if (cta2) cta2.hidden = false;
@@ -422,7 +442,7 @@
     if (!data.name) { say('Please enter your name.', true); form.name.focus(); return; }
     if (!/^\S+@\S+\.\S+$/.test(data.email)) { say('Please enter a valid email.', true); form.email.focus(); return; }
     btn.disabled = true;
-    fetch(API + '/api/collections/claims/records', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+    fetch(API + '/api/collections/claims/records', { method: 'POST', headers: authHeaders(), body: JSON.stringify(data) })
       .then(function (res) {
         if (res.ok) {
           claimOpen = false;

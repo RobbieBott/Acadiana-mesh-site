@@ -12,8 +12,10 @@ routerAdd("POST", "/api/directory/message", (e) => {
 
   if (body.website) return e.json(200, { sent: true });   // honeypot
 
-  const name = clean(body.name, 100);
-  const email = clean(body.email, 200).toLowerCase();
+  // signed in: send as the account, whatever the form said
+  const signedIn = e.auth && e.auth.collection().name === "users";
+  const name = signedIn ? clean(e.auth.getString("name") || e.auth.email(), 100) : clean(body.name, 100);
+  const email = signedIn ? e.auth.email().toLowerCase() : clean(body.email, 200).toLowerCase();
   const message = String(body.message == null ? "" : body.message).trim().slice(0, 2000);
   if (!name) return e.json(400, { message: "Please enter your name." });
   if (!/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[a-z]{2,}$/i.test(email)) return e.json(400, { message: "Please enter a valid email address." });
