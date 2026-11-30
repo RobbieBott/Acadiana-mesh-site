@@ -8,6 +8,17 @@ onRecordCreate((e) => {
   e.next();
 }, "claims");
 
+// Signed in? The claim is filed under the account's own name and email, so it
+// can't be made in someone else's name and the person doesn't retype them.
+onRecordCreateRequest((e) => {
+  if (e.auth && e.auth.collection().name === "users") {
+    e.record.set("name", e.auth.getString("name") || e.auth.email());
+    e.record.set("email", e.auth.email().toLowerCase());
+    if (e.auth.getString("callsign")) e.record.set("callsign", e.auth.getString("callsign").toUpperCase());
+  }
+  e.next();
+}, "claims");
+
 onRecordAfterCreateSuccess((e) => {
   try { require(`${__hooks}/claims.js`).notifyAdmins(e.app, e.record); } catch (err) { console.log("[claims] " + err); }
   e.next();
