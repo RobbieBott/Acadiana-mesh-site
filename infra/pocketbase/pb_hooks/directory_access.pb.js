@@ -16,6 +16,11 @@ onRecordCreateRequest((e) => {
     e.record.set("role", "user");
     e.record.set("staff_overrides", {});
     e.record.setVerified(false);
+    // The inviter must not know the new account's password: the person sets
+    // their own from the invite email (or signs in with an emailed code).
+    const pw = $security.randomString(48);
+    e.record.setPassword(pw);
+    e.record.set("passwordConfirm", pw);
   }
   e.next();
 }, "users");
