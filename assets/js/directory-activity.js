@@ -108,7 +108,7 @@ window.createDirectoryActivity = function (pb, $, canView, isOwner) {
         (send === previewItems.length ? 'Each would get an email.'
           : (send ? send + ' would get an email. ' : 'None would be emailed right now. ') +
             '“Already flagged” means this outage was already recorded, so its owners won’t get another email until the device is heard again and goes quiet for another 24 hours.')
-      : 'No devices with a signed-up owner are overdue right now, so nobody would be emailed.';
+      : 'No devices with a manager or owner email are overdue right now, so nobody would be emailed.';
     var body = $('rm-status-body');
     body.replaceChildren();
     previewItems.forEach(function (item, index) {
@@ -125,7 +125,8 @@ window.createDirectoryActivity = function (pb, $, canView, isOwner) {
       var who = document.createElement('td');
       item.recipients.forEach(function (p) {
         var line = text('div', p.name + (p.callsign ? ' · ' + p.callsign.toUpperCase() : ''));
-        line.appendChild(text('div', p.email, 'rm-sub'));
+        line.appendChild(text('div', p.email + (p.listed ? ' · listed contact' : ''), 'rm-sub'));
+        if (p.listed) line.title = 'Contact email on the repeater listing (not a directory account)';
         who.appendChild(line);
       });
       var state = document.createElement('td');

@@ -48,9 +48,23 @@ function offlineNotice(device, last) {
     subject: label + " not heard for 24 hours: " + device.name.replace(/[\u0000-\u001f\u007f]/g, " ").slice(0, 108),
     message: device.name + " has not reported " + (device.type === "observer" ? "its status" : "activity") +
       " to the Acadiana Mesh analyzer for at least 24 hours.\n\nLast report: " +
-      new Date(last).toISOString().replace("T", " ").slice(0, 16) + " UTC.\n\nPlease check the device when you can.",
+      new Date(last).toISOString().replace("T", " ").slice(0, 16) + " UTC.\n\nPlease check the device when you can.\n\n" +
+      "You're getting this because you're listed as this device's owner or a manager in the Acadiana Mesh directory. " +
+      "To stop these alerts, email info@acadianamesh.com.",
     template: "offline"
   };
+}
+
+// Verified managers plus the repeater's listed owner email, one entry per address
+function recipients(device, owners) {
+  const seen = new Set();
+  const people = [];
+  for (const person of device.managers.map((id) => owners.get(id)).concat(device.owner ? [device.owner] : [])) {
+    if (!person || !person.email || seen.has(person.email)) continue;
+    seen.add(person.email);
+    people.push(person);
+  }
+  return people;
 }
 
 function check(app, options = {}) {
@@ -66,7 +80,7 @@ function check(app, options = {}) {
     throw error;
   }
   const collection = app.findCollectionByNameOrId(STATE);
-  const list = mail.devices(app);
+  const list = mail.devices(app, { listed: true });
   const owners = mail.verifiedOwners(app, list);
   const events = [];
   let sending = false;
@@ -88,11 +102,10 @@ function check(app, options = {}) {
       const paused = Date.parse(record.getString("offline_pause_until")) > now;
       const inactive = device.type === "repeater" &&
         ["Maintenance", "Retired", "Built Waiting For Install"].includes(record.getString("status"));
-      const emails = Array.from(new Set(device.managers.map((id) => owners.get(id)?.email).filter(Boolean)));
+      const people = recipients(device, owners);
+      const emails = people.map((person) => person.email);
       const overdue = now - last >= 24 * HOUR && !paused && !inactive && emails.length;
       if (preview && overdue) {
-        const seen = new Set();
-        const people = device.managers.map((id) => owners.get(id)).filter((o) => o && !seen.has(o.email) && seen.add(o.email));
         events.push({ device, last, count: emails.length, alreadyRecorded: notified, recipients: people });
         continue;
       }
