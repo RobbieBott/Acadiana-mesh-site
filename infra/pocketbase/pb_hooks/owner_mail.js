@@ -72,7 +72,9 @@ function permissionList(app) {
   })).sort((a,b) => Number(b.owner) - Number(a.owner) || a.name.localeCompare(b.name));
 }
 
-function devices(app) {
+// options.listed: also keep repeaters that have no managers but list an owner
+// contact email (used by offline alerts, which email managers and the listed owner).
+function devices(app, options = {}) {
   return [["repeater", "repeaters"], ["observer", "managed_observers"]].flatMap(([type, collection]) =>
     app.findAllRecords(collection).map((record) => ({
       id: type + ":" + record.id,
@@ -80,8 +82,14 @@ function devices(app) {
       record,
       name: record.getString(type === "repeater" ? "name" : "display_name") ||
         record.getString("observer_name") || record.id,
-      managers: record.getStringSlice("managers")
-    })).filter((device) => device.managers.length > 0)
+      managers: record.getStringSlice("managers"),
+      owner: type === "repeater" && record.getString("contact_email").trim() ? {
+        name: record.getString("owner_name").trim() || "Listed owner",
+        callsign: record.getString("owner_callsign").trim(),
+        email: record.getString("contact_email").trim().toLowerCase(),
+        listed: true
+      } : null
+    })).filter((device) => device.managers.length > 0 || (options.listed && device.owner))
   ).sort((a, b) => a.name.localeCompare(b.name));
 }
 
