@@ -1445,14 +1445,15 @@
     var describe = function (c) {
       return '<dl class="rm-ce-dl">' +
         '<div class="rd-kv"><dt>' + (c.kind === 'observer' ? 'Observer' : 'Repeater') + '</dt><dd><strong>' + esc(c.target || '—') + '</strong></dd></div>' +
-        '<div class="rd-kv"><dt>Person</dt><dd>' + esc(c.name) + (c.callsign ? ' · ' + esc(c.callsign) : '') + '<div class="rm-sub">' + esc(c.email) + '</div></dd></div>' +
+        '<div class="rd-kv"><dt>Person</dt><dd>' + esc(c.name) + (c.callsign ? ' · ' + esc(c.callsign) : '') + (c.email ? '<div class="rm-sub">' + esc(c.email) + '</div>' : '') + '</dd></div>' +
+        (c.managers && c.managers.length ? '<div class="rd-kv"><dt>Managed by</dt><dd>' + esc(c.managers.join(', ')) + '</dd></div>' : '') +
         (c.note ? '<div class="rd-kv"><dt>Their note</dt><dd>“' + esc(c.note) + '”</dd></div>' : '') +
         '<div class="rd-kv"><dt>Sent</dt><dd>' + esc(fmtDate(c.created)) + '</dd></div></dl>';
     };
     var show = function (c) {
-      $('rm-ce-title').textContent = (c.kind === 'observer' ? 'Observer' : 'Repeater') + ' claim';
+      $('rm-ce-title').textContent = c.as_owner ? 'Request to help manage ' + (c.target || 'your ' + c.kind) : (c.kind === 'observer' ? 'Observer' : 'Repeater') + ' claim';
       if (c.status !== 'pending') {
-        body.innerHTML = describe(c) + '<p><span class="rd-pill ' + (c.status === 'approved' ? 'ok' : 'off') + '">' + (c.status === 'approved' ? 'Approved' : 'Declined') + '</span> This claim was already handled. Nothing changed.</p>';
+        body.innerHTML = describe(c) + '<p><span class="rd-pill ' + (c.status === 'approved' ? 'ok' : 'off') + '">' + (c.status === 'approved' ? 'Approved' : 'Declined') + '</span> This request was already handled' + (c.as_owner ? ' (by you, another manager or an admin)' : '') + '. Nothing changed.</p>';
         return;
       }
       var approveFirst = wanted !== 'decline';
@@ -1460,8 +1461,10 @@
       var de = '<button type="button" class="btn ' + (approveFirst ? 'btn-secondary' : 'btn-primary') + '" data-ce="decline">Decline</button>';
       body.innerHTML = describe(c) +
         '<p class="rd-muted">' + (approveFirst
-          ? 'Approving makes ' + esc(c.name) + ' a manager of this ' + c.kind + ' (and creates their account if they don’t have one), then emails them. Check that they really own it first.'
-          : 'Declining closes the claim. ' + esc(c.name) + ' isn’t emailed.') +
+          ? (c.as_owner
+            ? 'Approving makes ' + esc(c.name) + ' a co-manager of your ' + c.kind + ': they can edit the listing too. You keep your access and they can’t remove you.'
+            : 'Approving makes ' + esc(c.name) + ' a ' + (c.managers && c.managers.length ? 'co-manager' : 'manager') + ' of this ' + c.kind + ' (and creates their account if they don’t have one), then emails them. Check that they really own it first.')
+          : 'Declining closes the request. ' + esc(c.name) + ' isn’t emailed.') +
         ' Reviewing as <strong>' + esc(c.reviewer) + '</strong>.</p>' +
         '<div class="rm-actions">' + (approveFirst ? ap + ' ' + de : de + ' ' + ap) + '</div><p class="rm-ce-msg" aria-live="polite"></p>';
     };
@@ -1481,7 +1484,7 @@
             ? '<p><span class="rd-pill ok">Approved</span> ' + esc(r.name) + ' can now manage ' + esc(r.target) + '.' + (r.new_account ? ' Their account was created.' : '') +
               (r.emailed ? ' They’ve been emailed.' : ' The email to them failed, so let them know yourself.') + '</p>'
             : '<p><span class="rd-pill off">Declined</span> The claim is closed.</p>') +
-            '<p><a class="btn btn-secondary" href="' + location.pathname + '#claims">Open the Claims tab</a></p>';
+            '<p><a class="btn btn-secondary" href="' + location.pathname + (r.as_owner ? '' : '#claims') + '">' + (r.as_owner ? 'Open Manage' : 'Open the Claims tab') + '</a></p>';
         })
         .catch(function (err) {
           body.querySelectorAll('[data-ce]').forEach(function (x) { x.disabled = false; });

@@ -336,11 +336,11 @@
     var a = account(), u = a && a.record;
     return '<form class="rd-claim" id="rd-claim" hidden novalidate>' +
       (u
-        ? '<p class="rd-muted">You’re signed in as <strong>' + esc(u.name || u.email) + '</strong> (' + esc(u.email) + '). An admin checks every claim; once it’s approved, <strong>' + esc(r.name) + '</strong> shows up under your repeaters on the manage page.</p>' +
+        ? '<p class="rd-muted">You’re signed in as <strong>' + esc(u.name || u.email) + '</strong> (' + esc(u.email) + '). ' + reviewers(r) + ' Once it’s approved, <strong>' + esc(r.name) + '</strong> shows up under your repeaters on the manage page.</p>' +
           '<input type="hidden" name="name" value="' + esc(u.name || u.email) + '"><input type="hidden" name="email" value="' + esc(u.email) + '">' +
           (u.callsign ? '<input type="hidden" name="callsign" value="' + esc(u.callsign) + '">'
             : '<div class="rd-claim-grid"><label><span>Callsign</span><input name="callsign" maxlength="20" autocomplete="off" class="rd-upper"></label></div>')
-        : '<p class="rd-muted">Tell us who you are. An admin checks every claim and emails you when you can sign in and edit <strong>' + esc(r.name) + '</strong>. Your email is never shown publicly. Already have an account? <a href="' + esc(MANAGE) + '">Sign in</a> first and we’ll use it.</p>' +
+        : '<p class="rd-muted">Tell us who you are. ' + reviewers(r) + ' We email you when you can sign in and edit <strong>' + esc(r.name) + '</strong>. Your email is never shown publicly. Already have an account? <a href="' + esc(MANAGE) + '">Sign in</a> first and we’ll use it.</p>' +
           '<div class="rd-claim-grid">' +
           '<label><span>Your name <em>*</em></span><input name="name" maxlength="100" autocomplete="name" required></label>' +
           '<label><span>Email <em>*</em></span><input name="email" type="email" autocomplete="email" required></label>' +
@@ -351,6 +351,11 @@
       '<div class="rd-claim-actions"><button type="button" class="rd-linkbtn" data-claim-cancel>Cancel</button><button type="submit" class="rd-btn">Send claim</button></div>' +
       '<p class="rd-claim-msg" aria-live="polite"></p>' +
       '</form>';
+  }
+  function reviewers(r) {
+    return r.owner_name
+      ? 'An Acadiana Mesh admin reviews it, and if the owner manages this listing they’re asked too. Either can approve it. The owner sees your name, callsign and note, not your email.'
+      : 'An admin checks every claim.';
   }
   // signed-in requests carry the account so the server uses its name and email
   function authHeaders() {
