@@ -494,6 +494,24 @@ sitemap: false
             <button type="button" class="btn btn-primary" id="rm-activity-toggle" disabled>Enable status emails</button>
           </div>
         </section>
+        <dialog class="rm-status-dialog" id="rm-status-dialog" aria-labelledby="rm-status-title">
+          <div class="rm-head">
+            <div>
+              <h2 id="rm-status-title">Status email preview</h2>
+              <p class="rd-muted" id="rm-status-sub"></p>
+            </div>
+            <button type="button" class="rd-close" id="rm-status-close" aria-label="Close">✕</button>
+          </div>
+          <div class="rd-table-wrap">
+            <table class="rd-table rm-table">
+              <thead><tr><th>Device</th><th>Last report</th><th>Would email</th><th>Status</th></tr></thead>
+              <tbody id="rm-status-body"></tbody>
+            </table>
+          </div>
+          <h3 class="rm-status-mail-title" id="rm-status-mail-title" hidden>Email</h3>
+          <iframe id="rm-status-frame" title="Status email preview" sandbox referrerpolicy="no-referrer" hidden></iframe>
+          <p class="rm-hint">Nothing was sent. This list shows who would get an email if status emails were on.</p>
+        </dialog>
         <form class="rm-actions" id="rm-activity-filter">
           <label class="rm-field"><span>Event type</span>
             <select name="category"><option value="">All activity</option><option value="changes">Directory changes</option>

@@ -41,6 +41,18 @@ function snapshot(base, now) {
   return { observer: observerTimes, repeater: repeaterTimes };
 }
 
+// The email an owner gets when their device has been quiet for 24 hours
+function offlineNotice(device, last) {
+  const label = device.type === "repeater" ? "Repeater" : "Observer";
+  return {
+    subject: label + " not heard for 24 hours: " + device.name.replace(/[\u0000-\u001f\u007f]/g, " ").slice(0, 108),
+    message: device.name + " has not reported " + (device.type === "observer" ? "its status" : "activity") +
+      " to the Acadiana Mesh analyzer for at least 24 hours.\n\nLast report: " +
+      new Date(last).toISOString().replace("T", " ").slice(0, 16) + " UTC.\n\nPlease check the device when you can.",
+    template: "offline"
+  };
+}
+
 function check(app, options = {}) {
   const now = Date.now();
   const preview = !!options.preview;
@@ -79,20 +91,15 @@ function check(app, options = {}) {
       const emails = Array.from(new Set(device.managers.map((id) => owners.get(id)?.email).filter(Boolean)));
       const overdue = now - last >= 24 * HOUR && !paused && !inactive && emails.length;
       if (preview && overdue) {
-        events.push({ device, last, count: emails.length, alreadyRecorded: notified });
+        const seen = new Set();
+        const people = device.managers.map((id) => owners.get(id)).filter((o) => o && !seen.has(o.email) && seen.add(o.email));
+        events.push({ device, last, count: emails.length, alreadyRecorded: notified, recipients: people });
         continue;
       }
       if (preview) continue;
       if (overdue && !notified) {
-        const label = device.type === "repeater" ? "Repeater" : "Observer";
         if (sending) {
-          const notice = {
-            subject: label + " not heard for 24 hours: " + device.name.replace(/[\u0000-\u001f\u007f]/g, " ").slice(0, 108),
-            message: device.name + " has not reported " + (device.type === "observer" ? "its status" : "activity") +
-              " to the Acadiana Mesh analyzer for at least 24 hours.\n\nLast report: " +
-              new Date(last).toISOString().replace("T", " ").slice(0, 16) + " UTC.\n\nPlease check the device when you can.",
-            template: "offline"
-          };
+          const notice = offlineNotice(device, last);
           mail.addBatch(tx, device.id + ":" + last, "offline", notice, {
             scope: device.type, emails, targets: [{ id: device.id, name: device.name }]
           });
@@ -115,6 +122,16 @@ function check(app, options = {}) {
       action: alreadyRecorded ? "Preview: outage already recorded" : sending ? "Queued offline alert" : "Would send offline alert",
       detail: (device.type === "observer" ? "Observer" : "Repeater") + " · Last report " + new Date(last).toISOString() +
         " · " + count + (count === 1 ? " eligible recipient" : " eligible recipients") });
+  }
+  if (preview && Array.isArray(options.items)) {
+    for (const { device, last, alreadyRecorded, recipients } of events) {
+      const notice = offlineNotice(device, last);
+      options.items.push({
+        id: device.id, type: device.type, name: device.name, last: new Date(last).toISOString(),
+        already: !!alreadyRecorded, recipients: recipients || [],
+        subject: notice.subject, html: mail.render(notice).html,
+      });
+    }
   }
   activity.log(app, { category: "status", action: preview ? "Ran status preview" : "Ran status scan", ...actor,
     detail: list.length + " listings checked · " + events.length + (preview ? " overdue with eligible recipients" :
