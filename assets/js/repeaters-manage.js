@@ -721,17 +721,24 @@
     if (!grid) return;
     var linked = r ? (r.contact_from || '') : '';
     var other = linked && linked !== me.id;
-    var otherName = other && r.expand && r.expand.contact_from ? (r.expand.contact_from.name || r.expand.contact_from.email) : '';
+    // co-managers can't load another person's account, but owner_name is copied from that profile
+    var otherName = other ? (r.expand && r.expand.contact_from ? (r.expand.contact_from.name || r.expand.contact_from.email) : r.owner_name || '') : '';
     var startOn = r ? !!linked : !can('assign_repeaters');   // new repeaters you add follow your profile
+    // someone else's profile: only they or staff who edit every listing can change it
+    var locked = other && !can('edit_repeaters');
     var box = document.createElement('div');
     box.className = 'rm-follow rm-wide-field';
-    box.innerHTML = '<label class="rm-check"><input type="checkbox" id="rm-follow"' + (startOn ? ' checked' : '') + '> ' +
-      (other ? 'Uses ' + esc(otherName || 'another manager') + '’s profile' : 'Use my profile for this repeater’s owner &amp; contact info') + '</label>' +
-      '<small class="rm-hint">' + (other ? 'Untick to edit these details here instead.'
+    box.innerHTML = '<label class="rm-check"><input type="checkbox" id="rm-follow"' + (startOn ? ' checked' : '') + (locked ? ' disabled' : '') + '> ' +
+      (other ? 'Uses ' + esc(otherName || 'the owner') + '’s profile' : 'Use my profile for this repeater’s owner &amp; contact info') + '</label>' +
+      '<small class="rm-hint">' + (locked ? 'Only ' + esc(otherName || 'the owner') + ' or an admin can turn this off or change what’s shown publicly.'
+        : other ? 'Untick to edit these details here instead.'
         : 'Name, callsign, email, phone and Discord come from <a href="#account" data-goto-account>My Account</a> and update when you change it there. Untick if this repeater needs different details. The ticks for what shows publicly stay per repeater.') + '</small>';
     box.dataset.linked = linked;
     grid.parentNode.insertBefore(box, grid);
     followApply(startOn && !other, startOn);
+    if (locked) ['show_email', 'show_phone', 'show_discord'].forEach(function (k) {
+      var el = $('rm-editor').elements[k]; if (el) el.disabled = true;
+    });
   }
   function followApply(fillFromMe, locked) {
     var form = $('rm-editor');
@@ -1691,11 +1698,13 @@
       return '<option value="' + esc(id) + '">' + esc(person ? person.name || person.email : 'Current owner profile') + '</option>';
     }).join('');
     select.value = eligible.includes(selected) ? selected : '';
+    // someone else's profile: only they or staff can unlink or switch it
+    select.disabled = !!linked && linked !== me.id && !assign && !can('edit_observers') && select.value === linked;
     form.querySelector('[data-observer-manual-owner]').hidden = !!select.value;
     Object.keys(observerVisibility).forEach(function (key) {
       var box = form.elements[key];
       if (resetVisibility) box.checked = false;
-      box.disabled = !select.value || (!assign && select.value !== me.id);
+      box.disabled = !select.value || (!assign && !can('edit_observers') && select.value !== me.id);
     });
   }
 
