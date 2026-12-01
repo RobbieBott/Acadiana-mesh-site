@@ -155,7 +155,7 @@
   }
 
   function haystack(r) {
-    return [r.name, r.area, r.owner_name, r.owner_callsign, r.prefix, r.prefix_2byte, r.prefix_3byte, r.manufacturer, r.model, r.gps_model, r.firmware, r.public_key && r.public_key.slice(0, 8)]
+    return [r.name, r.area, r.owner_name, r.owner_callsign, r.managers_list, r.prefix, r.prefix_2byte, r.prefix_3byte, r.manufacturer, r.model, r.gps_model, r.firmware, r.public_key && r.public_key.slice(0, 8)]
       .join(' ').toLowerCase();
   }
 
@@ -202,6 +202,7 @@
       '<td class="rd-hide-sm">' + (hw ? esc(hw) : '<span class="rd-muted">—</span>') +
         (r.firmware ? '<div class="rd-sub">' + esc(String(r.firmware).trim()) + '</div>' : '') + '</td>' +
       '<td class="rd-hide-sm">' + (r.owner_name ? esc(r.owner_name) + (r.owner_callsign ? '<div class="rd-sub">' + esc(r.owner_callsign) + '</div>' : '') : '<span class="rd-muted">—</span>') + '</td>' +
+      '<td class="rd-hide-md">' + (r.managers_list ? esc(r.managers_list).split(', ').join('<br>') : '<span class="rd-muted">—</span>') + '</td>' +
       '</tr>';
   }
 
@@ -267,6 +268,7 @@
       if (r.phone) contact.push(row('Phone', '<a href="tel:' + esc(r.phone.replace(/[^0-9+]/g, '')) + '">' + esc(r.phone) + '</a>'));
       if (r.discord) contact.push(row('Discord', '<span class="rd-mono">' + esc(r.discord) + '</span>'));
     }
+    if (r.managers_list) contact.push(row('Managed by', esc(r.managers_list)));
     var hasOwner = !!(r.owner_name || r.owner_callsign);
     var contactHtml = '<section class="rd-d-sec rd-contact"><h3>Contact</h3>' +
       (hasOwner
