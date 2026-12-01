@@ -80,6 +80,7 @@ module.exports.notifyAdmins = function (app, claim) {
         (claim.getString("callsign") ? " (" + esc(claim.getString("callsign").toUpperCase()) + ")" : "") +
         " &lt;" + esc(claim.getString("email")) + "&gt; asked to manage <strong>" + esc(repName) + "</strong>.</p>" +
         (claim.getString("note") ? "<p>Note: " + esc(claim.getString("note")) + "</p>" : "") +
+        require(__hooks + "/claim_email.js").managedLine(app, "r", claim) +
         require(__hooks + "/claim_email.js").buttons("r", claim.id, a) +
         '<p>Or open the <a href="https://acadianamesh.com/repeaters/manage/#claims">Claims tab</a>.</p>',
         require(__hooks + "/mail_style.js").headers(null, "New repeater claim", "", repName, claim.id, "Claim notification"));
@@ -87,4 +88,6 @@ module.exports.notifyAdmins = function (app, claim) {
       console.log("[claims] admin notice failed: " + err);
     }
   });
+  // the current owner(s) can approve a request to help manage
+  require(__hooks + "/claim_email.js").notifyOwners(app, "r", claim, admins.map((a) => a.id));
 };

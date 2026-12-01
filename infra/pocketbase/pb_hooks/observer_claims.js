@@ -37,8 +37,9 @@ module.exports.approve=function(app,claimId,adminId,blockedEmail){
 module.exports.notify=function(app,c){
   const admins=app.findRecordsByFilter("users","staff_permissions ~ '|approve-observer-claims|' && verified = true","",50,0);
   admins.forEach(a=>{
-    try{send(app,a.email(),"Observer claim awaiting approval","<p>"+esc(c.getString("name"))+" &lt;"+esc(c.getString("email"))+"&gt; asked to manage <strong>"+esc(c.getString("observer_name"))+"</strong>.</p><p>"+esc(c.getString("note"))+"</p>"+require(__hooks + "/claim_email.js").buttons("o", c.id, a)+"<p>Or open the <a href='https://acadianamesh.com/repeaters/manage/#claims'>Claims tab</a>.</p>",
+    try{send(app,a.email(),"Observer claim awaiting approval","<p>"+esc(c.getString("name"))+" &lt;"+esc(c.getString("email"))+"&gt; asked to manage <strong>"+esc(c.getString("observer_name"))+"</strong>.</p><p>"+esc(c.getString("note"))+"</p>"+require(__hooks + "/claim_email.js").managedLine(app, "o", c)+require(__hooks + "/claim_email.js").buttons("o", c.id, a)+"<p>Or open the <a href='https://acadianamesh.com/repeaters/manage/#claims'>Claims tab</a>.</p>",
       require(__hooks + "/mail_style.js").headers(null, "New observer claim", "", c.getString("observer_name"), c.id, "Claim notification"));}
     catch(err){console.log("[observer claims] admin notice failed: "+err);}
   });
+  require(__hooks + "/claim_email.js").notifyOwners(app, "o", c, admins.map(a=>a.id));
 };
