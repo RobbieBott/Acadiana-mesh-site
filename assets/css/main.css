@@ -1027,6 +1027,17 @@ ul { list-style: none; }
 .rd-check input { max-width: 240px; text-transform: uppercase; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .rd-check-result { margin-top: 0.75rem; color: var(--text-muted); font-size: 0.9rem; line-height: 1.8; }
 .rd-check-result:empty { display: none; }
+.rd-view { display: inline-flex; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.rd-view button { font: inherit; font-size: 0.85rem; color: var(--text-muted); background: transparent; border: 0; padding: 0.45rem 0.8rem; cursor: pointer; white-space: nowrap; }
+.rd-view button + button { border-left: 1px solid var(--border); }
+.rd-view button[aria-pressed="true"] { color: var(--text); background: var(--bg-surface); font-weight: 600; }
+.rd-view button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.rd-list .rd-row { cursor: pointer; }
+.rd-list .rd-row:hover td { background: var(--bg-surface); }
+.rd-rowlink { font: inherit; font-weight: 600; color: var(--text); background: none; border: 0; padding: 0; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.rd-rowlink:hover, .rd-rowlink:focus-visible { color: var(--accent); }
+.rd-sub { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.15rem; }
+@media (max-width: 640px) { .rd-hide-sm { display: none; } }
 .rd-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg); }
 .rd-table, .wiki .wiki-panel table.rd-table { display: table; width: 100%; border-collapse: collapse; font-size: 0.92rem; }
 .rd-table th { white-space: nowrap; text-align: left; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); background: var(--bg-surface); padding: 0.7rem 0.9rem; }
