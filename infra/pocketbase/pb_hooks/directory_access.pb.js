@@ -167,6 +167,18 @@ onRecordUpdateRequest((e) => {
         if (!record.getString("owner_callsign")) record.set("owner_callsign", person.getString("callsign"));
       }
   }
+  // A repeater that uses someone's profile stays that way unless that person
+  // (or staff who can edit every listing) changes it: co-managers can't unlink
+  // it, point it elsewhere, or change which of that person's details are public.
+  const linkedBefore = original.getString("contact_from");
+  if (linkedBefore && e.auth && linkedBefore !== e.auth.id && !staff.has(e.auth, "edit_repeaters")) {
+    if (record.getString("contact_from") !== linkedBefore) {
+      throw new ForbiddenError("This repeater uses its owner's profile. Only they or an admin can turn that off.");
+    }
+    if (["show_email", "show_phone", "show_discord"].some((f) => record.getBool(f) !== original.getBool(f))) {
+      throw new ForbiddenError("Only the owner whose profile this repeater uses (or an admin) can change what's shown publicly.");
+    }
+  }
   const profile = record.getString("contact_from");
   if (profile && profile !== original.getString("contact_from") &&
       profile !== e.auth.id && !staff.has(e.auth, "read_people") && !staff.has(e.auth, "edit_people")) {

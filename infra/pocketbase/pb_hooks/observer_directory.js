@@ -48,17 +48,23 @@ function validateProfile(record, old, body, auth, canAssign) {
   const previous = old ? old.getString("contact_from") : "";
   const linked = record.getString("contact_from");
   const switched = linked !== previous;
+  // staff who assign or edit every observer may change anyone's link
+  const staffOk = canAssign || require(__hooks + "/staff_access.js").has(auth, "edit_observers");
+  // A co-manager can't unlink or replace the owner profile an observer uses.
+  if (previous && switched && previous !== auth.id && !staffOk && record.getStringSlice("managers").includes(previous)) {
+    throw new ForbiddenError("This observer uses its owner's profile. Only they or an admin can turn that off.");
+  }
   const managers = record.getStringSlice("managers");
   if (linked && !managers.includes(linked)) {
     if (switched) throw new BadRequestError("Choose a profile from the assigned managers.");
     setManagers(record, managers);
     return;
   }
-  if (switched && linked && linked !== auth.id && !canAssign) {
+  if (switched && linked && linked !== auth.id && !staffOk) {
     throw new ForbiddenError("You can link only your own profile.");
   }
   for (const field of visibility) {
-    if (linked && record.getBool(field) !== !!(old && old.getBool(field)) && linked !== auth.id && !canAssign) {
+    if (linked && record.getBool(field) !== !!(old && old.getBool(field)) && linked !== auth.id && !staffOk) {
       throw new ForbiddenError("You can change public contact settings only for your own profile.");
     }
     if (!linked || (switched && !Object.prototype.hasOwnProperty.call(body, field))) record.set(field, false);
