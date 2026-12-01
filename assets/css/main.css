@@ -1244,6 +1244,9 @@ ul { list-style: none; }
 .rm-maint-form .rm-grow { flex: 1 1 240px; }
 .rm-follow { display: grid; gap: 0.3rem; margin: 0 0 1rem; padding: 0.75rem 0.9rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); }
 .rm input.rm-locked { opacity: 0.7; cursor: not-allowed; }
+.rm-ce-dl { display: grid; gap: 0.5rem; margin: 0 0 1rem; }
+.rm-ce-msg { min-height: 1.2em; margin: 0.6rem 0 0; }
+.rm-ce-msg.bad { color: var(--bad, #f87171); }
 .rm-account-note { margin: 0.75rem 0 0; font-size: 0.85rem; }
 .rm-prefix-hint { min-height: 1.2em; margin: 0.4rem 0 0; color: var(--warn); font-size: 0.85rem; }
 .rm-inline { width: 100%; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--accent); border-radius: var(--radius); padding: 0.3rem 0.5rem; }

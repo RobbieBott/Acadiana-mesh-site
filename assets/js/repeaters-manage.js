@@ -1435,6 +1435,60 @@
   }
   // ── links from emails: #verify=TOKEN (old invites) and #reset=TOKEN (invite / set password) ──
   var link = location.hash.match(/^#(verify|reset)=([A-Za-z0-9._-]+)$/);
+  // #claim-email=TOKEN&a=approve|decline — approve or decline a claim from the admin email
+  var claimLink = location.hash.match(/^#claim-email=([a-z0-9.]+)(?:&a=(approve|decline))?$/);
+  if (claimLink) history.replaceState(null, '', location.pathname);
+  function claimEmail(token, wanted) {
+    var url = API + '/api/directory/claim-email/' + encodeURIComponent(token);
+    var body = $('rm-ce-body');
+    var fail = function (msg) { body.innerHTML = '<p class="wiki-warn">' + esc(msg) + '</p><p><a class="btn btn-secondary" href="' + location.pathname + '#claims">Open the Claims tab</a></p>'; };
+    var describe = function (c) {
+      return '<dl class="rm-ce-dl">' +
+        '<div class="rd-kv"><dt>' + (c.kind === 'observer' ? 'Observer' : 'Repeater') + '</dt><dd><strong>' + esc(c.target || '—') + '</strong></dd></div>' +
+        '<div class="rd-kv"><dt>Person</dt><dd>' + esc(c.name) + (c.callsign ? ' · ' + esc(c.callsign) : '') + '<div class="rm-sub">' + esc(c.email) + '</div></dd></div>' +
+        (c.note ? '<div class="rd-kv"><dt>Their note</dt><dd>“' + esc(c.note) + '”</dd></div>' : '') +
+        '<div class="rd-kv"><dt>Sent</dt><dd>' + esc(fmtDate(c.created)) + '</dd></div></dl>';
+    };
+    var show = function (c) {
+      $('rm-ce-title').textContent = (c.kind === 'observer' ? 'Observer' : 'Repeater') + ' claim';
+      if (c.status !== 'pending') {
+        body.innerHTML = describe(c) + '<p><span class="rd-pill ' + (c.status === 'approved' ? 'ok' : 'off') + '">' + (c.status === 'approved' ? 'Approved' : 'Declined') + '</span> This claim was already handled. Nothing changed.</p>';
+        return;
+      }
+      var approveFirst = wanted !== 'decline';
+      var ap = '<button type="button" class="btn ' + (approveFirst ? 'btn-primary' : 'btn-secondary') + '" data-ce="approve">Approve</button>';
+      var de = '<button type="button" class="btn ' + (approveFirst ? 'btn-secondary' : 'btn-primary') + '" data-ce="decline">Decline</button>';
+      body.innerHTML = describe(c) +
+        '<p class="rd-muted">' + (approveFirst
+          ? 'Approving makes ' + esc(c.name) + ' a manager of this ' + c.kind + ' (and creates their account if they don’t have one), then emails them. Check that they really own it first.'
+          : 'Declining closes the claim. ' + esc(c.name) + ' isn’t emailed.') +
+        ' Reviewing as <strong>' + esc(c.reviewer) + '</strong>.</p>' +
+        '<div class="rm-actions">' + (approveFirst ? ap + ' ' + de : de + ' ' + ap) + '</div><p class="rm-ce-msg" aria-live="polite"></p>';
+    };
+    fetch(url, { cache: 'no-store' }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (j) { if (!res.ok) throw new Error(j.message || 'This link has expired or is no longer valid.'); return j; });
+    }).then(show).catch(function (err) { fail(err.message); });
+    body.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-ce]');
+      if (!b) return;
+      var action = b.getAttribute('data-ce');
+      body.querySelectorAll('[data-ce]').forEach(function (x) { x.disabled = true; });
+      fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: action }) })
+        .then(function (res) { return res.json().catch(function () { return {}; }).then(function (j) { if (!res.ok) throw new Error(j.message || 'That didn’t go through.'); return j; }); })
+        .then(function (r) {
+          if (!r.done) { show(r); return; }
+          body.innerHTML = describe(r) + (r.status === 'approved'
+            ? '<p><span class="rd-pill ok">Approved</span> ' + esc(r.name) + ' can now manage ' + esc(r.target) + '.' + (r.new_account ? ' Their account was created.' : '') +
+              (r.emailed ? ' They’ve been emailed.' : ' The email to them failed, so let them know yourself.') + '</p>'
+            : '<p><span class="rd-pill off">Declined</span> The claim is closed.</p>') +
+            '<p><a class="btn btn-secondary" href="' + location.pathname + '#claims">Open the Claims tab</a></p>';
+        })
+        .catch(function (err) {
+          body.querySelectorAll('[data-ce]').forEach(function (x) { x.disabled = false; });
+          var m = body.querySelector('.rm-ce-msg'); if (m) { m.textContent = err.message; m.className = 'rm-ce-msg bad'; }
+        });
+    });
+  }
   if (link) history.replaceState(null, '', location.pathname);
   if (link && link[1] === 'verify') {
     pb.collection('users').confirmVerification(link[2]).then(function () {
@@ -1755,7 +1809,11 @@
   });
 
   // ── start ────────────────────────────────────────────────────
-  if (link && link[1] === 'reset') {
+  if (claimLink) {
+    $('rm-loading').hidden = true;
+    $('rm-claim-email').hidden = false;
+    claimEmail(claimLink[1], claimLink[2]);
+  } else if (link && link[1] === 'reset') {
     $('rm-reset-form').dataset.token = link[2];
     var who = tokenEmail(link[2]);
     if (who) { $('rm-reset-for').textContent = ' as ' + who; $('rm-reset-user').value = who; }
