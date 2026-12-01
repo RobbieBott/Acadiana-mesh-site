@@ -30,8 +30,9 @@ routerAdd("PATCH", "/api/directory/activity/status-emails", (e) => {
 routerAdd("POST", "/api/directory/activity/preview-status", (e) => {
   if (!require(__hooks + "/staff_access.js").isOwner(e.auth)) throw new ForbiddenError("Only the Site Owner can preview status emails.");
   try {
-    const count = require(__hooks + "/owner_offline.js").check(e.app, { preview: true, auth: e.auth });
-    return e.json(200, { count });
+    const items = [];
+    const count = require(__hooks + "/owner_offline.js").check(e.app, { preview: true, auth: e.auth, items });
+    return e.json(200, { count, items });
   } catch (_) {
     throw new BadRequestError("Preview skipped. Recent Lafayette observer and repeater telemetry is required.");
   }

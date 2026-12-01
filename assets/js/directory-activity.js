@@ -88,8 +88,62 @@ window.createDirectoryActivity = function (pb, $, canView, isOwner) {
   form.elements.category.addEventListener('change', function () { page = 1; load(); });
   previous.addEventListener('click', function () { if (page > 1) { page--; load(); } });
   next.addEventListener('click', function () { page++; load(); });
+  // ── status email preview dialog ──
+  var dialog = $('rm-status-dialog'), previewItems = [];
+  function text(tag, value, cls) { var el = document.createElement(tag); el.textContent = value; if (cls) el.className = cls; return el; }
+  function showMail(index) {
+    var item = previewItems[index];
+    Array.prototype.forEach.call($('rm-status-body').children, function (tr, i) { tr.classList.toggle('rm-selected', i === index); });
+    if (!item) return;
+    $('rm-status-mail-title').hidden = false;
+    $('rm-status-mail-title').textContent = 'Email for ' + item.name + ': “' + item.subject + '”';
+    $('rm-status-frame').hidden = false;
+    $('rm-status-frame').srcdoc = item.html;
+  }
+  function showPreview(result) {
+    previewItems = (result.items || []).slice().sort(function (a, b) { return a.already - b.already || a.last.localeCompare(b.last); });
+    var send = previewItems.filter(function (i) { return !i.already; }).length;
+    $('rm-status-sub').textContent = previewItems.length
+      ? previewItems.length + (previewItems.length === 1 ? ' device has' : ' devices have') + ' not been heard for 24 hours. ' +
+        (send === previewItems.length ? 'Each would get an email.'
+          : (send ? send + ' would get an email. ' : 'None would be emailed right now. ') +
+            '“Already flagged” means this outage was already recorded, so its owners won’t get another email until the device is heard again and goes quiet for another 24 hours.')
+      : 'No devices with a signed-up owner are overdue right now, so nobody would be emailed.';
+    var body = $('rm-status-body');
+    body.replaceChildren();
+    previewItems.forEach(function (item, index) {
+      var tr = document.createElement('tr');
+      tr.tabIndex = 0;
+      tr.className = 'rm-status-row';
+      var device = document.createElement('td');
+      device.appendChild(text('strong', item.name));
+      device.appendChild(text('div', item.type === 'observer' ? 'Observer' : 'Repeater', 'rm-sub'));
+      var last = new Date(item.last), hours = Math.round((Date.now() - last) / 36e5);
+      var when = document.createElement('td');
+      when.appendChild(text('div', last.toLocaleString()));
+      when.appendChild(text('div', hours >= 48 ? Math.round(hours / 24) + ' days ago' : hours + ' hours ago', 'rm-sub'));
+      var who = document.createElement('td');
+      item.recipients.forEach(function (p) {
+        var line = text('div', p.name + (p.callsign ? ' · ' + p.callsign.toUpperCase() : ''));
+        line.appendChild(text('div', p.email, 'rm-sub'));
+        who.appendChild(line);
+      });
+      var state = document.createElement('td');
+      state.appendChild(text('span', item.already ? 'Already flagged' : 'Would email', 'rd-pill ' + (item.already ? 'off' : 'warn')));
+      [device, when, who, state].forEach(function (td) { tr.appendChild(td); });
+      tr.addEventListener('click', function () { showMail(index); });
+      tr.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showMail(index); } });
+      body.appendChild(tr);
+    });
+    $('rm-status-mail-title').hidden = $('rm-status-frame').hidden = true;
+    if (previewItems.length) showMail(0);
+    if (dialog.showModal && !dialog.open) dialog.showModal();
+  }
+  $('rm-status-close').addEventListener('click', function () { dialog.close(); });
+  dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
   $('rm-activity-preview').addEventListener('click', function () {
     change('/preview-status', { method: 'POST' }, 'status', function (result) {
+      showPreview(result);
       return 'Preview complete. ' + result.count + (result.count === 1 ? ' listing is overdue.' : ' listings are overdue.');
     });
   });

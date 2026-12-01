@@ -316,4 +316,4 @@ function processQueue(app) {
 }
 
 module.exports = { one, isOwner, canSend, changeAccess, permissionList, devices, verifiedOwners,
-  catalog, templateSamples, preview, queue, addBatch, history, processQueue };
+  catalog, templateSamples, preview, queue, addBatch, history, processQueue, render };
