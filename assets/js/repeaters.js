@@ -17,7 +17,9 @@
   var norm = function (s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); };
 
   var repeaters = [], prefixes = [], liveNodes = [], liveReady = false;
-  var state = { q: '', status: 'all', sort: 'name' };
+  var state = { q: '', status: 'all', sort: 'name', view: 'cards' };
+  // remember Cards / List per browser
+  try { if (localStorage.getItem('rd-view') === 'list') state.view = 'list'; } catch (_) {}
 
   // ── helpers ──────────────────────────────────────────────────
   function ago(iso) {
@@ -178,8 +180,29 @@
       return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
     });
 
-    $('rd-grid').innerHTML = shown.map(card).join('');
+    var asList = state.view === 'list';
+    $('rd-grid').hidden = asList;
+    $('rd-list').hidden = !asList || !shown.length;
+    document.querySelectorAll('.rd-view [data-view]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-view') === state.view)); });
+    $('rd-grid').innerHTML = asList ? '' : shown.map(card).join('');
+    $('rd-list-body').innerHTML = asList ? shown.map(listRow).join('') : '';
     $('rd-empty').hidden = shown.length > 0 || !repeaters.length;
+  }
+
+  function listRow(r) {
+    var heard = !liveReady ? 'Checking…' : r._heard ? 'Heard ' + ago(r._heard) : '';
+    var p3 = prefix3(r), pre = p3 && p3.code;
+    var hw = [r.manufacturer, r.model].filter(Boolean).join(' ');
+    return '<tr class="rd-row" data-id="' + esc(r.id) + '">' +
+      '<td><button type="button" class="rd-rowlink" data-id="' + esc(r.id) + '">' + esc(r.name) + '</button>' +
+        (r.area ? '<div class="rd-sub">' + esc(r.area) + '</div>' : '') + '</td>' +
+      '<td>' + pill(r) + (heard ? '<div class="rd-sub">' + esc(heard) + '</div>' : '') + '</td>' +
+      '<td>' + (pre ? '<span class="rd-mono">' + esc(pre) + '</span>' : '<span class="rd-muted">—</span>') +
+        (r.path_hash_bytes ? '<div class="rd-sub">' + r.path_hash_bytes + '-byte path</div>' : '') + '</td>' +
+      '<td class="rd-hide-sm">' + (hw ? esc(hw) : '<span class="rd-muted">—</span>') +
+        (r.firmware ? '<div class="rd-sub">' + esc(String(r.firmware).trim()) + '</div>' : '') + '</td>' +
+      '<td class="rd-hide-sm">' + (r.owner_name ? esc(r.owner_name) + (r.owner_callsign ? '<div class="rd-sub">' + esc(r.owner_callsign) + '</div>' : '') : '<span class="rd-muted">—</span>') + '</td>' +
+      '</tr>';
   }
 
   function card(r) {
@@ -637,6 +660,17 @@
   $('rd-grid').addEventListener('click', function (e) {
     var c = e.target.closest('.rd-card');
     if (c) openRepeater(c.getAttribute('data-id'), true);
+  });
+  $('rd-list').addEventListener('click', function (e) {
+    var row = e.target.closest('.rd-row');
+    if (row) openRepeater(row.getAttribute('data-id'), true);
+  });
+  document.querySelector('.rd-view').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-view]');
+    if (!b || b.getAttribute('data-view') === state.view) return;
+    state.view = b.getAttribute('data-view');
+    try { localStorage.setItem('rd-view', state.view); } catch (_) {}
+    render();
   });
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[data-open]');

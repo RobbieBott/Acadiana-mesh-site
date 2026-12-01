@@ -42,11 +42,21 @@ permalink: /repeaters/
         <option value="installed">Newest install</option>
       </select>
     </label>
+    <div class="rd-view" role="group" aria-label="Show repeaters as">
+      <button type="button" data-view="cards" aria-pressed="true">▦ Cards</button>
+      <button type="button" data-view="list" aria-pressed="false">☰ List</button>
+    </div>
   </div>
 
   <div id="rd-loading" class="rd-loading"><span class="loading-dot"></span><span class="loading-dot"></span><span class="loading-dot"></span> Loading the directory…</div>
   <p id="rd-error" class="wiki-warn" hidden></p>
   <div class="rd-grid" id="rd-grid"></div>
+  <div class="rd-table-wrap rd-list" id="rd-list" hidden>
+    <table class="rd-table">
+      <thead><tr><th>Repeater</th><th>Status</th><th>Prefix</th><th class="rd-hide-sm">Hardware</th><th class="rd-hide-sm">Owner</th></tr></thead>
+      <tbody id="rd-list-body"></tbody>
+    </table>
+  </div>
   <p class="rd-empty" id="rd-empty" hidden>No repeaters match that search.</p>
 
   <p class="rd-foot"><strong>Online</strong> = heard by the mesh in the last 24 hours · <strong>Stale</strong> = last heard 1–3 days ago · <strong>Offline</strong> = more than 3 days · <strong>Not heard</strong> = our observers haven't picked it up. Owners can mark a repeater Maintenance, Retired or Waiting for install.</p>
