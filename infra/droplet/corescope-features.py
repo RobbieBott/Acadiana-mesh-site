@@ -28,6 +28,12 @@ for key, value in {"defaultRangeKm": 30, "newAntennaM": 10, "existingAntennaM": 
 # ~2.9 MB per cached terrain tile; 16 is the smallest the server allows with route LOS on.
 cfg.setdefault("terrain", {}).setdefault("tileCacheTiles", 16)
 
+# Caddy runs inside the corescope container and appends X-Forwarded-For, so every request
+# reaches the server from loopback. Trusting loopback lets the per-visitor limits
+# (websocket, planner jobs, terrain download budget) tell visitors apart.
+ws = cfg.setdefault("webSocket", {})
+ws["trustedProxies"] = sorted(set(ws.get("trustedProxies") or []) | {"127.0.0.1/32", "::1/128"})
+
 providers = cfg.setdefault("map", {}).setdefault("tiles", {}).setdefault("providers", {})
 # Keyless providers: USGS + OpenTopoMap topo, EOX satellite (non-commercial use, which we are),
 # OSM France (CyclOSM topo, gray), OpenFreeMap vector, hillshade overlay.
@@ -42,4 +48,5 @@ print("backup:", backup)
 print("los:", cfg["los"])
 print("planner:", {k: v for k, v in planner.items() if k != "userReach"})
 print("terrain:", cfg["terrain"])
+print("webSocket.trustedProxies:", ws["trustedProxies"])
 print("map providers on:", sorted(g for g, v in providers.items() if isinstance(v, dict) and v.get("enabled")))
