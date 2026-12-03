@@ -43,10 +43,27 @@ for group in ("usgs", "opentopomap", "eox", "osmfr", "openfreemap", "hillshade")
 
 # Region scope names. A transport-scoped packet carries a 2-byte code that CoreScope can only
 # name when the region is listed here (key = SHA256("#name")[:16]); otherwise the Scope column
-# says "unknown". Ours (the set our repeaters define) plus the neighbouring Louisiana scopes
-# from Gulf Coast's region sheet. Keeps any names already configured, in order.
-REGIONS = ["#us", "#us-la", "#us-la-lft", "#us-gc", "#us-southeast", "#us-south", "#us-east",
-           "#us-la-lc", "#us-la-msy", "#us-la-gno", "#us-la-btr", "#us-la-mlu"]
+# says "unknown". Ours first, then every code in Gulf Coast Mesh's "Region Scope Codes" sheet
+# (docs.google.com/spreadsheets/d/1LwLoYS9VirOoSCJEE_mxMXeYJCSdcpuSxG-YlR9aehQ, all tabs) and
+# the Emerald Coast region map (regions.caboosey.net/regions/index.json), as of 2026-12-03,
+# incl. the -mm MeshMapper scopes. Each name costs one HMAC per scoped packet; at ~100 names a
+# false extra match is ~0.15% of scoped packets. Keeps any names already configured, in order.
+REGIONS = [
+    "#us", "#us-la", "#us-la-lft", "#us-gc", "#us-southeast", "#us-south", "#us-east",
+    "#hou", "#rdu", "#texas", "#us-al", "#us-al-auo", "#us-al-bhm", "#us-al-dhn",
+    "#us-al-dya", "#us-al-fhp", "#us-al-guf", "#us-al-mgm", "#us-al-mob", "#us-apf",
+    "#us-ar", "#us-aus", "#us-bna", "#us-cha", "#us-dab", "#us-dc", "#us-de", "#us-ecp",
+    "#us-fl", "#us-fl-cfl", "#us-fl-gulf", "#us-fl-north", "#us-fl-nw", "#us-fl-south",
+    "#us-fpr", "#us-fpy", "#us-ga", "#us-ga-ags", "#us-ga-atl", "#us-ga-mac", "#us-ga-sav",
+    "#us-hou", "#us-jax", "#us-ky", "#us-la-btr", "#us-la-gno", "#us-la-lc", "#us-la-lc-mm",
+    "#us-la-lft-mm", "#us-la-mlu", "#us-la-msy", "#us-la-msy-mm", "#us-la-sja", "#us-lcq",
+    "#us-md", "#us-mem", "#us-mfe", "#us-mlb", "#us-ms", "#us-ms-gpt", "#us-ms-gpt-mm",
+    "#us-ms-jan", "#us-ms-n", "#us-ms-ne", "#us-ms-ne-mm", "#us-ms-pb", "#us-ms-prc",
+    "#us-nc", "#us-npa", "#us-nse", "#us-ocf", "#us-ok", "#us-orl", "#us-pam", "#us-pgd",
+    "#us-pns", "#us-ppm", "#us-rsw", "#us-sat", "#us-sc", "#us-srq", "#us-tlh", "#us-tn",
+    "#us-tpa", "#us-tx", "#us-txk", "#us-tys", "#us-ust", "#us-va", "#us-va-nrv",
+    "#us-va-roa", "#us-va-sw", "#us-vps", "#us-wv", "#us-zph",
+]
 # "#belgium" / "#eu" are config.example.json placeholders, not ours.
 have = [r for r in (cfg.get("hashRegions") or []) if r not in ("#belgium", "#eu")]
 cfg["hashRegions"] = have + [r for r in REGIONS if r not in have and r.lstrip("#") not in have]
