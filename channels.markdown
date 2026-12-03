@@ -139,13 +139,13 @@ permalink: /channels/
   </div>
   <div class="channel-card">
     <div class="channel-name">#test</div>
-    <p>Connection testing. Send <code>test</code>, <code>ping</code>, or <code>path</code>.</p>
+    <p>Connection testing. Send <code>test</code>, <code>ping</code>, <code>path</code>, or <code>snr</code>.</p>
     <div class="channel-region-label">Key Type</div>
     <span class="channel-region">Hashtag derived</span>
     <div class="channel-region-label">Region Scope</div>
-    <span class="channel-region">No Region Scope</span>
+    <span class="channel-region">us-la-lft</span>
     <div class="channel-qr">
-      <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=meshcore%3A%2F%2Fchannel%2Fadd%3Fname%3D%2523test%26secret%3D9cd8fcf22a47333b591d96a2b848b73f" alt="QR code for #test channel" />
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=meshcore%3A%2F%2Fchannel%2Fadd%3Fname%3D%2523test%26secret%3D9cd8fcf22a47333b591d96a2b848b73f%26region_scope%3Dus-la-lft" alt="QR code for #test channel" />
       <div class="channel-qr-label">Scan to add channel</div>
     </div>
   </div>
