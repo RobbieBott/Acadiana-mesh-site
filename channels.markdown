@@ -259,7 +259,7 @@ permalink: /channels/
           <tr><td>prefix XX</td><td>Look up the repeater with that 2-character path prefix — e.g. <code>prefix b1</code></td></tr>
         </table>
       </div>
-      <div class="channel-note">⏱ Rate limited — wait 5 seconds after receiving a response before sending another command. As the mesh grows this bot will stop monitoring the channel and respond only to DMs.</div>
+      <div class="channel-note">⏱ Rate limited — wait a couple of seconds after receiving a response before sending another command. As the mesh grows this bot will stop monitoring the channel and respond only to DMs.</div>
     </div>
     <div class="channel-qr">
       <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=meshcore%3A%2F%2Fchannel%2Fadd%3Fname%3D%2523bot%26secret%3Deb50a1bcb3e4e5d7bf69a57c9dada211%26region_scope%3Dus-la-lft" alt="QR code for #bot channel" />
