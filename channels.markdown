@@ -242,8 +242,8 @@ permalink: /channels/
       <div class="channel-commands-label">AcadianaBot Commands</div>
       <div class="three-col-commands">
         <table>
-          <tr><td>ping</td><td>Check if the bot is online — replies 🏓 Pong with a link to your message on the analyzer</td></tr>
-          <tr><td>test</td><td>Signal report — hops, SNR, and RSSI for your message, plus a link to its route on the analyzer. SNR higher is better; RSSI closer to 0 is stronger.</td></tr>
+          <tr><td>ping</td><td>Check if the bot is online — replies 🏓 Pong with a link to a map of the route your message took</td></tr>
+          <tr><td>test</td><td>Signal report — hops, SNR, and RSSI for your message, plus a link to a map of the route it took. SNR higher is better; RSSI closer to 0 is stronger.</td></tr>
           <tr><td>snr</td><td>Same signal report as <code>test</code></td></tr>
           <tr><td>help</td><td>List available commands</td></tr>
           <tr><td>channels</td><td>List active network channels</td></tr>
