@@ -68,7 +68,7 @@ permalink: /wiki/
   <p><strong>Discover nearby repeaters:</strong> tap 🔧 → <strong>Discover Nearby Nodes</strong> → <strong>Discover Repeaters</strong>, wait for repeaters in range to respond, then tap <strong>+</strong> to add them to your contacts.</p>
 
   <h3>Step 4: Test your connection</h3>
-  <p>Send a greeting on the <strong>Public</strong> channel, or send <code>test</code>, <code>ping</code>, <code>path</code> or <code>snr</code> on <strong>#test</strong>. After sending, look for <strong>heard X repeats</strong> next to your message:</p>
+  <p>Send a greeting on the <strong>Public</strong> channel, or send <code>test</code>, <code>ping</code>, <code>path</code> or <code>snr</code> on <strong>#test</strong>. Send <code>ping link</code> to get a link to a map of the route your message took. After sending, look for <strong>heard X repeats</strong> next to your message:</p>
   <table>
     <thead><tr><th>Result</th><th>Meaning</th></tr></thead>
     <tbody>
@@ -226,7 +226,7 @@ region save</code></pre>
     <thead><tr><th>Channel</th><th>Key</th><th>Region scope</th><th>Purpose</th></tr></thead>
     <tbody>
       <tr><td>Public</td><td>Built-in public key</td><td>None (unscoped)</td><td>General chat for all mesh users</td></tr>
-      <tr><td>Test</td><td><code>#test</code></td><td><code>us-la-lft</code></td><td>Connection testing — send <code>test</code>, <code>ping</code>, <code>path</code> or <code>snr</code></td></tr>
+      <tr><td>Test</td><td><code>#test</code></td><td><code>us-la-lft</code></td><td>Connection testing — send <code>test</code>, <code>ping</code>, <code>ping link</code>, <code>path</code> or <code>snr</code></td></tr>
     </tbody>
   </table>
   <h3>Regional channels</h3>
@@ -244,7 +244,7 @@ region save</code></pre>
     <thead><tr><th>Bot</th><th>Channel</th><th>Region scope</th><th>Commands</th></tr></thead>
     <tbody>
       <tr><td>AcadianaWX</td><td><code>#wx</code></td><td><code>us-la-lft</code></td><td><code>wx</code>, <code>wx 70578</code>, <code>aqi</code>, <code>sun</code>, <code>moon</code>, <code>solar</code>, <code>satpass 25544</code>, <code>ping</code>, <code>help</code> — full list on the <a href="/channels/">Channels page</a></td></tr>
-      <tr><td>AcadianaBot</td><td><code>#bot</code></td><td><code>us-la-lft</code></td><td><code>ping</code>, <code>test</code>, <code>snr</code>, <code>help</code>, <code>channels</code>, sports scores, jokes and more — full list on the <a href="/channels/">Channels page</a></td></tr>
+      <tr><td>AcadianaBot</td><td><code>#bot</code></td><td><code>us-la-lft</code></td><td><code>ping</code>, <code>ping link</code>, <code>test</code>, <code>snr</code>, <code>help</code>, <code>channels</code>, sports scores, jokes and more — full list on the <a href="/channels/">Channels page</a></td></tr>
     </tbody>
   </table>
   <div class="wiki-note">💡 <strong>Hashtag channel keys are generated from the channel name</strong>, so anyone who types the same name joins the same channel. Check with the community on <a href="{{ site.discord_url }}" target="_blank" rel="noopener">Discord</a> before starting a new long-lived regional channel.</div>
