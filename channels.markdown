@@ -1,7 +1,9 @@
 ---
 layout: page
 title: Channels — Acadiana Mesh Communication Groups
-heading: Channels
+kicker: Channels
+heading: Acadiana Mesh Channels
+subtitle: Scan a QR code to add a channel to your companion. Regional channels and the bots use the us-la-lft region scope.
 description: Browse Acadiana Mesh channels including #acadiana, #lafayette, #wx, #skywarn, and #bot. Learn how MeshCore hashtag channels, region scopes, and encrypted messaging work.
 permalink: /channels/
 ---

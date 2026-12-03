@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Privacy Policy
+kicker: Privacy
 description: How Acadiana Mesh handles information from this website, the newsletter sign-up, analyzer accounts and the mesh network tools.
 permalink: /privacy/
 ---
