@@ -142,7 +142,7 @@ permalink: /channels/
   </div>
   <div class="channel-card">
     <div class="channel-name">#test</div>
-    <p>Connection testing. Send <code>test</code>, <code>ping</code>, <code>path</code>, or <code>snr</code>.</p>
+    <p>Connection testing. Send <code>test</code>, <code>ping</code>, <code>ping link</code>, <code>path</code>, or <code>snr</code>.</p>
     <div class="channel-region-label">Key Type</div>
     <span class="channel-region">Hashtag derived</span>
     <div class="channel-region-label">Region Scope</div>
@@ -242,7 +242,8 @@ permalink: /channels/
       <div class="channel-commands-label">AcadianaBot Commands</div>
       <div class="three-col-commands">
         <table>
-          <tr><td>ping</td><td>Check if the bot is online — replies 🏓 Pong with a link to a map of the route your message took</td></tr>
+          <tr><td>ping</td><td>Check if the bot is online — replies Pong!</td></tr>
+          <tr><td>ping link</td><td>🏓 Pong plus a link to a map of the route your message took</td></tr>
           <tr><td>test</td><td>Signal report — hops, SNR, and RSSI for your message, plus a link to a map of the route it took. SNR higher is better; RSSI closer to 0 is stronger.</td></tr>
           <tr><td>snr</td><td>Same signal report as <code>test</code></td></tr>
           <tr><td>help</td><td>List available commands</td></tr>
