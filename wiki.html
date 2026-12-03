@@ -52,7 +52,7 @@ permalink: /wiki/
   <ol>
     <li>Tap the ⚙️ icon (top right).</li>
     <li>Set your <strong>name</strong>.</li>
-    <li>Set the radio preset to <strong>USA/Canada (Recommended)</strong> — 910.525 MHz, BW 62.5 kHz, SF 7, CR 5.</li>
+    <li>Set the radio preset to <strong>USA/Canada (Recommended)</strong>, then change <strong>Spreading Factor to 9</strong> — 910.525 MHz, BW 62.5 kHz, SF 9, CR 5.</li>
     <li>Tap ✔️ (top right) to save and wait for the green success notification.</li>
   </ol>
   <p><strong>Add channels:</strong></p>
@@ -140,17 +140,18 @@ permalink: /wiki/
 <!-- ================= RADIO ================= -->
 <section class="wiki-panel" id="radio" role="tabpanel">
   <h2 id="radio-settings">Radio Settings</h2>
-  <p>Acadiana Mesh uses one radio preset: MeshCore's <strong>USA/Canada (Recommended)</strong>. Every companion and repeater must use the same frequency, bandwidth and spreading factor to hear each other. These are the same settings used across the Gulf Coast mesh, so you can talk to neighboring networks.</p>
+  <p>Acadiana Mesh uses MeshCore's <strong>USA/Canada (Recommended)</strong> preset with the spreading factor changed to <strong>9</strong> (the preset uses 7). Every companion and repeater must use the same frequency, bandwidth and spreading factor to hear each other — a node left on SF 7 won't hear our network.</p>
+  <div class="wiki-note">📝 We tried SF 7 in November 2026 and went back to SF 9 because it wasn't working well for us. We may try SF 7 again in the future.</div>
   <table>
     <thead><tr><th>Setting</th><th>Value</th><th>Explanation</th></tr></thead>
     <tbody>
       <tr><td>Frequency</td><td>910.525 MHz</td><td>Inside the US 902–928 MHz license-free ISM band, which is shared with smart meters, IoT sensors and other LoRa devices.</td></tr>
       <tr><td>Bandwidth</td><td>62.5 kHz</td><td>A narrow channel. Thermal noise is about 3 dB lower than at 125 kHz and 6 dB lower than at 250 kHz, and a narrow channel picks up less interference. The trade-off is less tolerance for multipath and for radios whose frequency drifts.</td></tr>
-      <tr><td>Spreading Factor (SF)</td><td>7</td><td>128 chirps per symbol, 2.048 ms per symbol. Decodes down to roughly −7.5 dB SNR (receiver sensitivity around −127 dBm). Faster on the air than higher spreading factors, so the mesh can carry more traffic.</td></tr>
+      <tr><td>Spreading Factor (SF)</td><td>9</td><td>512 chirps per symbol, 8.192 ms per symbol. Decodes down to roughly −12.5 dB SNR (receiver sensitivity around −132 dBm) — about 5 dB more link budget than SF 7, so weaker, longer links get through. The trade-off is about three times as long on the air per packet, so the mesh carries less traffic.</td></tr>
       <tr><td>Coding Rate (CR)</td><td>5 (4/5)</td><td>25% forward error correction — one parity bit for every four data bits. Keeps packets short on the air.</td></tr>
     </tbody>
   </table>
-  <p><strong>Net result:</strong> a typical 100-byte packet takes about 350 ms on the air.</p>
+  <p><strong>Net result:</strong> a typical 100-byte packet takes about 1.1 seconds on the air.</p>
   <div class="wiki-note">💡 Our <a href="/connect/#settings">Settings tab on Get Connected</a> has the same values in a quick-reference table, plus repeater, region and observer settings.</div>
 </section>
 
@@ -398,37 +399,37 @@ House rooftop</code></pre>
       <tr><td>🟣 BRIDGE</td><td>Variable</td><td>Variable</td><td>ESP32 node bridging two LoRa segments over ESP-NOW</td></tr>
     </tbody>
   </table>
-  <div class="wiki-note">📝 <strong>MeshCore default:</strong> <code>txdelay 0.5</code>. The profiles below change that default. Mean delays are for a typical ~350 ms packet at our radio settings.</div>
+  <div class="wiki-note">📝 <strong>MeshCore default:</strong> <code>txdelay 0.5</code>. The profiles below change that default. Mean delays are for a typical ~1,100 ms packet at our radio settings.</div>
 
   <div class="wiki-profile"><h3>⚫ BACKBONE — ultra-fast point-to-point link</h3>
   <p><strong>Role:</strong> a dedicated backbone link between two specific high-value nodes. <strong>Use when</strong> your repeater is one end of a point-to-point link between two critical infrastructure nodes — minimal delay, maximum throughput.</p>
   <pre class="wiki-code"><code>set txdelay 0.25</code></pre>
-  <p><strong>Why:</strong> the lowest txdelay gives the fastest possible retransmission on a dedicated link — below the MeshCore default of 0.5. Mean delay ~219 ms.</p></div>
+  <p><strong>Why:</strong> the lowest txdelay gives the fastest possible retransmission on a dedicated link — below the MeshCore default of 0.5. Mean delay ~690 ms.</p></div>
 
   <div class="wiki-profile"><h3>🔴 CRITICAL — tower / tall-building infrastructure</h3>
   <p><strong>Role:</strong> highest elevation, most neighbors, backbone of the mesh. <strong>Use when</strong> your repeater is on a tower, tall building or high mast with a clear view of many nodes — you can see 20+ neighbors and you're a key link in the network.</p>
   <pre class="wiki-code"><code>set txdelay 0.3</code></pre>
-  <p><strong>Why:</strong> the highest-reach nodes fire first, covering the most area in one transmission before the channel fills with retransmissions from lower nodes. Since MeshCore doesn't cancel pending retransmits, letting the widest-coverage node go early front-loads useful propagation. Mean delay ~263 ms.</p></div>
+  <p><strong>Why:</strong> the highest-reach nodes fire first, covering the most area in one transmission before the channel fills with retransmissions from lower nodes. Since MeshCore doesn't cancel pending retransmits, letting the widest-coverage node go early front-loads useful propagation. Mean delay ~825 ms.</p></div>
 
   <div class="wiki-profile"><h3>🟠 LINK — mid-elevation bridge</h3>
   <p><strong>Role:</strong> connects critical nodes to local coverage, with a moderate number of neighbors. <strong>Use when</strong> your repeater sits between tall infrastructure and neighborhood coverage — it sees some critical nodes and some local ones (15–20 neighbors is typical).</p>
   <pre class="wiki-code"><code>set txdelay 0.6</code></pre>
-  <p><strong>Why:</strong> fires shortly after the CRITICAL nodes have blanketed the area, filling gaps between tower infrastructure and neighborhood coverage. Mean delay ~525 ms.</p></div>
+  <p><strong>Why:</strong> fires shortly after the CRITICAL nodes have blanketed the area, filling gaps between tower infrastructure and neighborhood coverage. Mean delay ~1,650 ms.</p></div>
 
   <div class="wiki-profile"><h3>🟡 STANDARD — suburban coverage</h3>
   <p><strong>Role:</strong> average position, serves a local area. <strong>Use when</strong> it's a typical install — an elevated spot serving the surrounding area, seeing 5–10 neighbors.</p>
   <pre class="wiki-code"><code>set txdelay 1.0</code></pre>
-  <p><strong>Why:</strong> waits for CRITICAL and LINK nodes to propagate first, then fills in neighborhood coverage. Mean delay ~875 ms.</p></div>
+  <p><strong>Why:</strong> waits for CRITICAL and LINK nodes to propagate first, then fills in neighborhood coverage. Mean delay ~2,750 ms.</p></div>
 
   <div class="wiki-profile"><h3>🟢 LOCAL — ground level / indoor</h3>
   <p><strong>Role:</strong> low elevation, few neighbors, serves the immediate area. <strong>Use when</strong> it's an indoor repeater, low rooftop or ground-level install that sees only 1–3 neighbors.</p>
   <pre class="wiki-code"><code>set txdelay 1.4</code></pre>
-  <p><strong>Why:</strong> low nodes with few neighbors defer to higher infrastructure that covers more area per transmission. Mean delay ~1,225 ms.</p></div>
+  <p><strong>Why:</strong> low nodes with few neighbors defer to higher infrastructure that covers more area per transmission. Mean delay ~3,850 ms.</p></div>
 
   <div class="wiki-profile"><h3>🔵 MOBILE — vehicle / portable repeater</h3>
   <p><strong>Role:</strong> a moving repeater that extends coverage as it travels. <strong>Use when</strong> it's mounted in a vehicle, carried on a hike or otherwise moving through the mesh. Neighbors change constantly, so it defers to fixed infrastructure.</p>
   <pre class="wiki-code"><code>set txdelay 2</code></pre>
-  <p><strong>Why:</strong> the maximum txdelay — the mobile node waits as long as allowed before retransmitting, deferring to fixed repeaters where possible. Mean delay ~1,750 ms.</p></div>
+  <p><strong>Why:</strong> the maximum txdelay — the mobile node waits as long as allowed before retransmitting, deferring to fixed repeaters where possible. Mean delay ~5,500 ms.</p></div>
 
   <div class="wiki-profile"><h3>🟣 BRIDGE — ESP-NOW bridge node</h3>
   <p><strong>Role:</strong> links two physically separated LoRa mesh segments over ESP-NOW WiFi. <strong>Use when</strong> your ESP32-based node is set up as an ESP-NOW bridge, connecting two LoRa segments that can't hear each other. It works as a normal LoRa repeater on its own segment; after it transmits a packet over LoRa, it also forwards it over ESP-NOW to the peer bridge, which injects it into its own segment after a configurable delay.</p>
@@ -445,8 +446,8 @@ set bridge.delay 1000</code></pre>
   <p><strong>The formula:</strong></p>
   <pre class="wiki-code"><code>unit  = estimated_airtime × txdelay
 delay = random whole number of ms, uniformly from 0 to 5 × unit</code></pre>
-  <p>For example, with <code>txdelay 1.0</code> and a 350 ms packet: unit = 350 ms, so the actual delay is anywhere from 0 to 1,750 ms with equal probability — a mean of about 875 ms. It's a continuous spread, not fixed steps.</p>
-  <p><strong>At our settings</strong> (SF 7, BW 62.5 kHz, CR 5) the symbol time is 2.048 ms and typical packets take about 225–460 ms on the air (60–140 bytes). At the ~350 ms midpoint, mean delays per profile are: BACKBONE 219 ms · CRITICAL 263 ms · LINK 525 ms · STANDARD 875 ms · LOCAL 1,225 ms · MOBILE 1,750 ms — the highest-reach nodes fire first and the lowest defer.</p>
+  <p>For example, with <code>txdelay 1.0</code> and a 1,100 ms packet: unit = 1,100 ms, so the actual delay is anywhere from 0 to 5,500 ms with equal probability — a mean of about 2,750 ms. It's a continuous spread, not fixed steps.</p>
+  <p><strong>At our settings</strong> (SF 9, BW 62.5 kHz, CR 5) the symbol time is 8.192 ms and typical packets take about 740–1,480 ms on the air (60–140 bytes). At the ~1,100 ms midpoint, mean delays per profile are: BACKBONE 690 ms · CRITICAL 825 ms · LINK 1,650 ms · STANDARD 2,750 ms · LOCAL 3,850 ms · MOBILE 5,500 ms — the highest-reach nodes fire first and the lowest defer.</p>
   <div class="wiki-warn">⚠️ <strong>Important:</strong> MeshCore doesn't cancel a pending retransmit when it hears another node retransmit the same packet. Every node that receives a flood packet transmits it once. The delay only staggers <em>when</em> each node transmits — reducing simultaneous collisions and deciding which path reaches downstream nodes first.</div>
   <table>
     <thead><tr><th>txdelay</th><th>Delay window</th><th>Collision risk</th><th>Propagation speed</th></tr></thead>

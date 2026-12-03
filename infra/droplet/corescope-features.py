@@ -14,7 +14,7 @@ shutil.copy2(PATH, backup)
 with open(PATH) as f:
     cfg = json.load(f)
 
-# Acadiana Mesh: 910.525 MHz (US), SF7/BW62.5. Defaults otherwise match upstream.
+# Acadiana Mesh: 910.525 MHz (US), SF9/BW62.5. Defaults otherwise match upstream.
 cfg.setdefault("los", {}).update({"enabled": True, "frequencyMhz": 910.525})
 cfg["los"].setdefault("antennaHeightM", 5)
 cfg["los"].setdefault("kFactor", 1.333)
