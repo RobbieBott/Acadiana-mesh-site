@@ -516,9 +516,16 @@
   $('rd-close').addEventListener('click', closeDialog);
   dialog.addEventListener('click', function (e) { if (e.target === dialog) closeDialog(); });
 
+  // #r-<id> opens a repeater; #claim-<id> (the home-page claim finder) opens it with
+  // the claim form showing, then settles on #r-<id> so a reload doesn't reopen the form.
   function openFromHash() {
-    var m = location.hash.match(/^#r-([a-z0-9]+)$/);
-    if (m) openRepeater(m[1], false);
+    var m = location.hash.match(/^#(r|claim)-([a-z0-9]+)$/);
+    if (!m) return;
+    openRepeater(m[2], m[1] === 'claim');
+    if (m[1] !== 'claim' || !current) return;
+    var cta = document.querySelector('#rd-d-body .rd-claim-cta');
+    var btn = cta && !cta.hidden && cta.querySelector('[data-claim]');
+    if (btn) btn.click();
   }
   window.addEventListener('hashchange', openFromHash);
 
