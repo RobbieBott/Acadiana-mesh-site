@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Channels — Acadiana Mesh Communication Groups
+heading: Channels
 description: Browse Acadiana Mesh channels including #acadiana, #lafayette, #wx, #skywarn, and #bot. Learn how MeshCore hashtag channels, region scopes, and encrypted messaging work.
 permalink: /channels/
 ---
