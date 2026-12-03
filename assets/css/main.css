@@ -413,6 +413,10 @@ ul { list-style: none; }
   padding: 4rem 2rem;
 }
 
+.page-container-after-hero {
+  padding-top: 1rem;
+}
+
 .page-title {
   font-size: 2.5rem;
   font-weight: 700;
