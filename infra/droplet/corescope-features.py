@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Turn on CoreScope v3.18+/v3.19 opt-in features in /root/meshcore-data/config.json.
 
-Repeater planner (#/tools/planner), line of sight on packet routes, extra map styles.
+Repeater planner (#/tools/planner), line of sight on packet routes, extra map styles, and
+the region names (hashRegions) CoreScope needs to name a scoped packet in the Scope column.
 Merges only these keys, keeps everything else, writes a backup first, and writes the
 file in place (same inode). Run on the droplet, then: docker restart corescope-prod
   curl -fsSL https://raw.githubusercontent.com/RobbieBott/Acadiana-mesh-site/main/infra/droplet/corescope-features.py -o /tmp/csf.py && python3 /tmp/csf.py
@@ -40,6 +41,16 @@ providers = cfg.setdefault("map", {}).setdefault("tiles", {}).setdefault("provid
 for group in ("usgs", "opentopomap", "eox", "osmfr", "openfreemap", "hillshade"):
     providers.setdefault(group, {})["enabled"] = True
 
+# Region scope names. A transport-scoped packet carries a 2-byte code that CoreScope can only
+# name when the region is listed here (key = SHA256("#name")[:16]); otherwise the Scope column
+# says "unknown". Ours (the set our repeaters define) plus the neighbouring Louisiana scopes
+# from Gulf Coast's region sheet. Keeps any names already configured, in order.
+REGIONS = ["#us", "#us-la", "#us-la-lft", "#us-gc", "#us-southeast", "#us-south", "#us-east",
+           "#us-la-lc", "#us-la-msy", "#us-la-gno", "#us-la-btr", "#us-la-mlu"]
+# "#belgium" / "#eu" are config.example.json placeholders, not ours.
+have = [r for r in (cfg.get("hashRegions") or []) if r not in ("#belgium", "#eu")]
+cfg["hashRegions"] = have + [r for r in REGIONS if r not in have and r.lstrip("#") not in have]
+
 with open(PATH, "w") as f:  # in place: keeps the inode for the bind mount
     json.dump(cfg, f, indent=2)
     f.write("\n")
@@ -50,3 +61,4 @@ print("planner:", {k: v for k, v in planner.items() if k != "userReach"})
 print("terrain:", cfg["terrain"])
 print("webSocket.trustedProxies:", ws["trustedProxies"])
 print("map providers on:", sorted(g for g, v in providers.items() if isinstance(v, dict) and v.get("enabled")))
+print("hashRegions:", cfg["hashRegions"])
