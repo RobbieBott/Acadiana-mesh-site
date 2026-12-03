@@ -142,7 +142,7 @@ permalink: /channels/
   </div>
   <div class="channel-card">
     <div class="channel-name">#test</div>
-    <p>Connection testing. Send <code>test</code>, <code>ping</code>, <code>ping link</code>, <code>path</code>, or <code>snr</code>.</p>
+    <p>Connection testing. Send <code>test</code>, <code>snr</code>, <code>ping</code>, or <code>path</code>. Add <code>link</code> (<code>test link</code>, <code>ping link</code>) for a map of your message's route.</p>
     <div class="channel-region-label">Key Type</div>
     <span class="channel-region">Hashtag derived</span>
     <div class="channel-region-label">Region Scope</div>
@@ -244,8 +244,9 @@ permalink: /channels/
         <table>
           <tr><td>ping</td><td>Check if the bot is online — replies Pong!</td></tr>
           <tr><td>ping link</td><td>🏓 Pong plus a link to a map of the route your message took</td></tr>
-          <tr><td>test</td><td>Signal report — hops, SNR, and RSSI for your message, plus a link to a map of the route it took. SNR higher is better; RSSI closer to 0 is stronger.</td></tr>
-          <tr><td>snr</td><td>Same signal report as <code>test</code></td></tr>
+          <tr><td>test</td><td>Signal report — hops, SNR, and RSSI for your message. SNR higher is better; RSSI closer to 0 is stronger.</td></tr>
+          <tr><td>test link</td><td>Signal report plus a link to a map of the route your message took</td></tr>
+          <tr><td>snr</td><td>Same signal report as <code>test</code> (<code>snr link</code> adds the route map)</td></tr>
           <tr><td>help</td><td>List available commands</td></tr>
           <tr><td>channels</td><td>List active network channels</td></tr>
            <tr><td>hfcond</td><td>HF radio propagation conditions — solar flux, A-index, and K-index for amateur radio operators planning HF communications</td></tr>
