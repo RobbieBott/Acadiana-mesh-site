@@ -105,6 +105,10 @@ permalink: /repeaters/
     <div id="rd-prefix-result" class="rd-check-result" aria-live="polite"></div>
   </div>
 
+  <h3 class="rd-shared-title">Repeaters sharing a prefix</h3>
+  <p class="rd-muted">Each repeater in a message's path is recorded by the first byte or two of its public key. When repeaters share those bytes, a direct message can be passed along by the wrong repeater (or by more than one), and paths, traces and the analyzer can't tell them apart. This list updates from what the mesh is hearing right now.</p>
+  <div id="rd-shared" class="rd-shared" aria-live="polite"><p class="rd-muted">Checking the mesh…</p></div>
+
   <div class="rd-table-wrap">
     <table class="rd-table">
       <thead><tr><th>Repeater</th><th>Prefix</th></tr></thead>
@@ -137,5 +141,6 @@ permalink: /repeaters/
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="{{ '/assets/js/tabs.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/prefix-groups.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/js/repeaters.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/js/observers.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

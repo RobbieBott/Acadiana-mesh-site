@@ -287,6 +287,11 @@ sitemap: false
         <h2>Owner Emails</h2>
         <p class="rd-muted" id="rm-mail-mode"></p>
         <p id="rm-mail-status" role="status" aria-live="polite"></p>
+        <section class="rm-card" id="rm-shared-card">
+          <div class="rm-head"><h3>Shared prefixes</h3><button class="btn btn-secondary" type="button" id="rm-shared-refresh">Refresh</button></div>
+          <p class="rd-muted">Repeaters the mesh is hearing that share a prefix (the first bytes of their public key). <strong>Draft email</strong> fills in the form below for that group's owners and explains why it matters. Review it, then send as usual.</p>
+          <div id="rm-shared-list"><p class="rd-muted">Loading…</p></div>
+        </section>
         <form class="rm-card rm-form" id="rm-mail-form">
           <div class="rm-grid">
             <div class="rm-field"><span id="rm-mail-scope-label">Send to</span>
@@ -577,6 +582,7 @@ sitemap: false
 
 <datalist id="rm-nodes"></datalist>
 <script src="https://cdn.jsdelivr.net/npm/pocketbase@0.28.2/dist/pocketbase.umd.js"></script>
+<script src="{{ '/assets/js/prefix-groups.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/js/owner-mail.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/js/directory-activity.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/js/repeaters-manage.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

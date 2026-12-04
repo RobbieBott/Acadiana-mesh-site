@@ -554,6 +554,32 @@
         '<td>' + (x.code ? '<span class="rd-mono' + (x.derived ? ' rd-derived' : '') + '"' + (x.derived ? ' title="From the public key"' : '') + '>' + esc(x.code) + '</span>' : '<span class="rd-muted">—</span>') + '</td></tr>';
     }).join('') || '<tr><td colspan="2">No prefixes yet.</td></tr>';
     checkPrefix();
+    renderShared();
+  }
+
+  // Repeaters the mesh hears that share a 2-byte or 1-byte prefix (live).
+  function renderShared() {
+    var box = $('rd-shared');
+    if (!box || !window.PrefixGroups) return;
+    if (!liveReady) { box.innerHTML = '<p class="rd-muted">Checking the mesh…</p>'; return; }
+    if (!liveNodes.length) { box.innerHTML = '<p class="rd-muted">The analyzer couldn’t be reached, so this list isn’t available right now.</p>'; return; }
+    var g = window.PrefixGroups.build(repeaters, liveNodes);
+    var group = function (x, cls, note) {
+      return '<div class="rd-shared-group"><div class="rd-shared-head"><span class="rd-mono rd-shared-code">' + esc(x.code) + '</span>' +
+        '<span class="rd-pill ' + cls + '">' + note + '</span><span class="rd-muted">' + x.members.length + ' repeaters</span></div><ul>' +
+        x.members.map(function (m) {
+          return '<li>' + (m.listed ? '<a href="#r-' + esc(m.id) + '" data-open="' + esc(m.id) + '">' + esc(m.name) + '</a>' : esc(m.name) + ' <span class="rd-muted">(not in the directory)</span>') + ' <span class="rd-mono">' + esc(m.code) + '</span>' +
+            (m.area ? ' <span class="rd-muted">· ' + esc(m.area) + '</span>' : '') + (m.heard ? ' <span class="rd-muted">· heard ' + esc(ago(m.heard)) + '</span>' : '') + '</li>';
+        }).join('') + '</ul></div>';
+    };
+    var html = '<p class="rd-shared-sum">Out of <strong>' + g.counted + '</strong> repeaters heard on the mesh: <strong>' + g.twoByte.length +
+      '</strong> ' + (g.twoByte.length === 1 ? 'group shares' : 'groups share') + ' a 2-byte prefix, <strong>' + g.oneByte.length + '</strong> share a 1-byte prefix.</p>';
+    if (g.twoByte.length) html += '<h4>Same 2-byte prefix</h4><p class="rd-muted">These look identical even on 2-byte paths, which our repeaters use. Fix these first.</p>' +
+      g.twoByte.map(function (x) { return group(x, 'bad', '2-byte'); }).join('');
+    if (g.oneByte.length) html += '<h4>Same 1-byte prefix</h4><p class="rd-muted">Companions and repeaters still on 1-byte paths can’t tell these apart.</p>' +
+      g.oneByte.map(function (x) { return group(x, 'warn', '1-byte'); }).join('');
+    if (!g.twoByte.length && !g.oneByte.length) html += '<p><span class="rd-pill ok">All clear</span> Every repeater on the mesh has its own prefix.</p>';
+    box.innerHTML = html;
   }
   // A prefix is whole bytes (4 or 6 hex characters). MeshCore throws away keys
   // whose first byte is 00 or FF ("reserved id hashes"), so those never occur.

@@ -187,9 +187,97 @@ window.createOwnerMail = function (pb, $, onAccess) {
   }
 
   function open() {
-    load(true);
+    load(true).then(loadShared);
     loadSamples();
   }
+
+  // ── shared prefixes: draft a coordination email per group ──
+  var sharedGroups = [];
+  var sharedList = $('rm-shared-list');
+  function analyzerUrl() {
+    var root = document.getElementById('rm');
+    return ((root && root.getAttribute('data-analyzer')) || 'https://analyzer.acadianamesh.com').replace(/\/$/, '');
+  }
+  function loadShared() {
+    var current = generation;
+    sharedList.innerHTML = '<p class="rd-muted">Checking the mesh…</p>';
+    return Promise.all([
+      pb.collection('repeaters_public').getFullList({ fields: 'id,name,area,status,public_key,prefix_2byte' }),
+      fetch(analyzerUrl() + '/api/nodes?limit=2000').then(function (r) { return r.json(); })
+    ]).then(function (res) {
+      if (current !== generation) return;
+      var g = window.PrefixGroups.build(res[0], res[1].nodes || []);
+      sharedGroups = g.twoByte.concat(g.oneByte);
+      renderShared(g);
+    }).catch(function () {
+      if (current === generation) sharedList.innerHTML = '<p class="rd-muted">Couldn’t load the repeaters or the analyzer. Try Refresh.</p>';
+    });
+  }
+  function renderShared(g) {
+    var owned = {};
+    catalog.devices.forEach(function (d) { owned[d.id] = 1; });
+    sharedList.replaceChildren();
+    var sum = document.createElement('p');
+    sum.textContent = g.counted + ' repeaters heard on the mesh · ' + g.twoByte.length + ' share a 2-byte prefix · ' + g.oneByte.length + ' share a 1-byte prefix.';
+    sharedList.append(sum);
+    if (!sharedGroups.length) return;
+    var table = document.createElement('table');
+    table.className = 'rd-table rm-shared-table';
+    table.innerHTML = '<thead><tr><th scope="col">Prefix</th><th scope="col">Repeaters</th><th scope="col">Email</th></tr></thead>';
+    var body = document.createElement('tbody');
+    sharedGroups.forEach(function (group, index) {
+      var tr = document.createElement('tr');
+      var code = document.createElement('td');
+      code.innerHTML = '<span class="rd-mono">' + group.code + '</span> <span class="rd-pill ' + (group.bytes === 2 ? 'bad' : 'warn') + '">' + group.bytes + '-byte</span>';
+      var names = document.createElement('td');
+      var reachable = 0;
+      group.members.forEach(function (m, i) {
+        var has = m.listed && !!owned['repeater:' + m.id];
+        if (has) reachable++;
+        var line = document.createElement('div');
+        line.textContent = m.name + ' · ' + m.code + (has ? '' : m.listed ? ' · no registered owner' : ' · not in the directory');
+        if (!has) line.className = 'rd-muted';
+        names.append(line);
+      });
+      var act = document.createElement('td');
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-secondary';
+      btn.textContent = 'Draft email';
+      btn.disabled = !reachable;
+      btn.title = reachable ? reachable + ' of ' + group.members.length + ' have a registered owner' : 'None of these repeaters has a registered owner';
+      btn.addEventListener('click', function () { draftFor(index); });
+      act.append(btn);
+      tr.append(code, names, act);
+      body.append(tr);
+    });
+    table.append(body);
+    var wrap = document.createElement('div');
+    wrap.className = 'rd-table-wrap';
+    wrap.append(table);
+    sharedList.append(wrap);
+  }
+  function draftFor(index) {
+    var group = sharedGroups[index];
+    if (!group) return;
+    var text = window.PrefixGroups.draft(group);
+    form.elements.scope.value = 'devices';
+    form.elements.template.value = 'network';
+    form.elements.buttonMode.value = 'custom';
+    form.elements.buttonUrl.value = 'https://acadianamesh.com/repeaters/#prefixes';
+    form.elements.subject.value = text.subject;
+    form.elements.message.value = text.message;
+    refreshSelects.forEach(function (refresh) { refresh(); });
+    syncButtonFields();
+    showTargets();
+    var ids = group.members.filter(function (m) { return m.listed; }).map(function (m) { return 'repeater:' + m.id; });
+    form.querySelectorAll('input[name=mail-target]').forEach(function (input) { input.checked = ids.indexOf(input.value) >= 0; });
+    clearPreview();
+    renderSample();
+    status.textContent = 'Drafted an email for the ' + group.code + ' group. Check the recipients and wording, then Review recipients.';
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  $('rm-shared-refresh').addEventListener('click', function () { load(true).then(loadShared); });
 
   function renderSample() {
     if (!samples || preview) return;
