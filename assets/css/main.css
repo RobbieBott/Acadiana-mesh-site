@@ -1416,3 +1416,16 @@ ul { list-style: none; }
   .cf-item { flex-direction: column; align-items: stretch; gap: 0.6rem; }
   .cf-go { text-align: center; }
 }
+
+/* Repeater directory: repeaters sharing a prefix (public Prefixes tab) */
+.rd-shared-title { margin: 1.75rem 0 0.4rem; }
+.rd-shared { margin: 0.75rem 0 1.5rem; }
+.rd-shared h4 { margin: 1.1rem 0 0.25rem; font-size: 1rem; }
+.rd-shared-sum { margin: 0 0 0.5rem; }
+.rd-shared-group { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.65rem 0.9rem; margin: 0.5rem 0; }
+.rd-shared-head { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.3rem; }
+.rd-shared-code { font-size: 1.05rem; font-weight: 700; }
+.rd-shared-group ul { margin: 0; padding-left: 1.1rem; }
+.rd-shared-group li { margin: 0.15rem 0; overflow-wrap: anywhere; }
+.rm-shared-table td { vertical-align: top; }
+.rm-shared-table td > div + div { margin-top: 0.15rem; }
