@@ -73,7 +73,7 @@ description: Live network health reports for the Acadiana Mesh. See which repeat
     <div class="report-section wiki-panel" id="hash" role="tabpanel">
       <div class="report-section-header">
         <h2>Path Hash Size <span class="report-badge badge-warn" id="hash-count"></span></h2>
-        <p>How many bytes each repeater uses for its ID when it stamps a packet's path, as seen in its adverts. <strong>2-byte</strong> is what we recommend for Acadiana repeaters — it practically ends ID collisions between repeaters. Repeaters still on <strong>1-byte</strong> should send <code>set path.hash.mode 1</code> on the Command Line (needs firmware 1.14 or newer; 1.14.1+ recommended). See the <a href="{{ '/wiki/#path-hash' | relative_url }}">Wiki</a> for what each size means.</p>
+        <p>How many bytes each repeater uses for its ID when it stamps a packet's path, as seen in its adverts. <strong>2-byte</strong> is what we use on every Acadiana companion and repeater — it practically ends ID collisions between repeaters. Repeaters still on <strong>1-byte</strong> should send <code>set path.hash.mode 1</code> on the Command Line (needs firmware 1.14 or newer; 1.14.1+ recommended). See the <a href="{{ '/wiki/#path-hash' | relative_url }}">Wiki</a> for what each size means.</p>
       </div>
       <div class="hash-chart" id="hash-chart" role="img" aria-label="Repeaters by path hash size"></div>
       <div class="table-wrap">

@@ -53,6 +53,7 @@ permalink: /wiki/
     <li>Tap the ⚙️ icon (top right).</li>
     <li>Set your <strong>name</strong>.</li>
     <li>Set the radio preset to <strong>USA/Canada (Recommended)</strong>, then change <strong>Spreading Factor to 9</strong> — 910.525 MHz, BW 62.5 kHz, SF 9, CR 5.</li>
+    <li>Set the <strong>path hash size to 2 bytes</strong> (path hash mode 1). We use 2-byte on every companion and repeater; see <a href="#path-hash">Path hash mode</a>. Needs firmware 1.14 or newer.</li>
     <li>Tap ✔️ (top right) to save and wait for the green success notification.</li>
   </ol>
   <p><strong>Add channels:</strong></p>
@@ -148,6 +149,7 @@ permalink: /wiki/
       <tr><td>Frequency</td><td>910.525 MHz</td><td>Inside the US 902–928 MHz license-free ISM band, which is shared with smart meters, IoT sensors and other LoRa devices.</td></tr>
       <tr><td>Bandwidth</td><td>62.5 kHz</td><td>A narrow channel. Thermal noise is about 3 dB lower than at 125 kHz and 6 dB lower than at 250 kHz, and a narrow channel picks up less interference. The trade-off is less tolerance for multipath and for radios whose frequency drifts.</td></tr>
       <tr><td>Spreading Factor (SF)</td><td>9</td><td>512 chirps per symbol, 8.192 ms per symbol. Decodes down to roughly −12.5 dB SNR (receiver sensitivity around −132 dBm) — about 5 dB more link budget than SF 7, so weaker, longer links get through. The trade-off is about three times as long on the air per packet, so the mesh carries less traffic.</td></tr>
+      <tr><td>Path hash size</td><td>2 bytes (mode 1)</td><td>How each repeater is named in a message's path. We use 2-byte on every companion and repeater so paths and replies don't get mixed up between repeaters that share a first byte. See <a href="#path-hash">Path hash mode</a>.</td></tr>
       <tr><td>Coding Rate (CR)</td><td>5 (4/5)</td><td>25% forward error correction — one parity bit for every four data bits. Keeps packets short on the air.</td></tr>
     </tbody>
   </table>
@@ -475,7 +477,7 @@ powersaving on</code></pre>
       <tr><td><code>multi.acks</code></td><td>1</td><td>Sends redundant ACKs for more reliable delivery confirmation</td></tr>
       <tr><td><code>advert.interval</code></td><td>240</td><td>Local (zero-hop) advert every 240 minutes, to neighbors only</td></tr>
       <tr><td><code>guest.password</code></td><td>(blank)</td><td>Lets community members check the repeater's status</td></tr>
-      <tr><td><code>path.hash.mode</code></td><td>1</td><td>2-byte repeater IDs in packet paths instead of 1-byte — far fewer collisions between repeaters</td></tr>
+      <tr><td><code>path.hash.mode</code></td><td>1</td><td>2-byte repeater IDs in packet paths instead of 1-byte — far fewer collisions between repeaters. Companions use 2-byte too.</td></tr>
       <tr><td><code>loop.detect</code></td><td>minimal</td><td>Rejects flood packets that appear to be looping</td></tr>
       <tr><td><code>powersaving</code></td><td>on</td><td>Light sleep between activity, where the board supports it</td></tr>
     </tbody>
@@ -489,16 +491,17 @@ powersaving on</code></pre>
   <p>Repeaters periodically announce themselves so other nodes can find them. The local advert every 240 minutes is a zero-hop broadcast to immediate neighbors only, so it doesn't add traffic across the whole mesh.</p>
 
   <h3 id="path-hash">Path hash mode</h3>
+  <div class="wiki-note">📝 <strong>Acadiana Mesh uses 2-byte path hashes (mode 1) on every node: companions and repeaters.</strong> On a repeater send <code>set path.hash.mode 1</code>. On a companion, set the path hash size to 2 bytes in the app's settings, or send <code>set path.hash.mode 1</code> on its USB command line.</div>
   <p>When a repeater forwards a flood packet, it stamps a short identity hash (a prefix of its public key) into the packet's path. That path record is what makes MeshCore efficient: the destination can read exactly which repeaters the packet went through and send replies straight back along the same route, without flooding the whole network again. <code>path.hash.mode</code> sets the size of each stamp:</p>
   <table>
     <thead><tr><th>Mode</th><th>Bytes per hop</th><th>Unique IDs</th><th>Max hops</th><th>Practical effect</th></tr></thead>
     <tbody>
       <tr><td>0 (default)</td><td>1</td><td>256</td><td>64</td><td>High collision risk in larger networks. Paths become ambiguous — you can't tell which repeaters a message really passed through, and replies may be misrouted.</td></tr>
-      <tr><td>1 (recommended)</td><td>2</td><td>65,536</td><td>32</td><td>Collisions are negligible at our scale. Paths accurately identify each hop, so routing works correctly. 32 hops is well above real network depth.</td></tr>
+      <tr><td>1 (we use this)</td><td>2</td><td>65,536</td><td>32</td><td>Collisions are negligible at our scale. Paths accurately identify each hop, so routing works correctly. 32 hops is well above real network depth.</td></tr>
       <tr><td>2</td><td>3</td><td>~16.7 million</td><td>21</td><td>Virtually no collisions. Only useful for very large or dense deployments; the lower hop limit may limit wide-area coverage.</td></tr>
     </tbody>
   </table>
-  <p>The hash size is recorded in each packet, so forwarding repeaters read it and adapt automatically. The mode only affects packets <em>your</em> node originates — a repeater set to any mode still forwards flood packets whatever mode the sender used.</p>
+  <p>The hash size is recorded in each packet, so forwarding repeaters read it and adapt automatically. The mode only affects packets <em>your</em> node originates — a repeater set to any mode still forwards flood packets whatever mode the sender used. That's why companions need it too: a message you send on 1-byte gets 1-byte hops all the way along, even through 2-byte repeaters.</p>
   <div class="wiki-warn">⚠️ <strong>Firmware requirement:</strong> multi-byte path hashes arrived in MeshCore <strong>v1.14.0</strong>. Repeaters on older firmware only use 1-byte hashes and can't correctly read 2-byte paths, so those hops show up garbled or ambiguous. Our <a href="/reports/">Reports page</a> lists repeaters that appear to still be on older firmware.</div>
   <p><strong>Why collisions corrupt paths:</strong> with only 256 possible 1-byte values, two repeaters in the same network can easily share one. The path then becomes ambiguous — a hash could mean either repeater — so the path you see is unreliable and replies sent along it can be handed to the wrong repeater at the collision. With 2-byte stamps there are 65,536 values, and the chance of two Acadiana repeaters sharing one is negligible.</p>
 
