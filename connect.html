@@ -32,6 +32,9 @@ In the MeshCore app, pick the **USA/Canada (Recommended)** preset and change **S
 | Bandwidth | 62.5 kHz |
 | Spreading Factor | 9 |
 | Coding Rate | 5 |
+| Path hash size | 2 bytes |
+
+Also set the **path hash size to 2 bytes** in the app's settings (firmware 1.14 or newer). We use 2-byte on every companion and repeater so message paths don't get mixed up. [Why it matters →]({{ '/wiki/#path-hash' | relative_url }})
 
 See the [Settings](#settings) tab for repeater and observer settings.
 
@@ -241,6 +244,9 @@ The same settings apply to **companions and repeaters**:
 | Bandwidth | 62.5 kHz |
 | Spreading Factor | 9 |
 | Coding Rate | 5 |
+| Path hash size | 2 bytes (`path.hash.mode 1`) |
+
+We use **2-byte path hashes on every companion and repeater**. On a companion, set the path hash size to 2 bytes in the app's settings (firmware 1.14 or newer); repeaters use `set path.hash.mode 1` below. [Why it matters →]({{ '/wiki/#path-hash' | relative_url }})
 
 ## Recommended Repeater CLI Settings
 
