@@ -134,7 +134,7 @@
         liveReady = true;
         if (repeaters.length) { render(); renderPrefixes(); refreshDialog(); }
       })
-      .catch(function () { liveReady = true; if (repeaters.length) render(); });
+      .catch(function () { liveReady = true; if (repeaters.length) { render(); renderPrefixes(); } });
   }
   function fail(msg) {
     $('rd-loading').hidden = true;
@@ -541,18 +541,51 @@
     return rows.filter(function (x) { var k = x.code + '|' + x.who; if (seen[k]) return false; seen[k] = 1; return true; });
   }
   function renderPrefixes() {
+    // Who shares a 2-byte or 1-byte prefix with whom, from the keys the mesh hears.
+    var shares = {};
+    if (liveReady && liveNodes.length && window.PrefixGroups) {
+      var g = window.PrefixGroups.build(repeaters, liveNodes);
+      g.twoByte.concat(g.oneByte).forEach(function (grp) {
+        grp.members.forEach(function (m) {
+          if (!m.listed) return;
+          var mine = shares[m.id] = shares[m.id] || { key: m.code, list: [] };
+          grp.members.forEach(function (o) {
+            if (o === m || mine.list.some(function (x) { return x.name === o.name && x.code === o.code; })) return;
+            mine.list.push({ code: grp.code, bytes: grp.bytes, name: o.name, id: o.listed ? o.id : '', full: o.code });
+          });
+        });
+      });
+    }
     // one row per repeater (its 3-byte prefix), then one per reservation
     var rows = repeaters.map(function (r) {
       var p3 = prefix3(r);
-      return { who: r.name, id: r.id, code: p3 ? p3.code : '', derived: p3 && p3.derived };
+      return { who: r.name, id: r.id, code: p3 ? p3.code : '', derived: p3 && p3.derived, share: shares[r.id] };
     });
     prefixes.forEach(function (p) { rows.push({ who: p.label || '—', reserved: true, code: p.code.toUpperCase() }); });
     rows.sort(function (a, b) { return (a.code || 'ZZZZZZ').localeCompare(b.code || 'ZZZZZZ') || a.who.localeCompare(b.who); });
+    // highlight the leading characters this row's code shares with others
+    var codeCell = function (x) {
+      if (!x.code) return '<span class="rd-muted">—</span>';
+      var n = 0;
+      if (x.share) x.share.list.forEach(function (s) { if (x.code.indexOf(s.code) === 0) n = Math.max(n, s.code.length); });
+      var shown = n ? '<mark class="rd-shared-mark">' + esc(x.code.slice(0, n)) + '</mark>' + esc(x.code.slice(n)) : esc(x.code);
+      return '<span class="rd-mono' + (x.derived ? ' rd-derived' : '') + '"' + (x.derived ? ' title="From the public key"' : '') + '>' + shown + '</span>';
+    };
+    var shareCell = function (x) {
+      if (!x.id) return '';
+      if (!liveReady) return '<span class="rd-muted">Checking…</span>';
+      if (!x.share) return x.code ? '<span class="rd-muted">None</span>' : '';
+      return x.share.list.sort(function (a, b) { return b.bytes - a.bytes || a.name.localeCompare(b.name); }).map(function (s) {
+        var name = s.id ? '<a href="#r-' + esc(s.id) + '" data-open="' + esc(s.id) + '">' + esc(s.name) + '</a>' : esc(s.name) + ' <span class="rd-muted">(not in the directory)</span>';
+        return '<div class="rd-share-line"><span class="rd-pill ' + (s.bytes === 2 ? 'bad' : 'warn') + '">' + esc(s.code) + '</span> ' + name +
+          ' <span class="rd-mono rd-muted">' + esc(s.full) + '</span></div>';
+      }).join('');
+    };
     $('rd-prefix-body').innerHTML = rows.map(function (x) {
       return '<tr><td>' + (x.id ? '<a href="#r-' + esc(x.id) + '" data-open="' + esc(x.id) + '">' + esc(x.who) + '</a>'
         : esc(x.who) + ' <span class="rd-pill info">Reserved</span>') + '</td>' +
-        '<td>' + (x.code ? '<span class="rd-mono' + (x.derived ? ' rd-derived' : '') + '"' + (x.derived ? ' title="From the public key"' : '') + '>' + esc(x.code) + '</span>' : '<span class="rd-muted">—</span>') + '</td></tr>';
-    }).join('') || '<tr><td colspan="2">No prefixes yet.</td></tr>';
+        '<td>' + codeCell(x) + '</td><td>' + shareCell(x) + '</td></tr>';
+    }).join('') || '<tr><td colspan="3">No prefixes yet.</td></tr>';
     checkPrefix();
     renderShared();
   }

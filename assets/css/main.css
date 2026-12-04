@@ -1429,3 +1429,6 @@ ul { list-style: none; }
 .rd-shared-group li { margin: 0.15rem 0; overflow-wrap: anywhere; }
 .rm-shared-table td { vertical-align: top; }
 .rm-shared-table td > div + div { margin-top: 0.15rem; }
+.rd-shared-mark { background: rgba(249, 77, 0, 0.28); color: inherit; border-radius: 3px; padding: 0 1px; }
+.rd-share-line { margin: 0.1rem 0; overflow-wrap: anywhere; }
+.rd-share-line .rd-pill { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }

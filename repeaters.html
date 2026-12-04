@@ -111,11 +111,11 @@ permalink: /repeaters/
 
   <div class="rd-table-wrap">
     <table class="rd-table">
-      <thead><tr><th>Repeater</th><th>Prefix</th></tr></thead>
-      <tbody id="rd-prefix-body"><tr><td colspan="2">Loading…</td></tr></tbody>
+      <thead><tr><th>Repeater</th><th>Prefix</th><th>Shares a prefix with</th></tr></thead>
+      <tbody id="rd-prefix-body"><tr><td colspan="3">Loading…</td></tr></tbody>
     </table>
   </div>
-  <p class="rd-foot">Repeaters show their 3-byte prefix. Grey ones come straight from the repeater's public key; the others were reserved. A prefix is 4 or 6 characters (0–9, A–F) and can't start with 00 or FF, which MeshCore keeps for itself. Reserved a prefix? <a href="{{ '/repeaters/manage/' | relative_url }}#prefixes">Sign in</a> with the same email to rename or release it.</p>
+  <p class="rd-foot">Repeaters show their 3-byte prefix. Grey ones come straight from the repeater's public key; the others were reserved. <strong>Shares a prefix with</strong> lists the repeaters on the air whose key starts with the same 2 or 1 bytes (highlighted), worked out from the keys the mesh hears. A prefix is 4 or 6 characters (0–9, A–F) and can't start with 00 or FF, which MeshCore keeps for itself. Reserved a prefix? <a href="{{ '/repeaters/manage/' | relative_url }}#prefixes">Sign in</a> with the same email to rename or release it.</p>
 </section>
 
   </div>
