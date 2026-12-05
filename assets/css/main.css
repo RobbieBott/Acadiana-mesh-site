@@ -1496,8 +1496,12 @@ ul { list-style: none; }
 .wiki-guide-card code { font-size: 0.85em; }
 @media (max-width: 999px) { .wiki-guides-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) {
-  .wiki-guides { padding: 0.5rem 1rem 0; }
-  .wiki-guides-grid { grid-template-columns: 1fr; gap: 0.6rem; }
-  .wiki-guide-card { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 0.6rem; padding: 0.8rem 1rem; }
-  .wiki-guide-card span:not(.wiki-guide-icon) { flex-basis: 100%; }
+  .wiki-guides { padding: 0.25rem 0 0; }
+  .wiki-guides-h { padding: 0 1rem; margin-bottom: 0.5rem; }
+  .wiki-guides-grid { display: flex; gap: 0.6rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 1rem 0.5rem; scrollbar-width: none; }
+  .wiki-guides-grid::-webkit-scrollbar { display: none; }
+  .wiki-guide-card { flex: 0 0 72%; scroll-snap-align: start; padding: 0.75rem 0.9rem; font-size: 0.85rem; }
+  .wiki-guide-card strong { font-size: 0.95rem; }
+  .wiki-guide-icon { font-size: 1.15rem; }
+  .wiki-guides-h::after { content: " · swipe →"; font-weight: 500; letter-spacing: 0; text-transform: none; }
 }
