@@ -86,11 +86,12 @@ permalink: /wiki/
     <thead><tr><th>Result</th><th>Meaning</th></tr></thead>
     <tbody>
       <tr><td>heard 1+ repeats</td><td>✅ Success — your message reached one or more repeaters</td></tr>
-      <tr><td>heard 0 repeats</td><td>❌ No repeater heard your message</td></tr>
+      <tr><td>heard 0 repeats</td><td>⚠️ Your node didn't hear a repeater pass it on. Nodes in direct range may still have received it (see below)</td></tr>
     </tbody>
   </table>
+  <div class="wiki-note">📡 <strong>0 repeats doesn't mean nobody got it.</strong> Nodes talk to each other directly when they're in range of each other, without a repeater. A friend's companion across the street can hear your message straight from your radio even though no repeater repeated it. “Heard X repeats” only counts repeaters your own node heard passing your message on. It's also possible a repeater did repeat it but your node didn't hear that rebroadcast. Repeats are what carry a message beyond direct range, so 0 repeats means it probably didn't travel far.</div>
   <div class="wiki-note">⏳ <strong>Give the mesh time.</strong> Messages travel hop by hop, so they can take a while — especially over longer distances or many hops. Commands such as <code>test</code>, <code>path</code> and <code>ping</code> can take up to 30 seconds to cross the mesh, get a reply and come back. If nothing happens right away, wait 30 seconds before trying again.</div>
-  <p><strong>If you see 0 repeats:</strong></p>
+  <p><strong>If you keep seeing 0 repeats and want to reach the wider mesh:</strong></p>
   <ul>
     <li>Double-check your <a href="#radio">radio settings</a>.</li>
     <li>Check the <a href="{{ site.map_url }}" target="_blank" rel="noopener">Live Map</a> for repeaters near you.</li>
