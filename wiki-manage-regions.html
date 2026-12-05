@@ -20,6 +20,7 @@ permalink: /wiki/manage-regions/
 </ul>
 <p>A repeater in the Acadiana area should carry these seven regions. Type them exactly as shown, lowercase:</p>
 <p class="guide-regions"><code>us</code> <code>us-la</code> <code>us-la-lft</code> <code>us-gc</code> <code>us-southeast</code> <code>us-south</code> <code>us-east</code></p>
+<div class="wiki-warn">⚠️ <strong>At an absolute minimum, every repeater must have <code>us-la-lft</code>.</strong> Our regional channels (#acadiana, #lafayette, #wx, #skywarn, #bot, #test) and the bots are all scoped to it, so a repeater without it won't carry any of that traffic. Add the other six too, but never leave this one out.</div>
 <p class="guide-muted">Outside the Lafayette area? The <a href="{{ '/wiki/#region-finder' | relative_url }}">Scope Finder</a> gives the codes for your repeater's location. Each region stands on its own: allowing <code>us-la</code> doesn't carry <code>us-la-lft</code>, so add every one.</p>
 
 <div class="guide-step">
@@ -45,13 +46,13 @@ permalink: /wiki/manage-regions/
 <div class="guide-step">
   <div class="guide-text">
     <h2><span class="guide-num">3</span> Add a region</h2>
-    <p>The list shows what the repeater already carries. A new repeater only has <code>*</code>.</p>
+    <p>The list shows what the repeater already carries. A new repeater only has <code>*</code>. Tap the <strong>⋮</strong> menu at the top right, then:</p>
     <ol class="guide-marks">
-      <li>Tap the <strong>⋮</strong> menu at the top right and choose <strong>Add Region</strong>.</li>
-      <li><code>*</code> is “Packets without region scope”, such as the Public channel. Leave it at <strong>Flood Allowed</strong>.</li>
+      <li>Tap <strong>Add Region</strong>.</li>
     </ol>
+    <p class="guide-muted">Leave <code>*</code> (“Packets without region scope”, such as the Public channel) at <strong>Flood Allowed</strong>, and leave <strong>Configure Default Region</strong> alone: we don't use a default region on repeaters.</p>
   </div>
-  <figure class="guide-shot"><img src="{{ shots }}3-empty.png" width="600" height="652" loading="lazy" alt="Manage Regions list with only the * region, the top-right menu highlighted"></figure>
+  <figure class="guide-shot"><img src="{{ shots }}3-menu.png" width="600" height="633" loading="lazy" alt="Manage Regions with the top-right menu open and Add Region highlighted"></figure>
 </div>
 
 <div class="guide-step">
@@ -69,7 +70,7 @@ permalink: /wiki/manage-regions/
   <div class="guide-text">
     <h2><span class="guide-num">5</span> Repeat for each region</h2>
     <p>You'll see <strong>Region has been added!</strong> and the new region in the list with <strong>Flood Allowed</strong>. The orange bar means the changes aren't saved yet.</p>
-    <p>Repeat steps 3 and 4 until all seven regions are listed.</p>
+    <p>Repeat steps 3 and 4 until all seven regions are listed. Start with <code>us-la-lft</code> if you're short on time: it's the one every repeater must have.</p>
   </div>
   <figure class="guide-shot"><img src="{{ shots }}5-added.png" width="600" height="1304" loading="lazy" alt="Manage Regions showing us-la just added and the orange 'You have unsaved changes' bar"></figure>
 </div>
@@ -78,7 +79,7 @@ permalink: /wiki/manage-regions/
   <div class="guide-text">
     <h2><span class="guide-num">6</span> Save</h2>
     <ol class="guide-marks">
-      <li>Check that every region you need is listed and says <strong>Flood Allowed</strong>. (These screenshots show four of the seven.)</li>
+      <li>Check that every region you need is listed and says <strong>Flood Allowed</strong>, especially <code>us-la-lft</code>. (These screenshots show four of the seven.)</li>
       <li>Tap the <strong>✓</strong> at the top of Manage Regions to save.</li>
     </ol>
     <div class="wiki-warn">⚠️ Until you tap ✓, the repeater forgets the new regions the next time it restarts.</div>
@@ -95,8 +96,19 @@ permalink: /wiki/manage-regions/
   <figure class="guide-shot"><img src="{{ shots }}7-saved.png" width="600" height="1304" loading="lazy" alt="Manage Regions after saving, with the 'Success OK' message highlighted"></figure>
 </div>
 
-<h2>Changing or removing a region later</h2>
-<p>Open <strong>Manage Regions</strong> again and tap the <strong>⋮</strong> next to a region for its options. Then tap the <strong>✓</strong> at the top to save, just like when adding. Older setups may still have <code>gc-la-lft-mm</code> or <code>us-la-lft-mm</code>; we no longer use them, so they can be removed.</p>
+<div class="guide-step">
+  <div class="guide-text">
+    <h2>Changing or removing a region later</h2>
+    <p>Open <strong>Manage Regions</strong> again and tap the <strong>⋮</strong> next to the region:</p>
+    <ol class="guide-marks">
+      <li><strong>Deny Flood</strong> keeps the region on the list but stops the repeater forwarding it.</li>
+      <li><strong>Delete Region</strong> removes it from the repeater.</li>
+    </ol>
+    <p>Then tap the <strong>✓</strong> at the top to save, just like when adding.</p>
+    <p class="guide-muted">Never deny or delete <code>*</code> or <code>us-la-lft</code>. Older setups may still have <code>gc-la-lft-mm</code> or <code>us-la-lft-mm</code>; we no longer use them, so those can be deleted.</p>
+  </div>
+  <figure class="guide-shot"><img src="{{ shots }}8-region-menu.png" width="600" height="734" loading="lazy" alt="A region's menu open showing Deny Flood and Delete Region, both highlighted"></figure>
+</div>
 
 <h2>Using the Command Line instead</h2>
 <p>On the repeater's <strong>Command Line</strong> tab (or over USB), send each line on its own and wait for each reply:</p>
@@ -117,6 +129,7 @@ region save</code></pre>
     <tr><td>Regions gone after a reboot</td><td>They weren't saved. Add them again and tap ✓ at the top of Manage Regions.</td></tr>
     <tr><td>No Manage Regions option, or it won't load</td><td>Make sure you logged in with the <strong>admin</strong> password, update the app, and update the repeater's firmware.</td></tr>
     <tr><td>Public channel stopped working</td><td>The <code>*</code> region must stay <strong>Flood Allowed</strong>.</td></tr>
+    <tr><td>#acadiana, #lafayette, #bot or #test don't pass through this repeater</td><td>It's missing <code>us-la-lft</code>, or it's set to Deny Flood. Add it (or allow it) and save.</td></tr>
     <tr><td>Scoped messages still don't pass</td><td>Check the spelling: names must match exactly, in lowercase, and each region must be listed on its own.</td></tr>
   </tbody>
 </table>
