@@ -18,6 +18,7 @@ permalink: /wiki/flash-repeater/
   <li><a href="#update-usb">Update over USB</a></li>
   <li><a href="#ota-esp32">Update over the air: ESP32</a></li>
   <li><a href="#ota-nrf52">Update over the air: nRF52</a></li>
+  <li><a href="#dfu">Flashing mode by hand</a></li>
   <li><a href="#trouble">Troubleshooting</a></li>
 </ul>
 
@@ -145,10 +146,13 @@ reboot</code></pre>
   </div>
 </div>
 
+{% include dfu-mode.html %}
+
 <h2 id="trouble">Troubleshooting</h2>
 <div class="table-wrap"><table>
   <thead><tr><th>What you see</th><th>What to do</th></tr></thead>
   <tbody>
+    <tr><td>Flasher can't connect over USB, or the node seems dead after a failed flash</td><td>Put it in <a href="#dfu">flashing mode by hand</a> and flash it over USB.</td></tr>
     <tr><td>OTA progress stalls or fails</td><td>Send <code>reboot</code> to the repeater from the app, then start again from <code>start ota</code>.</td></tr>
     <tr><td>No <strong>MeshCore-OTA</strong> WiFi (ESP32)</td><td>Move closer, and check <code>start ota</code> got a reply. Update mode doesn't last forever; send it again.</td></tr>
     <tr><td>Repeater not listed in the DFU app (nRF52)</td><td>Send <code>start ota</code> again and make sure <strong>Force scanning</strong> is on. Still missing: turn Bluetooth off and on, or restart the phone.</td></tr>

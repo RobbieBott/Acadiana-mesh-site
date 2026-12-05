@@ -19,6 +19,7 @@ permalink: /wiki/flash-companion/
   <li><a href="#new-nrf52">New: nRF52</a></li>
   <li><a href="#update">Update an existing node</a></li>
   <li><a href="#after">After flashing</a></li>
+  <li><a href="#dfu">Flashing mode by hand</a></li>
   <li><a href="#trouble">Troubleshooting</a></li>
 </ul>
 
@@ -44,7 +45,7 @@ permalink: /wiki/flash-companion/
       <li>Click <strong>Flash!</strong>, choose the node's port in the pop-up and click <strong>Connect</strong>. Unplug and replug the node if you aren't sure which port it is.</li>
       <li>Wait for it to finish (a minute or two) without unplugging. The node restarts into MeshCore.</li>
     </ol>
-    <p class="guide-muted">If the flasher can't connect, hold the board's <strong>BOOT</strong> (or PRG) button while plugging it in, then click Flash! again.</p>
+    <p class="guide-muted">If the flasher can't connect, put the node in <a href="#dfu">flashing mode by hand</a> (on a Heltec: hold USER, tap RST, let go of USER; the screen goes black), then click Flash! again.</p>
   </div>
 </div>
 
@@ -98,13 +99,15 @@ permalink: /wiki/flash-companion/
   </div>
 </div>
 
+{% include dfu-mode.html %}
+
 <h2 id="trouble">Troubleshooting</h2>
 <div class="table-wrap"><table>
   <thead><tr><th>What you see</th><th>What to do</th></tr></thead>
   <tbody>
-    <tr><td>No port in the pop-up</td><td>Try another (data) cable and another USB port. On Windows, look under <em>Ports (COM &amp; LPT)</em> in Device Manager. On Linux, run <code>sudo setfacl -m u:$USER:rw /dev/ttyUSB0</code> (or <code>ttyACM0</code>).</td></tr>
+    <tr><td>No port in the pop-up</td><td>Try another (data) cable and another USB port, then <a href="#dfu">flashing mode by hand</a>. On Windows, look under <em>Ports (COM &amp; LPT)</em> in Device Manager. On Linux, run <code>sudo setfacl -m u:$USER:rw /dev/ttyUSB0</code> (or <code>ttyACM0</code>).</td></tr>
     <tr><td>“Failed to open serial port”</td><td>Something else has the port: close the MeshCore app, other flasher tabs and serial monitors, then unplug and replug.</td></tr>
-    <tr><td>Flash fails part way</td><td>Close the tab, unplug, power the node off and on, and try again. ESP32: hold BOOT while plugging in. nRF52: double-tap reset and use the <code>.uf2</code>.</td></tr>
+    <tr><td>Flash fails part way</td><td>Close the tab, unplug, power the node off and on, and try again. Still failing: put it in <a href="#dfu">flashing mode by hand</a> and flash again.</td></tr>
     <tr><td>App won't pair after flashing</td><td>Forget the node in your phone's Bluetooth settings, then connect again from the MeshCore app.</td></tr>
     <tr><td>Contacts and name gone</td><td>The node was erased, so it has a new key. Set it up again and re-add your contacts.</td></tr>
   </tbody>
