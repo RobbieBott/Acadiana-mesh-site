@@ -30,6 +30,7 @@
       if (el) el.scrollIntoView();
     } else if (push) {
       var nav = document.querySelector('.wiki-tabs');
+      if (!nav || !nav.offsetParent) nav = panel;
       var y = nav.getBoundingClientRect().top + window.pageYOffset - 80;
       if (window.pageYOffset > y) window.scrollTo(0, y);
     }
