@@ -1442,8 +1442,8 @@ ul { list-style: none; }
 .guide-step { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 1.5rem; align-items: start; padding: 1.5rem 0; border-top: 1px solid var(--border); }
 .guide-step h2 { margin-top: 0; display: flex; align-items: center; gap: 0.6rem; }
 .guide-num { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent); color: #fff; font-size: 1rem; }
-.guide-marks { padding-left: 0; list-style: none; counter-reset: mark; }
-.guide-marks li { counter-increment: mark; position: relative; padding-left: 2rem; margin: 0.5rem 0; }
+.guide-marks, .page-content ol.guide-marks { padding-left: 0; margin-left: 0; list-style: none; counter-reset: mark; }
+.guide-marks li, .page-content ol.guide-marks li { counter-increment: mark; position: relative; padding-left: 2rem; margin: 0.5rem 0; }
 .guide-marks li::before { content: counter(mark); position: absolute; left: 0; top: 0.05rem; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: #f94d00; color: #fff; font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
 .guide-shot { margin: 0; }
 .guide-shot img { width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--border); display: block; }
