@@ -1,0 +1,68 @@
+---
+layout: page
+title: Change a Repeater's Prefix (MeshCore App)
+heading: Change a Repeater's Prefix
+kicker: Wiki
+subtitle: Give a repeater a new identity key that starts with a prefix nobody else uses, so paths and replies stop getting mixed up.
+description: How to pick, reserve and switch a MeshCore repeater to a new prefix with Change Identity Key in the MeshCore app, and what to do afterwards.
+permalink: /wiki/change-prefix/
+---
+<div class="guide">
+
+<p class="guide-links"><a href="{{ '/repeaters/#prefixes' | relative_url }}">← Repeater prefixes</a> · <a href="{{ '/wiki/#path-hash' | relative_url }}">Why prefixes matter</a></p>
+
+<h2>Why change it?</h2>
+<p>Every repeater is named in a message's path by the first byte or two of its public key, its <strong>prefix</strong>. When two repeaters share one, a direct message can be passed along by the wrong repeater (or by more than one), and paths, traces, the bots' route maps and the analyzer can't tell them apart. The <a href="{{ '/repeaters/#prefixes' | relative_url }}">Prefixes tab</a> lists the repeaters that share a prefix right now.</p>
+
+<div class="wiki-warn">⚠️ <strong>A new key is a new identity.</strong> The repeater shows up as a new contact, so everyone who saved it has to add it again, and its old key is gone for good. Agree with the other owners whose repeater changes before you start.</div>
+
+<h2>Before you start</h2>
+<ul>
+  <li>The MeshCore app, connected to a companion that can reach the repeater, and the repeater's <strong>admin password</strong>.</li>
+  <li>A free prefix, reserved for you (step 1).</li>
+</ul>
+
+<div class="guide-step guide-step-text">
+  <div class="guide-text">
+    <h2><span class="guide-num">1</span> Pick and reserve a free prefix</h2>
+    <p>On the <a href="{{ '/repeaters/#prefixes' | relative_url }}">Prefixes tab</a>, type a 2-byte (4 characters, like <code>B3A1</code>) or 3-byte prefix into <strong>Is my prefix free?</strong> until it says it's free, then reserve it. Prefixes can't start with <code>00</code> or <code>FF</code>.</p>
+    <p class="guide-muted">Best choice: a first byte (the first two characters) that no other repeater in the <strong>Repeaters sharing a prefix</strong> list uses, so it's unique for companions still on 1-byte paths too.</p>
+  </div>
+</div>
+
+<div class="guide-step">
+  <div class="guide-text">
+    <h2><span class="guide-num">2</span> Open Change Identity Key</h2>
+    <p>In the MeshCore app, open your contacts, tap the repeater and log in with the <strong>admin password</strong>. On the <strong>Settings</strong> tab, tap <strong>Change Identity Key</strong> (“Allows choosing a new prefix”).</p>
+  </div>
+  <figure class="guide-shot"><img src="{{ '/assets/images/guides/prefix/settings-identity.png' | relative_url }}" width="600" height="1304" loading="lazy" alt="Repeater Admin Settings tab with Change Identity Key highlighted"></figure>
+</div>
+
+<div class="guide-step guide-step-text">
+  <div class="guide-text">
+    <h2><span class="guide-num">3</span> Choose your reserved prefix</h2>
+    <p>Enter the prefix you reserved in step 1 and confirm. The app gives the repeater a new identity key that starts with it. Check that the new key really starts with your prefix before you leave the screen.</p>
+  </div>
+</div>
+
+<div class="guide-step guide-step-text">
+  <div class="guide-text">
+    <h2><span class="guide-num">4</span> Let the mesh know</h2>
+    <ol>
+      <li>Send a flood advert so other nodes learn the new key: on the repeater's <strong>Command Line</strong> tab, send <code>advert</code>.</li>
+      <li>Add the repeater again on your own phone from its new advert (you'll need it to log in again), and remove the old contact.</li>
+      <li>Check its regions and settings as a precaution: Settings → <strong>Manage Regions</strong> should still list <code>us-la-lft</code> and the rest (<a href="{{ '/wiki/manage-regions/' | relative_url }}">guide</a>).</li>
+    </ol>
+  </div>
+</div>
+
+<div class="guide-step guide-step-text">
+  <div class="guide-text">
+    <h2><span class="guide-num">5</span> Update the Repeater Directory</h2>
+    <p>Once the analyzer has heard the new advert, sign in at <a href="{{ '/repeaters/manage/' | relative_url }}">Manage</a>, edit the repeater and use <strong>Find it on the mesh</strong> to pick up its new key. Release any old reservation you no longer need. The Prefixes tab updates by itself as soon as the mesh hears the new key.</p>
+    <p>Let people know in the <a href="{{ site.discord_url }}">Discord</a> so they can re-add it.</p>
+  </div>
+</div>
+
+<p class="guide-muted">Questions, or want help coordinating with another owner? Email <a href="mailto:info@acadianamesh.com">info@acadianamesh.com</a>.</p>
+</div>

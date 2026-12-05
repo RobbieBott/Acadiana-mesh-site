@@ -162,6 +162,7 @@ permalink: /wiki/
   <div class="wiki-note">🧭 <strong>Setting up a repeater?</strong> The <a href="#region-finder">Scope Finder</a> gives the exact codes and commands for its location.</div>
   <h3>Acadiana Mesh regions</h3>
   <p>A repeater in the Acadiana area forwards these seven regions:</p>
+  <div class="wiki-warn">⚠️ <strong><code>us-la-lft</code> is the absolute minimum.</strong> Our regional channels and the bots are scoped to it, so every Acadiana repeater must have it.</div>
   <table>
     <thead><tr><th>Region</th><th>Covers</th></tr></thead>
     <tbody>
@@ -505,6 +506,7 @@ powersaving on</code></pre>
   <p>The hash size is recorded in each packet, so forwarding repeaters read it and adapt automatically. The mode only affects packets <em>your</em> node originates — a repeater set to any mode still forwards flood packets whatever mode the sender used. That's why companions need it too: a message you send on 1-byte gets 1-byte hops all the way along, even through 2-byte repeaters.</p>
   <div class="wiki-warn">⚠️ <strong>Firmware requirement:</strong> multi-byte path hashes arrived in MeshCore <strong>v1.14.0</strong>. Repeaters on older firmware only use 1-byte hashes and can't correctly read 2-byte paths, so those hops show up garbled or ambiguous. Our <a href="/reports/">Reports page</a> lists repeaters that appear to still be on older firmware.</div>
   <p><strong>Why collisions corrupt paths:</strong> with only 256 possible 1-byte values, two repeaters in the same network can easily share one. The path then becomes ambiguous — a hash could mean either repeater — so the path you see is unreliable and replies sent along it can be handed to the wrong repeater at the collision. With 2-byte stamps there are 65,536 values, and the chance of two Acadiana repeaters sharing one is negligible.</p>
+  <div class="wiki-note">🔑 <strong>Repeater sharing a prefix?</strong> See which ones do on the <a href="{{ '/repeaters/#prefixes' | relative_url }}">Prefixes tab</a>, and <a href="{{ '/wiki/change-prefix/' | relative_url }}">change a repeater's prefix in the MeshCore app</a> (Settings → Change Identity Key).</div>
 
   <h3>Loop detection</h3>
   <p><code>loop.detect</code> protects the mesh from packet storms caused by looping flood packets. A misbehaving repeater (for example one running forked or custom firmware) can corrupt a packet and re-forward it, making the same packet circulate up to the 64-hop maximum.</p>

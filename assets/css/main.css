@@ -1451,3 +1451,4 @@ ul { list-style: none; }
   .guide-step { grid-template-columns: 1fr; }
   .guide-shot { width: 100%; max-width: 280px; margin: 0 auto; }
 }
+.guide-step-text { grid-template-columns: minmax(0, 1fr); }

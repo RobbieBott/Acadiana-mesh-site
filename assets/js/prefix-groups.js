@@ -72,8 +72,9 @@ window.PrefixGroups = (function () {
         '• Path and trace results, the bots\' route maps and the analyzer can\'t tell these repeaters apart, so routes and coverage show up in the wrong place.\n' +
         (two ? '' : '• Many companions still record 1-byte paths, so a shared first byte is enough to cause this.\n') +
         '\nCould you work with the other owners on this list so that one of these repeaters moves to a different prefix? ' +
-        'To change it, pick a free prefix on the Prefixes tab (https://acadianamesh.com/repeaters/#prefixes), reserve it, ' +
-        'then give the repeater a new key that starts with it. A new key makes it a new contact, so people will need to add it again.\n\n' +
+        'To change it, pick a free prefix on the Prefixes tab (https://acadianamesh.com/repeaters/#prefixes) and reserve it, ' +
+        'then in the MeshCore app log into the repeater as admin and use Settings → Change Identity Key to choose it. ' +
+        'Step-by-step: https://acadianamesh.com/wiki/change-prefix/. A new key makes it a new contact, so people will need to add it again.\n\n' +
         'Reply to this email if you\'d like help or want us to put you in touch with the other owners.'
     };
   }
