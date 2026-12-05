@@ -1455,7 +1455,8 @@ ul { list-style: none; }
 .table-wrap { overflow-x: auto; margin: 1rem 0; }
 .table-wrap table { margin: 0; }
 .guide-toc { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 1.5rem; padding: 0; list-style: none; }
-.page-content ul.guide-toc { margin-left: 0; }
+.page-content ul.guide-toc { margin-left: 0; list-style: none; }
+.guide [id] { scroll-margin-top: 80px; }
 .guide-toc li { margin: 0; }
 .guide-toc a { display: inline-block; padding: 0.35rem 0.8rem; border: 1px solid var(--border); border-radius: 999px; font-size: 0.9rem; text-decoration: none; }
 .guide-toc a:hover { border-color: #f94d00; }
