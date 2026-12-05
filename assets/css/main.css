@@ -1432,3 +1432,22 @@ ul { list-style: none; }
 .rd-shared-mark { background: rgba(249, 77, 0, 0.28); color: inherit; border-radius: 3px; padding: 0 1px; }
 .rd-share-line { margin: 0.1rem 0; overflow-wrap: anywhere; }
 .rd-share-line .rd-pill { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+/* Wiki step-by-step guides with phone screenshots (/wiki/manage-regions/) */
+.guide { max-width: 900px; margin: 0 auto; }
+.guide h2 { margin-top: 2rem; }
+.guide-links { font-size: 0.95rem; }
+.guide-muted { color: var(--text-muted); font-size: 0.95rem; }
+.guide-regions code { display: inline-block; margin: 0.15rem 0.2rem 0.15rem 0; }
+.guide-step { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 1.5rem; align-items: start; padding: 1.5rem 0; border-top: 1px solid var(--border); }
+.guide-step h2 { margin-top: 0; display: flex; align-items: center; gap: 0.6rem; }
+.guide-num { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent); color: #fff; font-size: 1rem; }
+.guide-marks { padding-left: 0; list-style: none; counter-reset: mark; }
+.guide-marks li { counter-increment: mark; position: relative; padding-left: 2rem; margin: 0.5rem 0; }
+.guide-marks li::before { content: counter(mark); position: absolute; left: 0; top: 0.05rem; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: #f94d00; color: #fff; font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.guide-shot { margin: 0; }
+.guide-shot img { width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--border); display: block; }
+@media (max-width: 700px) {
+  .guide-step { grid-template-columns: 1fr; }
+  .guide-shot { max-width: 280px; margin: 0 auto; }
+}
