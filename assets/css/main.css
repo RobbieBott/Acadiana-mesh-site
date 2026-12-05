@@ -1449,5 +1449,5 @@ ul { list-style: none; }
 .guide-shot img { width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--border); display: block; }
 @media (max-width: 700px) {
   .guide-step { grid-template-columns: 1fr; }
-  .guide-shot { max-width: 280px; margin: 0 auto; }
+  .guide-shot { width: 100%; max-width: 280px; margin: 0 auto; }
 }
