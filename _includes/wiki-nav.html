@@ -1,0 +1,54 @@
+{%- assign here = page.url -%}
+<details class="wiki-side" open>
+  <summary>☰ Wiki menu</summary>
+  <nav aria-label="Wiki">
+    <p class="wiki-side-h">Wiki</p>
+    <ul>
+      <li><a href="{{ '/wiki/#start' | relative_url }}" data-side-tab="start">Getting Started</a></li>
+      <li><a href="{{ '/wiki/#finder' | relative_url }}" data-side-tab="finder">Scope Finder</a></li>
+      <li><a href="{{ '/wiki/#radio' | relative_url }}" data-side-tab="radio">Radio Settings</a></li>
+      <li><a href="{{ '/wiki/#regions' | relative_url }}" data-side-tab="regions">Regions</a></li>
+      <li><a href="{{ '/wiki/#channels' | relative_url }}" data-side-tab="channels">Channels</a></li>
+      <li><a href="{{ '/wiki/#privacy' | relative_url }}" data-side-tab="privacy">Privacy</a></li>
+      <li><a href="{{ '/wiki/#repeater' | relative_url }}" data-side-tab="repeater">Repeater Setup</a></li>
+      <li><a href="{{ '/wiki/#profiles' | relative_url }}" data-side-tab="profiles">Repeater Profiles</a></li>
+      <li><a href="{{ '/wiki/#settings' | relative_url }}" data-side-tab="settings">Repeater Settings</a></li>
+    </ul>
+    <p class="wiki-side-h">Step-by-step guides</p>
+    <ul>
+      <li><a href="{{ '/wiki/flash-companion/' | relative_url }}"{% if here == '/wiki/flash-companion/' %} aria-current="page"{% endif %}>Flash or update a companion</a></li>
+      <li><a href="{{ '/wiki/flash-repeater/' | relative_url }}"{% if here == '/wiki/flash-repeater/' %} aria-current="page"{% endif %}>Flash or update a repeater</a></li>
+      <li><a href="{{ '/wiki/manage-regions/' | relative_url }}"{% if here == '/wiki/manage-regions/' %} aria-current="page"{% endif %}>Add regions to a repeater</a></li>
+      <li><a href="{{ '/wiki/change-prefix/' | relative_url }}"{% if here == '/wiki/change-prefix/' %} aria-current="page"{% endif %}>Change a repeater's prefix</a></li>
+      <li><a href="{{ '/assets/docs/MeshCore-Repeater-Regions.pdf' | relative_url }}" download>Regions guide (PDF)</a></li>
+    </ul>
+    <p class="wiki-side-h">Tools</p>
+    <ul>
+      <li><a href="{{ '/repeaters/' | relative_url }}">Repeater Directory</a></li>
+      <li><a href="{{ '/repeaters/#prefixes' | relative_url }}">Prefixes</a></li>
+      <li><a href="{{ '/channels/' | relative_url }}">Channels</a></li>
+      <li><a href="{{ '/reports/' | relative_url }}">Reports</a></li>
+    </ul>
+    <p class="wiki-side-h">Official MeshCore</p>
+    <ul>
+      <li><a href="https://flasher.meshcore.io/" target="_blank" rel="noopener">Web flasher</a></li>
+      <li><a href="https://config.meshcore.io/" target="_blank" rel="noopener">Repeater USB setup</a></li>
+      <li><a href="https://docs.meshcore.io/" target="_blank" rel="noopener">Docs &amp; FAQ</a></li>
+      <li><a href="https://blog.meshcore.io/" target="_blank" rel="noopener">Blog &amp; release notes</a></li>
+    </ul>
+    <p class="wiki-side-note"><strong>meshcore.io</strong> is the official MeshCore site. Acadiana Mesh doesn't support the <strong>.uk</strong> MeshCore sites; don't flash firmware from them.</p>
+  </nav>
+</details>
+<script>
+(function () {
+  var side = document.currentScript.previousElementSibling;
+  if (window.matchMedia('(max-width: 999px)').matches) side.removeAttribute('open');
+  function mark(id) {
+    side.querySelectorAll('[data-side-tab]').forEach(function (a) {
+      if (location.pathname.replace(/\/$/, '') !== '/wiki') return;
+      if (a.getAttribute('data-side-tab') === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+  }
+  document.addEventListener('tab:shown', function (e) { mark(e.detail); if (window.matchMedia('(max-width: 999px)').matches) side.removeAttribute('open'); });
+})();
+</script>

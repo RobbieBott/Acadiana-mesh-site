@@ -1461,3 +1461,27 @@ ul { list-style: none; }
 .guide-toc a { display: inline-block; padding: 0.35rem 0.8rem; border: 1px solid var(--border); border-radius: 999px; font-size: 0.9rem; text-decoration: none; }
 .guide-toc a:hover { border-color: #f94d00; }
 .guide-chip { display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; padding: 0.1rem 0.5rem; border-radius: 6px; background: var(--bg-card); border: 1px solid var(--border); vertical-align: middle; margin-left: 0.4rem; }
+/* Wiki side navigation (wiki page + guide pages) */
+.wiki-layout { max-width: 1200px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 2.75rem; align-items: start; }
+.wiki-layout > .page-content { min-width: 0; max-width: 880px; }
+.wiki-side { position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow-y: auto; font-size: 0.9rem; padding-right: 0.25rem; }
+.wiki-side summary { display: none; }
+.wiki-side-h { margin: 1.25rem 0 0.4rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.wiki-side nav > .wiki-side-h:first-child { margin-top: 0; }
+.wiki-side ul { list-style: none; margin: 0; padding: 0; }
+.wiki-side li { margin: 0; }
+.wiki-side a { display: block; padding: 0.3rem 0.6rem; border-left: 2px solid var(--border); color: var(--text-muted); text-decoration: none; line-height: 1.35; }
+.wiki-side a:hover { color: var(--text); border-left-color: var(--accent); }
+.wiki-side a[aria-current="page"] { color: var(--text); border-left-color: var(--accent); font-weight: 600; background: rgba(249, 77, 0, 0.08); }
+.wiki-side-note { margin: 1.25rem 0 0.5rem; font-size: 0.8rem; color: var(--text-muted); line-height: 1.45; }
+@media (min-width: 1000px) {
+  .wiki-has-side .wiki-tabs { display: none; }
+}
+@media (max-width: 999px) {
+  .wiki-layout { display: block; }
+  .wiki-side { position: static; max-height: none; overflow: visible; margin: 0 0 1.5rem; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg-card); padding: 0; }
+  .wiki-side summary { display: block; cursor: pointer; padding: 0.75rem 1rem; font-weight: 600; list-style: none; }
+  .wiki-side summary::-webkit-details-marker { display: none; }
+  .wiki-side nav { padding: 0 1rem 1rem; }
+  .wiki-has-side .wiki-side { margin-top: 0.5rem; }
+}
