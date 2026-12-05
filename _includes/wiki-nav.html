@@ -2,6 +2,14 @@
 <details class="wiki-side" open>
   <summary>☰ Wiki menu</summary>
   <nav aria-label="Wiki">
+    <p class="wiki-side-h">Step-by-step guides</p>
+    <ul>
+      <li><a href="{{ '/wiki/flash-companion/' | relative_url }}"{% if here == '/wiki/flash-companion/' %} aria-current="page"{% endif %}>Flash or update a companion</a></li>
+      <li><a href="{{ '/wiki/flash-repeater/' | relative_url }}"{% if here == '/wiki/flash-repeater/' %} aria-current="page"{% endif %}>Flash or update a repeater</a></li>
+      <li><a href="{{ '/wiki/manage-regions/' | relative_url }}"{% if here == '/wiki/manage-regions/' %} aria-current="page"{% endif %}>Add regions to a repeater</a></li>
+      <li><a href="{{ '/wiki/change-prefix/' | relative_url }}"{% if here == '/wiki/change-prefix/' %} aria-current="page"{% endif %}>Change a repeater's prefix</a></li>
+      <li><a href="{{ '/assets/docs/MeshCore-Repeater-Regions.pdf' | relative_url }}" download>Regions guide (PDF)</a></li>
+    </ul>
     <p class="wiki-side-h">Wiki</p>
     <ul>
       <li><a href="{{ '/wiki/#start' | relative_url }}" data-side-tab="start">Getting Started</a></li>
@@ -13,14 +21,6 @@
       <li><a href="{{ '/wiki/#repeater' | relative_url }}" data-side-tab="repeater">Repeater Setup</a></li>
       <li><a href="{{ '/wiki/#profiles' | relative_url }}" data-side-tab="profiles">Repeater Profiles</a></li>
       <li><a href="{{ '/wiki/#settings' | relative_url }}" data-side-tab="settings">Repeater Settings</a></li>
-    </ul>
-    <p class="wiki-side-h">Step-by-step guides</p>
-    <ul>
-      <li><a href="{{ '/wiki/flash-companion/' | relative_url }}"{% if here == '/wiki/flash-companion/' %} aria-current="page"{% endif %}>Flash or update a companion</a></li>
-      <li><a href="{{ '/wiki/flash-repeater/' | relative_url }}"{% if here == '/wiki/flash-repeater/' %} aria-current="page"{% endif %}>Flash or update a repeater</a></li>
-      <li><a href="{{ '/wiki/manage-regions/' | relative_url }}"{% if here == '/wiki/manage-regions/' %} aria-current="page"{% endif %}>Add regions to a repeater</a></li>
-      <li><a href="{{ '/wiki/change-prefix/' | relative_url }}"{% if here == '/wiki/change-prefix/' %} aria-current="page"{% endif %}>Change a repeater's prefix</a></li>
-      <li><a href="{{ '/assets/docs/MeshCore-Repeater-Regions.pdf' | relative_url }}" download>Regions guide (PDF)</a></li>
     </ul>
     <p class="wiki-side-h">Tools</p>
     <ul>
