@@ -1,0 +1,51 @@
+<h2 id="dfu">Put a device in flashing mode by hand</h2>
+<p>The flasher normally does this for you (the <strong>Enter DFU mode</strong> button on nRF52, or automatically on ESP32). If it can't connect, the node is stuck, or it won't show up at all, put it in flashing mode yourself with the buttons, then go back to the flasher. Keep it plugged into the computer the whole time.</p>
+
+<div class="table-wrap"><table>
+  <thead><tr><th>Device</th><th>How</th><th>You'll know it worked</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><strong>RAK4631 / WisMesh</strong> <span class="guide-chip">nRF52</span></td>
+      <td>Press the <strong>reset</strong> button <strong>twice, quickly</strong> (within about half a second).</td>
+      <td>A USB drive appears on the computer, and the green LED pulses slowly.</td>
+    </tr>
+    <tr>
+      <td><strong>Heltec V3 / V4</strong>, Wireless Tracker, Wireless Paper <span class="guide-chip">ESP32</span></td>
+      <td>
+        <ol class="dfu-steps">
+          <li>Press and <strong>hold</strong> the <strong>USER</strong> button (labelled PRG on some boards).</li>
+          <li>While still holding it, press and release <strong>RST</strong>.</li>
+          <li>Let go of <strong>USER</strong>.</li>
+        </ol>
+      </td>
+      <td>The <strong>screen stays black</strong>. That's correct: it's waiting for new firmware, and the flasher can connect.</td>
+    </tr>
+    <tr>
+      <td><strong>Heltec T114</strong>, <strong>Seeed Xiao nRF52</strong>, ProMicro <span class="guide-chip">nRF52</span></td>
+      <td>Press <strong>reset twice, quickly</strong>. (On the Xiao it's the tiny button beside the USB port.)</td>
+      <td>A USB drive appears.</td>
+    </tr>
+    <tr>
+      <td><strong>SenseCAP T1000-E</strong> <span class="guide-chip">nRF52</span></td>
+      <td>Attach the magnetic USB cable, <strong>hold the button</strong>, then quickly disconnect and reconnect the cable <strong>twice</strong>.</td>
+      <td>A USB drive appears.</td>
+    </tr>
+    <tr>
+      <td><strong>LilyGo T-Deck</strong> <span class="guide-chip">ESP32</span></td>
+      <td>Turn it off, plug in USB, <strong>hold the trackball</strong> and turn it on. Let go when the computer makes its USB-connected sound.</td>
+      <td>The screen stays black and the flasher can connect.</td>
+    </tr>
+    <tr>
+      <td><strong>Other ESP32 boards</strong> (LilyGo T-Beam, T3 S3, Xiao S3 and similar)</td>
+      <td>Hold <strong>BOOT</strong>, press and release <strong>RST</strong>, then let go of BOOT. No RST button? Hold BOOT while plugging in the USB cable.</td>
+      <td>The screen (if it has one) stays black.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p><strong>Then:</strong></p>
+<ul>
+  <li><strong>nRF52 (a USB drive appeared):</strong> on the flasher you can skip <strong>Enter DFU mode</strong> and go straight to <strong>Flash!</strong> (or <strong>Erase Flash</strong> first for a new install). Or drag the <code>.uf2</code> file from the flasher's <strong>Download</strong> menu onto the drive; it reboots by itself when done.</li>
+  <li><strong>ESP32 (black screen):</strong> click <strong>Flash!</strong> and pick the port. When it says it's finished, press <strong>RST</strong> once to start the new firmware; a board put in flashing mode by hand often won't restart on its own.</li>
+</ul>
+<p class="guide-muted">Not sure which button is which? Look for the tiny printed labels next to them (RST, USER, PRG, BOOT), or check the manufacturer's diagram for your board.</p>

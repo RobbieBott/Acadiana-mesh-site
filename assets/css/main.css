@@ -1505,3 +1505,5 @@ ul { list-style: none; }
   .wiki-guide-icon { font-size: 1.15rem; }
   .wiki-guides-h::after { content: " · swipe →"; font-weight: 500; letter-spacing: 0; text-transform: none; }
 }
+.page-content ol.dfu-steps { margin: 0; padding-left: 1.1rem; }
+.page-content ol.dfu-steps li { margin: 0 0 0.2rem; padding-left: 0.1rem; }
