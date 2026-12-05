@@ -1498,7 +1498,7 @@ ul { list-style: none; }
 @media (max-width: 560px) {
   .wiki-guides { padding: 0.25rem 0 0; }
   .wiki-guides-h { padding: 0 1rem; margin-bottom: 0.5rem; }
-  .wiki-guides-grid { display: flex; gap: 0.6rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 1rem 0.5rem; scrollbar-width: none; }
+  .wiki-guides-grid { display: flex; gap: 0.6rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 1rem; padding: 0 1rem 0.5rem; scrollbar-width: none; }
   .wiki-guides-grid::-webkit-scrollbar { display: none; }
   .wiki-guide-card { flex: 0 0 72%; scroll-snap-align: start; padding: 0.75rem 0.9rem; font-size: 0.85rem; }
   .wiki-guide-card strong { font-size: 0.95rem; }
