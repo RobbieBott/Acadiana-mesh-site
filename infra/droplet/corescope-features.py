@@ -17,12 +17,15 @@ with open(PATH) as f:
 
 # Acadiana Mesh: 910.525 MHz (US), SF9/BW62.5. Defaults otherwise match upstream.
 cfg.setdefault("los", {}).update({"enabled": True, "frequencyMhz": 910.525})
-cfg["los"].setdefault("antennaHeightM", 5)
+# 20 ft (6.1 m): typical Acadiana repeater antenna height (Robbie, 2026-12-05).
+ANTENNA_M = 6.1
+cfg["los"]["antennaHeightM"] = ANTENNA_M
 cfg["los"].setdefault("kFactor", 1.333)
 
 planner = cfg.setdefault("planner", {})
 planner["enabled"] = True
-for key, value in {"defaultRangeKm": 30, "newAntennaM": 10, "existingAntennaM": 5,
+planner["existingAntennaM"] = ANTENNA_M
+for key, value in {"defaultRangeKm": 30, "newAntennaM": 10,
                    "maxAreaKm": 100, "nodeMarginKm": 30, "maxLegKm": 100}.items():
     planner.setdefault(key, value)
 
