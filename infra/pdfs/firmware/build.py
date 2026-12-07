@@ -171,7 +171,8 @@ APP = ("<b>MeshCore Update</b> app by Aleksandrs Sergejevs: free on the App Stor
 def app_option(d, chip):
     how = "joins the repeater's <b>MeshCore-OTA</b> WiFi and uploads the firmware" if chip == "esp32" else "finds the repeater over <b>Bluetooth</b> and uploads the firmware"
     d.step("Option A (easiest): the MeshCore Update app", [
-        callout("Option A.", APP, "ok", w=6.5 * inch - 0 * inch) if False else P(APP),
+        lambda w: Table([[Image(f"{SHOTS}/app-icon.png", width=0.62 * inch, height=0.62 * inch), Paragraph(APP, S["body"])]],
+                        colWidths=[0.8 * inch, w - 0.8 * inch], style=[("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0)]),
         lambda w: numbered(["Install <b>MeshCore Update</b> (search “MeshCore Update” in the App Store or Google Play).",
                             f"Put the repeater in update mode: in the MeshCore app, log into it as admin, open <b>Command Line</b> and send {c('start ota')}.",
                             f"In MeshCore Update, pick your hardware and the newest official release, then start the update. The app {how}.",

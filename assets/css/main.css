@@ -1523,3 +1523,5 @@ ul { list-style: none; }
 .fp-pdf a { display: inline-block; padding: 0.5rem 0.9rem; border: 1px solid var(--accent); border-radius: 999px; font-weight: 600; font-size: 0.92rem; text-decoration: none; }
 .fp-pdf a:hover { background: rgba(249, 77, 0, 0.1); }
 .wiki-note ol { margin: 0.5rem 0; padding-left: 1.25rem; }
+.app-note::after { content: ""; display: block; clear: both; }
+.app-note .app-icon { float: left; width: 64px; height: 64px; margin: 0.15rem 0.9rem 0.4rem 0; border-radius: 14px; }
