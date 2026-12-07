@@ -78,11 +78,10 @@ permalink: /wiki/flash-repeater/
   </div>
 </div>
 
-<div class="guide-step guide-step-text" data-task="new ota" data-chip="nrf52" id="otafix">
+<div class="guide-step guide-step-text" data-task="new" data-chip="nrf52" id="otafix">
   <div class="guide-text">
     <h2><span class="guide-num">2</span> Install the OTAFIX bootloader <span class="guide-chip">nRF52</span></h2>
-    <p data-task="new">Recommended while it's on your desk: if an over-the-air update ever fails, the repeater falls back to update mode so you can retry, instead of needing a ladder.</p>
-    <p data-task="ota">Recommended before updating over the air: with it, a failed update falls back to update mode so you can retry. It's installed over USB, once; skip this if it already has it.</p>
+    <p>Recommended while it's on your desk: if an over-the-air update ever fails, the repeater falls back to update mode so you can retry, instead of needing a ladder.</p>
     <p>Supported boards include the RAK4631, Heltec T114, SenseCAP T1000-E, Xiao nRF52840, Wio Tracker L1, WisMesh Tag and ProMicro.</p>
     <ol>
       <li>Double-tap reset so the node shows up as a USB drive.</li>
@@ -176,6 +175,7 @@ reboot</code></pre>
 </div>
 
 <!-- ───── Update over the air: nRF52 ───── -->
+<div class="wiki-note" data-task="ota" data-chip="nrf52" id="otafix-ota">💡 <strong>OTAFIX bootloader:</strong> the flasher recommends it for nRF52 over-the-air updates, because with it a failed update can simply be retried. It's installed once over USB (see <a href="?task=new&amp;chip=nrf52#otafix">how</a>), so add it next time the repeater is on your desk. You can still update without it.</div>
 <div class="guide-step guide-step-text" data-task="ota" data-chip="nrf52">
   <div class="guide-text">
     <h2><span class="guide-num">1</span> Download the update file</h2>
@@ -203,6 +203,7 @@ reboot</code></pre>
   <div class="guide-text">
     <h2><span class="guide-num">4</span> Upload the file</h2>
     <p>Within Bluetooth range of the repeater, open the DFU app, select the <code>.zip</code>, then the repeater, and press <strong>Start</strong> (or Upload). Keep the phone close until it finishes; the repeater restarts with the new firmware.</p>
+    <p class="guide-muted">If an upload fails part way: a repeater with the <a href="#otafix-ota">OTAFIX bootloader</a> stays in update mode, so just run the upload again. Without it, it may need a USB cable to recover.</p>
   </div>
 </div>
 
