@@ -1519,3 +1519,7 @@ ul { list-style: none; }
 .page-content .fp-hint { margin: 0.9rem 0 0; font-size: 0.85rem; color: var(--text-muted); }
 .fp-on [hidden] { display: none !important; }
 @media (max-width: 560px) { .fp-opts button { flex: 1 1 100%; text-align: left; } }
+.fp-pdf { margin: -0.75rem 0 1.5rem; }
+.fp-pdf a { display: inline-block; padding: 0.5rem 0.9rem; border: 1px solid var(--accent); border-radius: 999px; font-weight: 600; font-size: 0.92rem; text-decoration: none; }
+.fp-pdf a:hover { background: rgba(249, 77, 0, 0.1); }
+.wiki-note ol { margin: 0.5rem 0; padding-left: 1.25rem; }

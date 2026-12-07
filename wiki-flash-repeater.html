@@ -30,6 +30,15 @@ permalink: /wiki/flash-repeater/
   <p class="fp-hint" data-fp-hint>Pick both and the steps below change to match.</p>
 </div>
 
+<div class="fp-pdf" data-task="new ota usb" data-chip="esp32 nrf52">
+    <a data-task="new" data-chip="esp32" href="{{ '/assets/docs/firmware/' | relative_url }}Repeater-New-ESP32.pdf" download>📄 Download these steps as a PDF (new repeater, ESP32)</a>
+    <a data-task="new" data-chip="nrf52" href="{{ '/assets/docs/firmware/' | relative_url }}Repeater-New-nRF52.pdf" download>📄 Download these steps as a PDF (new repeater, nRF52)</a>
+    <a data-task="usb" data-chip="esp32" href="{{ '/assets/docs/firmware/' | relative_url }}Repeater-Update-USB-ESP32.pdf" download>📄 Download these steps as a PDF (update over USB, ESP32)</a>
+    <a data-task="usb" data-chip="nrf52" href="{{ '/assets/docs/firmware/' | relative_url }}Repeater-Update-USB-nRF52.pdf" download>📄 Download these steps as a PDF (update over USB, nRF52)</a>
+    <a data-task="ota" data-chip="esp32" href="{{ '/assets/docs/firmware/' | relative_url }}Repeater-Update-OTA-ESP32.pdf" download>📄 Download these steps as a PDF (update over the air, ESP32)</a>
+    <a data-task="ota" data-chip="nrf52" href="{{ '/assets/docs/firmware/' | relative_url }}Repeater-Update-OTA-nRF52.pdf" download>📄 Download these steps as a PDF (update over the air, nRF52)</a>
+</div>
+
 <div data-task="usb ota" class="wiki-warn">⚠️ <strong>Updating? Don't erase.</strong> An update keeps the repeater's key (its prefix), settings and regions. <strong>Erase device</strong> / <strong>Erase Flash</strong> would wipe all of that and give it a new key.</div>
 
 <h2 id="before">Before you start</h2>
@@ -147,6 +156,15 @@ reboot</code></pre>
   </div>
 </div>
 
+<div class="wiki-note" data-task="ota">📱 <strong>Option A (easiest): the MeshCore Update app.</strong> A free app by Aleksandrs Sergejevs for <a href="https://apps.apple.com/us/app/meshcore-update/id6778491808" target="_blank" rel="noopener">iPhone</a> (iOS 26 or newer) and <a href="https://play.google.com/store/apps/details?id=lv.inzeem.meshcoreupdate" target="_blank" rel="noopener">Android</a>. It downloads the official MeshCore firmware and updates repeaters over the air: ESP32 through the repeater's MeshCore-OTA WiFi, nRF52 over Bluetooth. It's an independent app, not made by MeshCore.
+  <ol>
+    <li>Install <strong>MeshCore Update</strong>.</li>
+    <li>Put the repeater in update mode: in the MeshCore app, log into it as admin, open <strong>Command Line</strong> and send <code>start ota</code>.</li>
+    <li>In MeshCore Update, pick your hardware and the newest official release, then start the update. Stay near the repeater until it finishes.</li>
+    <li>Then do the <a href="#check">checks</a> at the end of this page.</li>
+  </ol>
+  If the app can't find or update your repeater, use Option B below.</div>
+<h2 data-task="ota" id="by-hand">Option B: by hand</h2>
 <!-- ───── Update over the air: ESP32 ───── -->
 <div class="guide-step guide-step-text" data-task="ota" data-chip="esp32">
   <div class="guide-text">
