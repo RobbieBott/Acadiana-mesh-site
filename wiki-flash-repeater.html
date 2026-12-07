@@ -11,49 +11,91 @@ permalink: /wiki/flash-repeater/
 
 <p class="guide-links"><a href="{{ '/wiki/#repeater' | relative_url }}">← Repeater Setup</a> · Flashing the node you carry? <a href="{{ '/wiki/flash-companion/' | relative_url }}">Flash or update a companion</a></p>
 
-<ul class="guide-toc">
-  <li><a href="#before">Before you start</a></li>
-  <li><a href="#new">Flash a new repeater</a></li>
-  <li><a href="#setup">Set it up</a></li>
-  <li><a href="#update-usb">Update over USB</a></li>
-  <li><a href="#ota-esp32">Update over the air: ESP32</a></li>
-  <li><a href="#ota-nrf52">Update over the air: nRF52</a></li>
-  <li><a href="#dfu">Flashing mode by hand</a></li>
-  <li><a href="#trouble">Troubleshooting</a></li>
-</ul>
+<div class="flash-picker" data-flash-picker>
+  <div class="fp-row">
+    <p class="fp-q">What are you doing?</p>
+    <div class="fp-opts" role="group" aria-label="What are you doing?">
+      <button type="button" data-pick-task="new">🆕 Installing on a new repeater</button>
+      <button type="button" data-pick-task="usb">🔌 Updating over USB</button>
+      <button type="button" data-pick-task="ota">📶 Updating over the air</button>
+    </div>
+  </div>
+  <div class="fp-row">
+    <p class="fp-q">Which chip? <a href="#chip" class="fp-help">Not sure?</a></p>
+    <div class="fp-opts" role="group" aria-label="Which chip?">
+      <button type="button" data-pick-chip="esp32">ESP32</button>
+      <button type="button" data-pick-chip="nrf52">nRF52</button>
+    </div>
+  </div>
+  <p class="fp-hint" data-fp-hint>Pick both and the steps below change to match.</p>
+</div>
+
+<div data-task="usb ota" class="wiki-warn">⚠️ <strong>Updating? Don't erase.</strong> An update keeps the repeater's key (its prefix), settings and regions. <strong>Erase device</strong> / <strong>Erase Flash</strong> would wipe all of that and give it a new key.</div>
 
 <h2 id="before">Before you start</h2>
+<div data-task="new usb" data-default>
 {% include flash-before.html %}
+</div>
+<ul data-task="ota">
+  <li>Be within range of the repeater: <strong>WiFi range</strong> for ESP32, <strong>Bluetooth range</strong> for nRF52 (both are short, so stand near it).</li>
+  <li>The MeshCore app on your phone, a companion that can reach the repeater, and the repeater's <strong>admin password</strong>.</li>
+  <li>Download the update file from the official flasher, <strong>flasher.meshcore.io</strong>. Acadiana Mesh doesn't support the <strong>.uk</strong> MeshCore sites.</li>
+</ul>
 
-<h3>ESP32 or nRF52?</h3>
+<h3 id="chip">ESP32 or nRF52?</h3>
 {% include chip-table.html %}
 
+<div data-task="new">
 {% include erase-warning.html %}
-<div class="wiki-note">🔑 <strong>A repeater's key is its prefix.</strong> If you reserved a prefix on the <a href="{{ '/repeaters/#prefixes' | relative_url }}">Prefixes tab</a> and gave the repeater a matching key, erasing throws that away. Update without erasing, and you keep it.</div>
+</div>
 
-<div class="guide-step guide-step-text" id="new">
+<!-- ───── New repeater ───── -->
+<div class="guide-step guide-step-text" data-task="new" data-chip="esp32">
   <div class="guide-text">
-    <h2><span class="guide-num">1</span> Flash a new repeater</h2>
-    <p>Do this at your desk over USB, before the repeater goes up. Open <a href="https://flasher.meshcore.io/" target="_blank" rel="noopener">flasher.meshcore.io</a>, choose your device, then <strong>Repeater</strong>, and keep the newest version at the top of the <strong>Version</strong> list.</p>
-    <h3>ESP32</h3>
+    <h2><span class="guide-num">1</span> Flash it <span class="guide-chip">ESP32</span></h2>
+    <p>Do this at your desk over USB, before the repeater goes up.</p>
     <ol>
+      <li>With the antenna on, plug the node into your computer.</li>
+      <li>Open <a href="https://flasher.meshcore.io/" target="_blank" rel="noopener">flasher.meshcore.io</a>, choose your device, then <strong>Repeater</strong>. Keep the newest version at the top of the <strong>Version</strong> list.</li>
       <li>Tick <strong>Erase device</strong>.</li>
       <li>Click <strong>Flash!</strong>, choose the port and click <strong>Connect</strong>. Wait for it to finish.</li>
     </ol>
-    <h3>nRF52</h3>
+    <p class="guide-muted">Flasher can't connect? Put it in <a href="#dfu">flashing mode by hand</a> and try again.</p>
+  </div>
+</div>
+
+<div class="guide-step guide-step-text" data-task="new" data-chip="nrf52">
+  <div class="guide-text">
+    <h2><span class="guide-num">1</span> Flash it <span class="guide-chip">nRF52</span></h2>
+    <p>Do this at your desk over USB, before the repeater goes up. The three buttons are used in order, and each one asks for the port again.</p>
     <ol>
+      <li>With the antenna on, plug the node into your computer.</li>
+      <li>Open <a href="https://flasher.meshcore.io/" target="_blank" rel="noopener">flasher.meshcore.io</a>, choose your device, then <strong>Repeater</strong>. Keep the newest version at the top of the <strong>Version</strong> list.</li>
       <li>Click <strong>Enter DFU mode</strong> and pick the port.</li>
       <li>Click <strong>Erase Flash</strong>, pick the port and wait.</li>
       <li>Click <strong>Flash!</strong>, pick the port and wait.</li>
     </ol>
-    <div class="wiki-note">💡 <strong>nRF52 tip:</strong> while it's on your desk, install the <strong>OTAFIX bootloader</strong> the flasher recommends in its banner. If an over-the-air update ever fails, the repeater falls back to update mode so you can retry, instead of needing a ladder. See <a href="#otafix">OTAFIX bootloader</a> below.</div>
-    <p class="guide-muted">Repeater firmware has no Bluetooth app connection: you set it up over USB, then manage it over the mesh from your companion.</p>
   </div>
 </div>
 
-<div class="guide-step guide-step-text" id="setup">
+<div class="guide-step guide-step-text" data-task="new ota" data-chip="nrf52" id="otafix">
   <div class="guide-text">
-    <h2><span class="guide-num">2</span> Set it up for Acadiana Mesh</h2>
+    <h2><span class="guide-num">2</span> Install the OTAFIX bootloader <span class="guide-chip">nRF52</span></h2>
+    <p data-task="new">Recommended while it's on your desk: if an over-the-air update ever fails, the repeater falls back to update mode so you can retry, instead of needing a ladder.</p>
+    <p data-task="ota">Recommended before updating over the air: with it, a failed update falls back to update mode so you can retry. It's installed over USB, once; skip this if it already has it.</p>
+    <p>Supported boards include the RAK4631, Heltec T114, SenseCAP T1000-E, Xiao nRF52840, Wio Tracker L1, WisMesh Tag and ProMicro.</p>
+    <ol>
+      <li>Double-tap reset so the node shows up as a USB drive.</li>
+      <li>Open <code>INFO_UF2.TXT</code> on the drive and note the <strong>Board-ID</strong> (a Xiao may be the “Sense” variant, which needs the Sense file). If it already mentions OTAFIX, you're done.</li>
+      <li>From the flasher's <strong>Download</strong> menu (or its banner link), get the matching <code>…OTAFIX….uf2</code> file and drag it onto the drive. The node updates its bootloader and reboots.</li>
+      <li>To confirm, double-tap reset again: <code>INFO_UF2.TXT</code> now mentions OTAFIX.</li>
+    </ol>
+  </div>
+</div>
+
+<div class="guide-step guide-step-text" data-task="new" id="setup">
+  <div class="guide-text">
+    <h2><span class="guide-num">3</span> Set it up for Acadiana Mesh</h2>
     <p>Leave it plugged in. On the flasher's main page click <strong>Repeater Setup</strong> (it opens <a href="https://config.meshcore.io/" target="_blank" rel="noopener">config.meshcore.io</a>), click <strong>Connect</strong> and choose the port. Set:</p>
     <ul>
       <li><strong>Radio:</strong> 910.525 MHz, bandwidth 62.5, spreading factor 9, coding rate 5.</li>
@@ -79,63 +121,95 @@ reboot</code></pre>
   </div>
 </div>
 
-<div class="guide-step guide-step-text" id="update-usb">
+<!-- ───── Update over USB ───── -->
+<div class="guide-step guide-step-text" data-task="usb" data-chip="esp32">
   <div class="guide-text">
-    <h2><span class="guide-num">3</span> Update over USB</h2>
-    <p>The simplest update when you can reach the repeater with a cable. It keeps the key, settings and regions.</p>
+    <h2><span class="guide-num">1</span> Flash the update <span class="guide-chip">ESP32</span></h2>
     <ol>
-      <li>Plug it in, open the flasher, choose your device and <strong>Repeater</strong>.</li>
-      <li><strong>ESP32:</strong> make sure <strong>Erase device is not ticked</strong>, then <strong>Flash!</strong></li>
-      <li><strong>nRF52:</strong> <strong>Enter DFU mode</strong>, then <strong>Flash!</strong> (skip Erase Flash).</li>
-      <li>Check it afterwards: see <a href="#check">step 6</a>.</li>
+      <li>Plug the repeater into your computer.</li>
+      <li>Open <a href="https://flasher.meshcore.io/" target="_blank" rel="noopener">flasher.meshcore.io</a>, choose your device, then <strong>Repeater</strong>, and keep the newest version.</li>
+      <li>Make sure <strong>Erase device is NOT ticked</strong>.</li>
+      <li>Click <strong>Flash!</strong>, choose the port and click <strong>Connect</strong>. Wait for it to finish; the repeater restarts by itself.</li>
     </ol>
+    <p class="guide-muted">Flasher can't connect? Put it in <a href="#dfu">flashing mode by hand</a>, flash, then press RST once when it's done.</p>
   </div>
 </div>
 
-<div class="guide-step guide-step-text" id="ota-esp32">
+<div class="guide-step guide-step-text" data-task="usb" data-chip="nrf52">
   <div class="guide-text">
-    <h2><span class="guide-num">4</span> Update over the air <span class="guide-chip">ESP32</span></h2>
-    <p>For a repeater you can't easily plug in. The repeater makes its own WiFi network for a few minutes, so you need to be within WiFi range of it (tens of metres), with a phone or laptop.</p>
+    <h2><span class="guide-num">1</span> Flash the update <span class="guide-chip">nRF52</span></h2>
     <ol>
-      <li><strong>Get the file.</strong> On the flasher choose your device, <strong>Repeater</strong> and the newest version, open <strong>Download</strong> and pick the <code>.bin</code> that is <strong>not</strong> “merged” (for example <code>Heltec_v3_repeater-v1.19.0-….bin</code>). Never use the merged file for this.</li>
-      <li><strong>Start update mode.</strong> In the MeshCore app, log into the repeater as admin, open its <strong>Command Line</strong> and send <code>start ota</code>. It replies with an address like <code>http://192.168.4.1/update</code>.</li>
-      <li><strong>Join its WiFi.</strong> Connect your phone or laptop to the WiFi network <strong>MeshCore-OTA</strong>.</li>
-      <li><strong>Upload.</strong> Open <code>http://192.168.4.1/update</code> in a browser. Check the node name on the page is the repeater you mean, tap <strong>Choose file</strong>, pick the <code>.bin</code> and wait for the progress bar to finish.</li>
+      <li>Plug the repeater into your computer.</li>
+      <li>Open <a href="https://flasher.meshcore.io/" target="_blank" rel="noopener">flasher.meshcore.io</a>, choose your device, then <strong>Repeater</strong>, and keep the newest version.</li>
+      <li>Click <strong>Enter DFU mode</strong> and pick the port.</li>
+      <li><strong>Skip Erase Flash.</strong> Click <strong>Flash!</strong>, pick the port and wait. The repeater restarts by itself.</li>
     </ol>
+    <p class="guide-muted">Or double-tap reset so it shows up as a USB drive, and drag the <code>.uf2</code> file from the flasher's <strong>Download</strong> menu onto it. That also keeps everything.</p>
   </div>
 </div>
 
-<div class="guide-step guide-step-text" id="ota-nrf52">
+<!-- ───── Update over the air: ESP32 ───── -->
+<div class="guide-step guide-step-text" data-task="ota" data-chip="esp32">
   <div class="guide-text">
-    <h2><span class="guide-num">5</span> Update over the air <span class="guide-chip">nRF52</span></h2>
-    <p>Uses Bluetooth from your phone, so you need to be within Bluetooth range of the repeater.</p>
-    <ol>
-      <li><strong>Get the file.</strong> On the flasher choose your device, <strong>Repeater</strong> and the newest version, open <strong>Download</strong> and save the <code>.zip</code> (for example <code>RAK_4631_repeater-v1.19.0-….zip</code>) to your phone.</li>
-      <li><strong>Install the app.</strong> Nordic's <strong>nRF Device Firmware Update</strong> (search “nrf dfu” in the App Store or Google Play).</li>
-      <li><strong>Set the app up once</strong> (Settings in the DFU app):
-        <ul>
-          <li>Packet receipt notifications: <strong>on</strong>, Number of packets: <strong>8</strong></li>
-          <li>Disable resume: <strong>on</strong>, Prepare object delay: <strong>0 ms</strong>, Force scanning: <strong>on</strong></li>
-          <li>Android only: Request high MTU: <strong>off</strong></li>
-        </ul>
-      </li>
-      <li><strong>Start update mode.</strong> In the MeshCore app, log into the repeater as admin, open its <strong>Command Line</strong> and send <code>start ota</code>. Wait for a reply starting <code>OK</code>.</li>
-      <li><strong>Upload.</strong> In the DFU app, select the <code>.zip</code>, then the repeater, and press <strong>Start</strong> (or Upload). Keep the phone close until it finishes.</li>
-    </ol>
-    <h3 id="otafix">OTAFIX bootloader (recommended)</h3>
-    <p>Install it once over USB, ideally before the repeater goes up. Supported boards include the RAK4631, Heltec T114, SenseCAP T1000-E, Xiao nRF52840, Wio Tracker L1, WisMesh Tag and ProMicro.</p>
-    <ol>
-      <li>Double-tap reset so the node shows up as a USB drive.</li>
-      <li>Open <code>INFO_UF2.TXT</code> on the drive and note the <strong>Board-ID</strong> (a Xiao may be the “Sense” variant, which needs the Sense file).</li>
-      <li>From the flasher's <strong>Download</strong> menu (or the banner link), get the matching <code>…OTAFIX….uf2</code> bootloader file and drag it onto the drive. The node updates its bootloader and reboots.</li>
-      <li>To confirm, double-tap reset again: the version in <code>INFO_UF2.TXT</code> now mentions OTAFIX.</li>
-    </ol>
+    <h2><span class="guide-num">1</span> Download the update file</h2>
+    <p>On <a href="https://flasher.meshcore.io/" target="_blank" rel="noopener">flasher.meshcore.io</a> choose your device, then <strong>Repeater</strong> and the newest version. Open <strong>Download</strong> and pick the <code>.bin</code> that is <strong>not</strong> “merged” (for example <code>Heltec_v3_repeater-v1.19.0-….bin</code>). Save it on the phone or laptop you'll take to the repeater.</p>
+    <p class="guide-muted">Never use the “merged” file for an over-the-air update.</p>
+  </div>
+</div>
+<div class="guide-step guide-step-text" data-task="ota" data-chip="esp32">
+  <div class="guide-text">
+    <h2><span class="guide-num">2</span> Put the repeater in update mode</h2>
+    <p>In the MeshCore app, log into the repeater as admin, open its <strong>Command Line</strong> tab and send <code>start ota</code>. It replies with an address like <code>http://192.168.4.1/update</code> and turns on its own WiFi for a few minutes.</p>
+  </div>
+</div>
+<div class="guide-step guide-step-text" data-task="ota" data-chip="esp32">
+  <div class="guide-text">
+    <h2><span class="guide-num">3</span> Join its WiFi</h2>
+    <p>Near the repeater (WiFi range, tens of metres), connect your phone or laptop to the WiFi network <strong>MeshCore-OTA</strong>.</p>
+  </div>
+</div>
+<div class="guide-step guide-step-text" data-task="ota" data-chip="esp32">
+  <div class="guide-text">
+    <h2><span class="guide-num">4</span> Upload the file</h2>
+    <p>Open <code>http://192.168.4.1/update</code> in a browser. Check the node name on the page is the repeater you mean, tap <strong>Choose file</strong>, pick the <code>.bin</code> and wait for the progress bar to finish. The repeater restarts with the new firmware. Then reconnect your phone to your normal WiFi.</p>
   </div>
 </div>
 
-<div class="guide-step guide-step-text" id="check">
+<!-- ───── Update over the air: nRF52 ───── -->
+<div class="guide-step guide-step-text" data-task="ota" data-chip="nrf52">
   <div class="guide-text">
-    <h2><span class="guide-num">6</span> Check it after any update</h2>
+    <h2><span class="guide-num">1</span> Download the update file</h2>
+    <p>On <a href="https://flasher.meshcore.io/" target="_blank" rel="noopener">flasher.meshcore.io</a> choose your device, then <strong>Repeater</strong> and the newest version. Open <strong>Download</strong> and save the <code>.zip</code> (for example <code>RAK_4631_repeater-v1.19.0-….zip</code>) to your phone.</p>
+  </div>
+</div>
+<div class="guide-step guide-step-text" data-task="ota" data-chip="nrf52">
+  <div class="guide-text">
+    <h2><span class="guide-num">2</span> Install and set up the DFU app</h2>
+    <p>Install Nordic's <strong>nRF Device Firmware Update</strong> app (search “nrf dfu” in the App Store or Google Play). In its Settings, once:</p>
+    <ul>
+      <li>Packet receipt notifications: <strong>on</strong>, Number of packets: <strong>8</strong></li>
+      <li>Disable resume: <strong>on</strong>, Prepare object delay: <strong>0 ms</strong>, Force scanning: <strong>on</strong></li>
+      <li>Android only: Request high MTU: <strong>off</strong></li>
+    </ul>
+  </div>
+</div>
+<div class="guide-step guide-step-text" data-task="ota" data-chip="nrf52">
+  <div class="guide-text">
+    <h2><span class="guide-num">3</span> Put the repeater in update mode</h2>
+    <p>In the MeshCore app, log into the repeater as admin, open its <strong>Command Line</strong> tab and send <code>start ota</code>. Wait for a reply starting <code>OK</code>.</p>
+  </div>
+</div>
+<div class="guide-step guide-step-text" data-task="ota" data-chip="nrf52">
+  <div class="guide-text">
+    <h2><span class="guide-num">4</span> Upload the file</h2>
+    <p>Within Bluetooth range of the repeater, open the DFU app, select the <code>.zip</code>, then the repeater, and press <strong>Start</strong> (or Upload). Keep the phone close until it finishes; the repeater restarts with the new firmware.</p>
+  </div>
+</div>
+
+<!-- ───── After any update ───── -->
+<div class="guide-step guide-step-text" data-task="usb ota" id="check">
+  <div class="guide-text">
+    <h2><span class="guide-num">5</span> Check it</h2>
     <ol>
       <li>Log out of the repeater in the app, then log back in.</li>
       <li>Send <code>ver</code> to confirm the new version.</li>
@@ -146,21 +220,24 @@ reboot</code></pre>
   </div>
 </div>
 
+<div data-task="new usb">
 {% include dfu-mode.html %}
+</div>
 
 <h2 id="trouble">Troubleshooting</h2>
 <div class="table-wrap"><table>
   <thead><tr><th>What you see</th><th>What to do</th></tr></thead>
   <tbody>
-    <tr><td>Flasher can't connect over USB, or the node seems dead after a failed flash</td><td>Put it in <a href="#dfu">flashing mode by hand</a> and flash it over USB.</td></tr>
-    <tr><td>OTA progress stalls or fails</td><td>Send <code>reboot</code> to the repeater from the app, then start again from <code>start ota</code>.</td></tr>
-    <tr><td>No <strong>MeshCore-OTA</strong> WiFi (ESP32)</td><td>Move closer, and check <code>start ota</code> got a reply. Update mode doesn't last forever; send it again.</td></tr>
-    <tr><td>Repeater not listed in the DFU app (nRF52)</td><td>Send <code>start ota</code> again and make sure <strong>Force scanning</strong> is on. Still missing: turn Bluetooth off and on, or restart the phone.</td></tr>
-    <tr><td>Stuck at “Enabling Bootloader” (nRF52)</td><td>Forget the repeater in your phone's Bluetooth settings and pair it again through the DFU app.</td></tr>
-    <tr><td>Repeater has a new key after updating</td><td>It was erased. Its prefix changed and everyone has to re-add it; update its key in the directory with <strong>Find it on the mesh</strong>. See <a href="{{ '/wiki/change-prefix/' | relative_url }}">Change a repeater's prefix</a> to pick a free one.</td></tr>
-    <tr><td>Can't log in after flashing a new repeater</td><td>The admin password is the default <code>password</code> until you change it in setup.</td></tr>
+    <tr data-task="new usb"><td>Flasher can't connect over USB, or the node seems dead after a failed flash</td><td>Put it in <a href="#dfu">flashing mode by hand</a> and flash it over USB.</td></tr>
+    <tr data-task="ota"><td>OTA progress stalls or fails</td><td>Send <code>reboot</code> to the repeater from the app, then start again from <code>start ota</code>.</td></tr>
+    <tr data-task="ota" data-chip="esp32"><td>No <strong>MeshCore-OTA</strong> WiFi (ESP32)</td><td>Move closer, and check <code>start ota</code> got a reply. Update mode doesn't last forever; send it again.</td></tr>
+    <tr data-task="ota" data-chip="nrf52"><td>Repeater not listed in the DFU app (nRF52)</td><td>Send <code>start ota</code> again and make sure <strong>Force scanning</strong> is on. Still missing: turn Bluetooth off and on, or restart the phone.</td></tr>
+    <tr data-task="ota" data-chip="nrf52"><td>Stuck at “Enabling Bootloader” (nRF52)</td><td>Forget the repeater in your phone's Bluetooth settings and pair it again through the DFU app.</td></tr>
+    <tr data-task="usb ota"><td>Repeater has a new key after updating</td><td>It was erased. Its prefix changed and everyone has to re-add it; update its key in the directory with <strong>Find it on the mesh</strong>. See <a href="{{ '/wiki/change-prefix/' | relative_url }}">Change a repeater's prefix</a> to pick a free one.</td></tr>
+    <tr data-task="new"><td>Can't log in after flashing a new repeater</td><td>The admin password is the default <code>password</code> until you change it in setup.</td></tr>
   </tbody>
 </table></div>
 
 <p class="guide-muted">Questions? Ask on the <a href="{{ site.discord_url }}">Discord</a> or email <a href="mailto:info@acadianamesh.com">info@acadianamesh.com</a>. Sources: the <a href="https://docs.meshcore.io/faq/" target="_blank" rel="noopener">MeshCore FAQ</a>, <a href="https://blog.meshcore.io/2026/04/01/esp-ota-update" target="_blank" rel="noopener">ESP32 OTA</a>, <a href="https://blog.meshcore.io/2026/04/02/nrf-ota-update" target="_blank" rel="noopener">nRF52 OTA</a> and <a href="https://blog.meshcore.io/2026/04/06/otafix-bootloader" target="_blank" rel="noopener">OTAFIX bootloader</a>.</p>
 </div>
+<script src="{{ '/assets/js/flash-picker.js' | relative_url }}"></script>
