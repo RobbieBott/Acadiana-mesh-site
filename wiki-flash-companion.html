@@ -11,33 +11,46 @@ permalink: /wiki/flash-companion/
 
 <p class="guide-links"><a href="{{ '/wiki/' | relative_url }}">← Wiki</a> · Setting up a repeater? <a href="{{ '/wiki/flash-repeater/' | relative_url }}">Flash or update a repeater</a></p>
 
-<p>A <strong>companion</strong> is the node you carry and pair with the MeshCore app on your phone. This page covers putting MeshCore on it for the first time and keeping it up to date.</p>
+<p>A <strong>companion</strong> is the node you carry and pair with the MeshCore app on your phone.</p>
 
-<ul class="guide-toc">
-  <li><a href="#before">Before you start</a></li>
-  <li><a href="#new-esp32">New: ESP32</a></li>
-  <li><a href="#new-nrf52">New: nRF52</a></li>
-  <li><a href="#update">Update an existing node</a></li>
-  <li><a href="#after">After flashing</a></li>
-  <li><a href="#dfu">Flashing mode by hand</a></li>
-  <li><a href="#trouble">Troubleshooting</a></li>
-</ul>
+<div class="flash-picker" data-flash-picker>
+  <div class="fp-row">
+    <p class="fp-q">What are you doing?</p>
+    <div class="fp-opts" role="group" aria-label="What are you doing?">
+      <button type="button" data-pick-task="new">🆕 Installing MeshCore for the first time</button>
+      <button type="button" data-pick-task="update">🔄 Updating a node I already use</button>
+    </div>
+  </div>
+  <div class="fp-row">
+    <p class="fp-q">Which chip? <a href="#chip" class="fp-help">Not sure?</a></p>
+    <div class="fp-opts" role="group" aria-label="Which chip?">
+      <button type="button" data-pick-chip="esp32">ESP32</button>
+      <button type="button" data-pick-chip="nrf52">nRF52</button>
+    </div>
+  </div>
+  <p class="fp-hint" data-fp-hint>Pick both and the steps below change to match.</p>
+</div>
+
+<div data-task="update" class="wiki-warn">⚠️ <strong>Updating? Don't erase.</strong> An update keeps your settings, contacts, channels and key. <strong>Erase device</strong> / <strong>Erase Flash</strong> would wipe all of that and give the node a new key.</div>
 
 <h2 id="before">Before you start</h2>
 {% include flash-before.html %}
 
-<h3>ESP32 or nRF52?</h3>
-<p>The steps differ by the chip inside your node. If yours isn't listed, pick it on the flasher and look at the buttons it shows.</p>
+<h3 id="chip">ESP32 or nRF52?</h3>
+<p>If yours isn't listed, pick it on the flasher and look at the buttons it shows.</p>
 {% include chip-table.html %}
 
 <h3>Which firmware?</h3>
-<p>On the flasher, pick your device, then the role. For a phone-paired node choose <strong>Companion Bluetooth</strong>. (<strong>Companion USB</strong> is for a node that stays plugged into a computer. Some ESP32 boards also offer WiFi.) Always take the newest version at the top of the <strong>Version</strong> list.</p>
+<p>On the flasher, pick your device, then the role. For a phone-paired node choose <strong>Companion Bluetooth</strong>. (<strong>Companion USB</strong> is for a node that stays plugged into a computer. Some ESP32 boards also offer WiFi.) <span data-task="update">When updating, pick the <strong>same role</strong> it has now.</span> Always take the newest version at the top of the <strong>Version</strong> list.</p>
 
+<div data-task="new">
 {% include erase-warning.html %}
+</div>
 
-<div class="guide-step guide-step-text" id="new-esp32">
+<!-- ───── New ───── -->
+<div class="guide-step guide-step-text" data-task="new" data-chip="esp32">
   <div class="guide-text">
-    <h2><span class="guide-num">1</span> Flash a new node <span class="guide-chip">ESP32</span></h2>
+    <h2><span class="guide-num">1</span> Flash it <span class="guide-chip">ESP32</span></h2>
     <ol>
       <li>With the antenna on, plug the node into your computer.</li>
       <li>Open <a href="https://flasher.meshcore.io/" target="_blank" rel="noopener">flasher.meshcore.io</a>, choose your device, then <strong>Companion Bluetooth</strong>.</li>
@@ -45,13 +58,13 @@ permalink: /wiki/flash-companion/
       <li>Click <strong>Flash!</strong>, choose the node's port in the pop-up and click <strong>Connect</strong>. Unplug and replug the node if you aren't sure which port it is.</li>
       <li>Wait for it to finish (a minute or two) without unplugging. The node restarts into MeshCore.</li>
     </ol>
-    <p class="guide-muted">If the flasher can't connect, put the node in <a href="#dfu">flashing mode by hand</a> (on a Heltec: hold USER, tap RST, let go of USER; the screen goes black), then click Flash! again.</p>
+    <p class="guide-muted">Flasher can't connect? Put the node in <a href="#dfu">flashing mode by hand</a> (on a Heltec: hold USER, tap RST, let go of USER; the screen goes black), then click Flash! again.</p>
   </div>
 </div>
 
-<div class="guide-step guide-step-text" id="new-nrf52">
+<div class="guide-step guide-step-text" data-task="new" data-chip="nrf52">
   <div class="guide-text">
-    <h2><span class="guide-num">2</span> Flash a new node <span class="guide-chip">nRF52</span></h2>
+    <h2><span class="guide-num">1</span> Flash it <span class="guide-chip">nRF52</span></h2>
     <p>The three buttons are used in order, and each one asks you to pick the node's port again.</p>
     <ol>
       <li>With the antenna on, plug the node into your computer.</li>
@@ -64,20 +77,46 @@ permalink: /wiki/flash-companion/
   </div>
 </div>
 
-<div class="guide-step guide-step-text" id="update">
+<div class="guide-step guide-step-text" data-task="new">
   <div class="guide-text">
-    <h2><span class="guide-num">3</span> Update an existing node</h2>
-    <p>Updating keeps your settings, contacts, channels and key, as long as you <strong>don't erase</strong>. Check what you're on first: in the app, the node's firmware version is on its device info, and the flasher's Version list shows the newest.</p>
+    <h2><span class="guide-num">2</span> Set it up for Acadiana Mesh</h2>
+    <p>Pair it with the MeshCore app and follow <a href="{{ '/wiki/#setting-up-companion' | relative_url }}">Setting Up Your Companion</a>:</p>
+    <ul>
+      <li>Your name.</li>
+      <li>Radio: preset <strong>USA/Canada (Recommended)</strong>, then <strong>Spreading Factor 9</strong>: 910.525 MHz, BW 62.5, SF 9, CR 5.</li>
+      <li>Path hash size <strong>2 bytes</strong>.</li>
+      <li>Our channels from the <a href="{{ '/channels/' | relative_url }}">Channels</a> page.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ───── Update ───── -->
+<div class="guide-step guide-step-text" data-task="update">
+  <div class="guide-text">
+    <h2><span class="guide-num">1</span> Check your version</h2>
+    <p>In the app, the node's firmware version is on its device info; the flasher's <strong>Version</strong> list shows the newest. If you're behind, carry on.</p>
     <p class="guide-muted">Optional but worth it: export your settings in the app first, in case something goes wrong.</p>
-    <h3>ESP32</h3>
+  </div>
+</div>
+
+<div class="guide-step guide-step-text" data-task="update" data-chip="esp32">
+  <div class="guide-text">
+    <h2><span class="guide-num">2</span> Flash the update <span class="guide-chip">ESP32</span></h2>
     <ol>
-      <li>Plug the node in, open the flasher, choose your device and the <strong>same role</strong> it has now.</li>
-      <li>Make sure <strong>Erase device is not ticked</strong>.</li>
+      <li>Plug the node into your computer.</li>
+      <li>Open <a href="https://flasher.meshcore.io/" target="_blank" rel="noopener">flasher.meshcore.io</a>, choose your device and the <strong>same role</strong> it has now.</li>
+      <li>Make sure <strong>Erase device is NOT ticked</strong>.</li>
       <li>Click <strong>Flash!</strong>, pick the port and wait for it to finish.</li>
     </ol>
-    <h3>nRF52</h3>
+  </div>
+</div>
+
+<div class="guide-step guide-step-text" data-task="update" data-chip="nrf52">
+  <div class="guide-text">
+    <h2><span class="guide-num">2</span> Flash the update <span class="guide-chip">nRF52</span></h2>
     <ol>
-      <li>Plug the node in, open the flasher, choose your device and the <strong>same role</strong> it has now.</li>
+      <li>Plug the node into your computer.</li>
+      <li>Open <a href="https://flasher.meshcore.io/" target="_blank" rel="noopener">flasher.meshcore.io</a>, choose your device and the <strong>same role</strong> it has now.</li>
       <li>Click <strong>Enter DFU mode</strong> and pick the port.</li>
       <li><strong>Skip Erase Flash.</strong> Click <strong>Flash!</strong>, pick the port and wait.</li>
     </ol>
@@ -85,17 +124,10 @@ permalink: /wiki/flash-companion/
   </div>
 </div>
 
-<div class="guide-step guide-step-text" id="after">
+<div class="guide-step guide-step-text" data-task="update">
   <div class="guide-text">
-    <h2><span class="guide-num">4</span> After flashing</h2>
-    <p><strong>After a new install</strong>, pair it with the app and set it up for Acadiana Mesh, following <a href="{{ '/wiki/#setting-up-companion' | relative_url }}">Setting Up Your Companion</a>:</p>
-    <ul>
-      <li>Your name.</li>
-      <li>Radio: preset <strong>USA/Canada (Recommended)</strong>, then <strong>Spreading Factor 9</strong>: 910.525 MHz, BW 62.5, SF 9, CR 5.</li>
-      <li>Path hash size <strong>2 bytes</strong>.</li>
-      <li>Our channels from the <a href="{{ '/channels/' | relative_url }}">Channels</a> page.</li>
-    </ul>
-    <p><strong>After an update</strong>, check that the radio settings above are unchanged and send an advert. If your phone won't reconnect, remove the node from your phone's Bluetooth settings and pair it again from the app.</p>
+    <h2><span class="guide-num">3</span> Check it</h2>
+    <p>Reconnect in the app, check the radio settings are unchanged (910.525 MHz, BW 62.5, SF 9, CR 5) and send an advert. If your phone won't reconnect, remove the node from your phone's Bluetooth settings and pair it again from the app.</p>
   </div>
 </div>
 
@@ -109,9 +141,10 @@ permalink: /wiki/flash-companion/
     <tr><td>“Failed to open serial port”</td><td>Something else has the port: close the MeshCore app, other flasher tabs and serial monitors, then unplug and replug.</td></tr>
     <tr><td>Flash fails part way</td><td>Close the tab, unplug, power the node off and on, and try again. Still failing: put it in <a href="#dfu">flashing mode by hand</a> and flash again.</td></tr>
     <tr><td>App won't pair after flashing</td><td>Forget the node in your phone's Bluetooth settings, then connect again from the MeshCore app.</td></tr>
-    <tr><td>Contacts and name gone</td><td>The node was erased, so it has a new key. Set it up again and re-add your contacts.</td></tr>
+    <tr data-task="update"><td>Contacts and name gone</td><td>The node was erased, so it has a new key. Set it up again and re-add your contacts.</td></tr>
   </tbody>
 </table></div>
 
 <p class="guide-muted">Stuck? Ask on the <a href="{{ site.discord_url }}">Discord</a> or email <a href="mailto:info@acadianamesh.com">info@acadianamesh.com</a>. Source: the <a href="https://docs.meshcore.io/faq/" target="_blank" rel="noopener">MeshCore FAQ</a>.</p>
 </div>
+<script src="{{ '/assets/js/flash-picker.js' | relative_url }}"></script>

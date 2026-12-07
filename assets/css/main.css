@@ -1507,3 +1507,15 @@ ul { list-style: none; }
 }
 .page-content ol.dfu-steps { margin: 0; padding-left: 1.1rem; }
 .page-content ol.dfu-steps li { margin: 0 0 0.2rem; padding-left: 0.1rem; }
+/* Flashing guides: task/chip picker */
+.flash-picker { margin: 1.25rem 0 1.5rem; padding: 1rem 1.25rem; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg-card); }
+.fp-row + .fp-row { margin-top: 0.9rem; }
+.page-content .fp-q { margin: 0 0 0.5rem; font-weight: 700; color: var(--text); }
+.fp-help { font-weight: 500; font-size: 0.85rem; margin-left: 0.4rem; }
+.fp-opts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.fp-opts button { font: inherit; font-size: 0.95rem; padding: 0.55rem 1rem; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; }
+.fp-opts button:hover { border-color: var(--accent); }
+.fp-opts button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.page-content .fp-hint { margin: 0.9rem 0 0; font-size: 0.85rem; color: var(--text-muted); }
+.fp-on [hidden] { display: none !important; }
+@media (max-width: 560px) { .fp-opts button { flex: 1 1 100%; text-align: left; } }
