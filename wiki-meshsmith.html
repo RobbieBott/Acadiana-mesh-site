@@ -1,0 +1,148 @@
+---
+layout: wiki
+title: MeshSmith Boards (Photon-1W, EtherMesh-1W, PiMesh-1W)
+heading: MeshSmith Boards
+kicker: Wiki
+subtitle: How to flash and set up the MeshSmith Photon-1W, EtherMesh-1W and PiMesh-1W for Acadiana Mesh. We recommend these boards.
+description: Flashing and setup for MeshSmith Photon-1W, EtherMesh-1W and PiMesh-1W boards on Acadiana Mesh, and why we recommend them.
+permalink: /wiki/meshsmith/
+---
+<div class="guide">
+
+<p class="guide-links"><a href="{{ '/wiki/flash-repeater/' | relative_url }}">← Flash or update a repeater</a> · <a href="https://meshsmith.net/" target="_blank" rel="noopener">meshsmith.net</a> · <a href="https://shop.meshsmith.net/" target="_blank" rel="noopener">MeshSmith store</a></p>
+
+<div class="wiki-note">⭐ <strong>We recommend MeshSmith boards.</strong> They're 1-watt LoRa boards designed and hand-assembled in the USA by Matt at MeshSmith. Why we like them:
+  <ul>
+    <li><strong>Photon-1W updates over WiFi</strong> (the ESP32-C6 version), so a repeater on a pole can be updated without a ladder.</li>
+    <li><strong>Photon-1W has built-in GPS</strong> (ATGM336H), which keeps the repeater's clock in sync. It needs an active GPS antenna.</li>
+    <li><strong>The Ebyte radio module has SAW and band-pass filtering</strong>, which helps keep out-of-band noise from cell sites and other strong signals out of the receiver.</li>
+  </ul>
+</div>
+
+<ul class="guide-toc">
+  <li><a href="#photon">Photon-1W</a></li>
+  <li><a href="#ethermesh">EtherMesh-1W</a></li>
+  <li><a href="#pimesh">PiMesh-1W</a></li>
+</ul>
+
+<div class="wiki-warn">⚠️ <strong>Use MeshSmith's own flasher for these boards</strong>, <a href="https://meshsmith.net/webflasher" target="_blank" rel="noopener">meshsmith.net/webflasher</a>. They aren't in the official MeshCore flasher; MeshSmith builds MeshCore releases for its hardware. Always connect the LoRa antenna before powering any of them.</div>
+
+<div class="wiki-warn">📻 <strong>Radio settings:</strong> the flasher's “USA” preset is SF 7. We use <strong>SF 9</strong>, so choose <strong>Custom</strong>: 910.525 MHz, bandwidth 62.5, spreading factor 9, coding rate 5. Set path hash mode to <strong>2-byte</strong>.</div>
+
+<!-- ───────── Photon ───────── -->
+<h2 id="photon">Photon-1W</h2>
+<p>A compact 1 W node built around a Seeed <strong>Xiao</strong> board, either the <strong>Xiao ESP32-C6</strong> or the <strong>Xiao nRF52840</strong>. Sold as a DIY kit, a base build, or a solar kit. MeshSmith's guide: <a href="https://meshsmith.net/wiki/meshcore/photon-1w" target="_blank" rel="noopener">Photon-1W with MeshCore</a>.</p>
+
+<div class="guide-step guide-step-text">
+  <div class="guide-text">
+    <h2><span class="guide-num">1</span> Flash it</h2>
+    <ol>
+      <li>Attach the LoRa antenna (and an <strong>active</strong> GPS antenna if you want GPS), then plug the Photon into a computer with a <strong>data</strong> USB cable. Use Chrome or Edge.</li>
+      <li>Open <a href="https://meshsmith.net/webflasher" target="_blank" rel="noopener">meshsmith.net/webflasher</a>. Choose <strong>Photon-1W</strong>, firmware family <strong>MeshCore</strong>, and the MCU that's on your board: <strong>ESP32-C6</strong> or <strong>nRF52</strong>.</li>
+      <li>Pick the newest <strong>MeshSmith</strong> release, then the firmware: <strong>Repeater</strong> or <strong>Companion BLE</strong>.
+        <ul>
+          <li><strong>ESP32-C6:</strong> choose the <strong>(Full)</strong> file for a first install, <strong>(Update)</strong> to keep settings. Turn on <strong>External BT/WiFi Antenna</strong> only if your Xiao uses an external WiFi antenna.</li>
+          <li><strong>nRF52:</strong> the files are .zip; use <strong>Enter serial DFU mode</strong>, then <strong>Flash selected DFU ZIP</strong>. Or use <strong>UF2 Copy</strong>: press the Xiao's reset button twice quickly so it appears as a USB drive, and pick that drive.</li>
+        </ul>
+      </li>
+      <li>Flash, and keep the page open until it says it's finished.</li>
+    </ol>
+    <p class="guide-muted">ESP32-C6 won't connect? Hold <strong>BOOT</strong>, press and release <strong>RESET</strong>, let go of BOOT, then pick the new serial port.</p>
+  </div>
+</div>
+
+<div class="guide-step guide-step-text">
+  <div class="guide-text">
+    <h2><span class="guide-num">2</span> Set it up</h2>
+    <p><strong>Repeater:</strong> keep it plugged in. In the same MeshSmith page, open <strong>Serial terminal</strong> → <strong>Connect</strong>, then <strong>Repeater configuration</strong> → <strong>Read device</strong>. Set and apply each group:</p>
+    <ul>
+      <li><strong>Identity:</strong> a location name (<a href="{{ '/wiki/#repeater-naming' | relative_url }}">naming convention</a>), owner info, latitude and longitude.</li>
+      <li><strong>Access:</strong> a new admin password; leave guest blank.</li>
+      <li><strong>Radio:</strong> Custom, 910.525 / 62.5 / SF 9 / CR 5.</li>
+      <li><strong>Routing:</strong> repeat <strong>On</strong>, path hash mode <strong>2-byte (1)</strong>.</li>
+    </ul>
+    <p>Then <strong>Reboot</strong>, and finish in the MeshCore app like any repeater: regions (<code>us-la-lft</code> at minimum, <a href="{{ '/wiki/manage-regions/' | relative_url }}">guide</a>), Sync Clock if GPS isn't fixed yet, advert, and claim it in the <a href="{{ '/repeaters/' | relative_url }}">Repeater Directory</a>.</p>
+    <p><strong>Companion:</strong> pair it with the MeshCore app and follow <a href="{{ '/wiki/#setting-up-companion' | relative_url }}">Setting Up Your Companion</a>.</p>
+  </div>
+</div>
+
+<div class="guide-step guide-step-text">
+  <div class="guide-text">
+    <h2><span class="guide-num">3</span> Update it later</h2>
+    <ul>
+      <li><strong>Over USB:</strong> repeat step 1 with the <strong>(Update)</strong> file (ESP32-C6), or the DFU .zip without erasing (nRF52). Settings and key are kept.</li>
+      <li><strong>Over WiFi (ESP32-C6):</strong> download the <strong>Repeater (Update)</strong> .bin from the newest MeshSmith release (<strong>Download firmware</strong>). In the MeshCore app, log into the repeater as admin and send <code>start ota</code>; join its <strong>MeshCore-OTA</strong> WiFi, open <code>http://192.168.4.1/update</code> and upload the file. Same steps as <a href="{{ '/wiki/flash-repeater/?task=ota&chip=esp32' | relative_url }}">updating an ESP32 repeater over the air</a>, but with MeshSmith's file.</li>
+      <li><strong>Over Bluetooth (nRF52):</strong> <code>start ota</code>, then Nordic's DFU app with the .zip, as in <a href="{{ '/wiki/flash-repeater/?task=ota&chip=nrf52' | relative_url }}">updating an nRF52 repeater over the air</a>.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ───────── EtherMesh ───────── -->
+<h2 id="ethermesh">EtherMesh-1W</h2>
+<p>A tower-ready 1 W board on an <strong>ESP32-P4</strong> with <strong>Ethernet</strong> and optional <strong>PoE</strong>, built for fixed installs. It can run two ways. MeshSmith recommends the first, and it's how our <strong>Mire Ethermesh 1W</strong> repeater runs.</p>
+
+<h3>Option A (recommended): openHop Modem + openHop Repeater</h3>
+<p>The EtherMesh is the radio; an always-on Linux computer on the same network (a Raspberry Pi, mini PC, VM or server) runs the repeater software and reaches it over Ethernet.</p>
+<div class="guide-step guide-step-text">
+  <div class="guide-text">
+    <h2><span class="guide-num">1</span> Flash openHop Modem</h2>
+    <ol>
+      <li>Attach the antenna, connect Ethernet, and power it by USB-C or PoE (both at once is safe on the EtherMesh).</li>
+      <li>Plug it into a computer by USB. In <a href="https://meshsmith.net/webflasher" target="_blank" rel="noopener">meshsmith.net/webflasher</a> choose <strong>Ethermesh-1W</strong>, <strong>openHop Modem</strong> and <strong>ESP32-P4</strong>, then the newest release.</li>
+      <li>For a first install, or switching from other firmware, choose the full install that erases settings and confirm. Then <strong>Flash ESP32-P4 over Serial</strong>. The flasher checks the chip's silicon revision and picks the matching build.</li>
+      <li>Find its IP address in your router's DHCP list. The modem listens on TCP port <strong>5055</strong>. A DHCP reservation keeps that address from changing.</li>
+    </ol>
+  </div>
+</div>
+<div class="guide-step guide-step-text">
+  <div class="guide-text">
+    <h2><span class="guide-num">2</span> Install openHop Repeater on the Linux computer</h2>
+    <pre class="wiki-code"><code>sudo apt update &amp;&amp; sudo apt install git -y
+git clone https://github.com/openhop-dev/openhop_repeater.git
+cd openhop_repeater
+sudo bash ./manage.sh install</code></pre>
+    <p>Open <code>http://&lt;computer-IP&gt;:8000</code>. In the setup wizard choose the <strong>TCP / Ethernet modem</strong>, enter the EtherMesh's IP and port <strong>5055</strong>, then set the radio (910.525 / 62.5 / SF 9 / CR 5), the repeater's name and identity, path hash mode 2-byte, and the regions.</p>
+    <p class="guide-muted">If openHop runs in Docker, give the container a restart policy (for example <code>--restart unless-stopped</code>): restarting from the dashboard exits the process and relies on Docker to start it again.</p>
+  </div>
+</div>
+
+<h3>Option B: MeshCore repeater firmware on the board</h3>
+<div class="guide-step guide-step-text">
+  <div class="guide-text">
+    <h2><span class="guide-num">1</span> Flash MeshCore directly</h2>
+    <ol>
+      <li>In the MeshSmith flasher choose <strong>Ethermesh-1W</strong>, <strong>MeshCore</strong>, <strong>ESP32-P4</strong> and the newest MeshSmith release.</li>
+      <li>Pick <strong>Repeater (Full)</strong> for a first install, or <strong>Repeater (Update)</strong> to keep settings. (<strong>Companion Ethernet</strong> is the companion build.)</li>
+      <li><strong>Flash ESP32-P4 over Serial</strong>. It picks the build for your board's silicon revision and stops without writing if there isn't one.</li>
+      <li>Set it up in the flasher's <strong>Repeater configuration</strong>, the same as the Photon in step 2.</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ───────── PiMesh ───────── -->
+<h2 id="pimesh">PiMesh-1W</h2>
+<p>A 1 W LoRa <strong>HAT for a Raspberry Pi</strong>, with optional PoE and GPS. There's no firmware to flash on the HAT itself: the Pi runs <strong>openHop Repeater</strong>, which has a PiMesh-1W preset.</p>
+<div class="wiki-warn">⚠️ Don't power the Pi by USB while the PoE module is attached. The 30 W PoE module needs a PoE+ (802.3at) switch or injector.</div>
+<div class="guide-step guide-step-text">
+  <div class="guide-text">
+    <h2><span class="guide-num">1</span> Set up the Pi</h2>
+    <ol>
+      <li>Flash <strong>Raspberry Pi OS Trixie Lite (64-bit)</strong> to the SD card and boot the Pi with the HAT and antenna attached.</li>
+      <li>Update it and install Git:
+        <pre class="wiki-code"><code>sudo apt update &amp;&amp; sudo apt upgrade -y
+sudo apt install git -y</code></pre></li>
+      <li>Run <code>sudo raspi-config</code> and enable <strong>SPI</strong>, <strong>I2C</strong> and the <strong>serial port</strong> hardware, then <code>sudo reboot</code>.</li>
+    </ol>
+  </div>
+</div>
+<div class="guide-step guide-step-text">
+  <div class="guide-text">
+    <h2><span class="guide-num">2</span> Install openHop Repeater</h2>
+    <pre class="wiki-code"><code>git clone https://github.com/openhop-dev/openhop_repeater.git
+cd openhop_repeater &amp;&amp; sudo bash ./manage.sh install</code></pre>
+    <p>Open <code>http://&lt;Pi-IP&gt;:8000</code> and select the <strong>PiMesh-1W V2</strong> preset. Then set the radio to 910.525 / 62.5 / SF 9 / CR 5, the name and identity, path hash mode 2-byte, and the regions (<code>us-la-lft</code> at minimum).</p>
+  </div>
+</div>
+
+<p class="guide-muted">Sources: MeshSmith's product pages, wiki and web flasher (December 2026). Questions about the boards: <a href="https://meshsmith.net/contact" target="_blank" rel="noopener">MeshSmith</a>. Questions about our network: the <a href="{{ site.discord_url }}">Discord</a> or <a href="mailto:info@acadianamesh.com">info@acadianamesh.com</a>.</p>
+</div>
