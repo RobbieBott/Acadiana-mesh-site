@@ -1488,7 +1488,7 @@ ul { list-style: none; }
 /* Wiki: guide cards under the hero */
 .wiki-guides { max-width: 1200px; margin: 0 auto; padding: 0.5rem 2rem 0; }
 .wiki-guides-h { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 0.75rem; }
-.wiki-guides-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; }
+.wiki-guides-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0.9rem; }
 .wiki-guide-card { display: flex; flex-direction: column; gap: 0.35rem; padding: 1rem 1.1rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); color: var(--text-muted); text-decoration: none; font-size: 0.9rem; line-height: 1.4; transition: border-color 0.15s, transform 0.15s; }
 .wiki-guide-card strong { color: var(--text); font-size: 1rem; }
 .wiki-guide-card:hover { border-color: var(--accent); transform: translateY(-1px); }
@@ -1525,3 +1525,6 @@ ul { list-style: none; }
 .wiki-note ol { margin: 0.5rem 0; padding-left: 1.25rem; }
 .app-note::after { content: ""; display: block; clear: both; }
 .app-note .app-icon { float: left; width: 64px; height: 64px; margin: 0.15rem 0.9rem 0.4rem 0; border-radius: 14px; }
+.page-content ul.check-list { list-style: none; padding-left: 0; margin-left: 0; }
+.page-content ul.check-list li { padding-left: 1.7rem; position: relative; }
+.page-content ul.check-list li::before { content: "☐"; position: absolute; left: 0; color: var(--accent); font-size: 1.1em; line-height: 1.4; }

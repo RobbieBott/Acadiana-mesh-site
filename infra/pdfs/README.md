@@ -20,3 +20,12 @@ Screenshots were taken at a 440 px-wide viewport (800 px images). Mark coordinat
 cd infra/pdfs/regions
 python3 build.py ../../../assets/docs/MeshCore-Repeater-Regions.pdf ../../../assets/images/logo.png shots
 ```
+
+## SF7 / SF9 bridge guide → `assets/docs/Acadiana-Mesh-SF7-SF9-Bridge-Guide.pdf`
+
+Reuses the firmware builder's styles. Web version: `wiki-sf-bridge.html` (keep both in step).
+
+```
+cd infra/pdfs/bridge
+python3 build.py ../../../assets/docs/Acadiana-Mesh-SF7-SF9-Bridge-Guide.pdf ../../../assets/images/logo.png ../firmware/build.py
+```

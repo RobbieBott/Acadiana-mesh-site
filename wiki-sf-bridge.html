@@ -1,0 +1,184 @@
+---
+layout: wiki
+title: SF7 / SF9 Bridge Repeater (Keymind Cascade)
+heading: SF7 / SF9 Bridge Repeater
+kicker: Wiki
+subtitle: Set up a repeater that links our SF9 mesh with SF7 nodes on the same frequency. RAK4631, RAK WisMesh 1W Booster and Heltec V4.
+description: How to set up a Keymind Cascade bridge repeater that relays between SF9 and SF7 on 910.525 MHz, for the RAK4631, RAK WisMesh 1W Booster and Heltec V4.
+permalink: /wiki/sf-bridge/
+---
+<div class="guide">
+
+<p class="guide-links"><a href="{{ '/wiki/flash-repeater/' | relative_url }}">← Flash or update a repeater</a> · <a href="{{ '/assets/docs/Acadiana-Mesh-SF7-SF9-Bridge-Guide.pdf' | relative_url }}" download>📄 Download this guide as a PDF</a></p>
+
+<div class="table-wrap"><table>
+  <thead><tr><th>Primary radio (<code>radio</code>)</th><th>Second radio (<code>radio2</code>)</th></tr></thead>
+  <tbody><tr><td><strong>SF9</strong>: 910.525 MHz · BW 62.5 kHz · SF 9 · CR 5</td><td><strong>SF7</strong>: 910.525 MHz · BW 62.5 kHz · SF 7 · CR 5 · receive + transmit (rxtx)</td></tr></tbody>
+</table></div>
+
+<div class="wiki-note">✅ <strong>Status:</strong> the RAK 1W test unit passed configuration and the timing self-test, and end-to-end tests were reported successful. Repeat the four message tests (step 6) on every new install: an earlier configuration forwarded Public in one direction only.</div>
+
+<div class="wiki-warn">⚠️ <strong>Not stock firmware.</strong> The second-radio (<code>radio2</code>) bridge needs <strong>Keymind Cascade</strong>, a community MeshCore build from Mike Carper's firmware site. Use it only for the bridge repeater; everything else stays on the official firmware from <a href="https://flasher.meshcore.io/" target="_blank" rel="noopener">flasher.meshcore.io</a>.</div>
+
+<h2>Set up</h2>
+
+<div class="guide-step guide-step-text">
+  <div class="guide-text">
+    <h2><span class="guide-num">1</span> Get your equipment ready</h2>
+    <ul>
+      <li>A <strong>RAK4631</strong> (WisBlock / WisMesh), a <strong>RAK WisMesh 1W Booster</strong> (RAK3401 + RAK13302) or a <strong>Heltec V4</strong>, antenna attached.</li>
+      <li>A <strong>data</strong> USB cable, stable power, and a computer with <strong>Chrome or Edge</strong>.</li>
+      <li>One <strong>SF7</strong> companion and one <strong>SF9</strong> companion for the end-to-end tests.</li>
+      <li>The repeater's admin password.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="guide-step guide-step-text">
+  <div class="guide-text">
+    <h2><span class="guide-num">2</span> Install the Keymind Cascade repeater firmware</h2>
+    <p>Open <a href="https://mikecarper.github.io/meshfirmware/" target="_blank" rel="noopener">mikecarper.github.io/meshfirmware</a> and connect over USB. Set <strong>Firmware provider</strong> to <strong>Keymind Cascade</strong>, <strong>Hardware</strong> to your exact board and <strong>Role</strong> to <strong>repeater</strong>, then pick the build for your board:</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Board (Hardware list)</th><th>Build to pick</th><th>Other builds</th></tr></thead>
+      <tbody>
+        <tr><td><strong>RAK WisBlock / WisMesh (RAK 4631)</strong></td><td><strong>Repeater / Unified – Reduced optional sensors + LoRa OTA</strong> (marked “PICK THIS”)</td><td>Unified – Full: for extra sensors. RAK_4631_repeater_gps_power (Reduced or Full): only if you know your board needs that variant. Ethernet: only with a RAK Ethernet module.</td></tr>
+        <tr><td><strong>RAK WisMesh 1W Booster (3401 + 13302)</strong></td><td><strong>Repeater / Unified – Reduced optional sensors + LoRa OTA</strong> (marked “PICK THIS”)</td><td>Unified – Full: for extra sensors. RAK_3401_repeater_bridge_rs232_serial1: only for a wired RS232 / Serial1 bridge, not this setup.</td></tr>
+        <tr><td><strong>Heltec v4</strong></td><td><strong>Repeater / heltec_v4_repeater-full-usb-wifi-ota</strong></td><td>heltec_v4_expansionkit…: V4 with the Expansion Kit. heltec_v4_tft…: the TFT-screen V4. …espnow_txsync_lab…: experimental, don't use.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="guide-muted">Pick the exact board: a RAK 1W Booster is not a RAK4631, and the other way round. On RAK boards, Unified – Reduced is the simplest choice, not a requirement for bridging; choose Full if optional sensors you plan to use need its drivers (temperature/humidity AHTx0 and SHT, BME280/BMP, BME680, MLX90614, VL53L0X are Full-only; power monitors and GPS depend on the build and wiring). Heltec V4 builds come in one (Full) profile. On a unit that's already set up, use an update that doesn't erase, then check its identity and settings afterwards.</p>
+  </div>
+</div>
+
+<h2>Configure and verify</h2>
+
+<div class="guide-step guide-step-text">
+  <div class="guide-text">
+    <h2><span class="guide-num">3</span> Open the serial console</h2>
+    <p>Use the flasher site's USB <strong>Serial console</strong> for the first setup (recommended). The repeater's admin <strong>Command Line</strong> in the MeshCore app also works, but changing the primary radio settings can drop that remote link.</p>
+  </div>
+</div>
+
+<div class="guide-step guide-step-text">
+  <div class="guide-text">
+    <h2><span class="guide-num">4</span> Send these commands, in order</h2>
+    <p>One line at a time; wait for each reply before sending the next. Note the comma before <code>rxtx</code>.</p>
+    <pre class="wiki-code"><code>set radio 910.525,62.5,9,5
+set radio2 910.525,62.5,7,5,rxtx
+set radio2.cross on
+set repeat on</code></pre>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Command</th><th>Reply you should see</th></tr></thead>
+      <tbody>
+        <tr><td><code>set radio</code></td><td>OK - applying in 2s</td></tr>
+        <tr><td><code>set radio2</code></td><td>OK - radio2 rxtx; initial preamble=512; an overlap warning; timing self-test pending</td></tr>
+        <tr><td><code>set radio2.cross on</code></td><td>OK</td></tr>
+        <tr><td><code>set repeat on</code></td><td>OK - repeat is now ON</td></tr>
+      </tbody>
+    </table></div>
+    <div class="wiki-warn">⚠️ <strong>Keep both radios on 910.525 MHz.</strong> The firmware may warn that radio2 overlaps radio1 and suggest another frequency. <strong>Don't change it</strong>: radio2 has to stay on 910.525 MHz to hear existing SF7 devices. The tested same-frequency setup passed its timing self-test.</div>
+  </div>
+</div>
+
+<div class="guide-step guide-step-text">
+  <div class="guide-text">
+    <h2><span class="guide-num">5</span> Check every setting</h2>
+    <pre class="wiki-code"><code>get radio
+get radio2
+get radio2.cross
+get repeat
+get radio2.status
+get radio2.timing</code></pre>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Command</th><th>What you should see</th></tr></thead>
+      <tbody>
+        <tr><td><code>get radio</code></td><td>910.525…,62.5,9,5 (primary on SF9). Extra decimal places are normal.</td></tr>
+        <tr><td><code>get radio2</code></td><td>910.525,62.500,7,5,rxtx,40 (auto), with the overlap warning.</td></tr>
+        <tr><td><code>get radio2.cross</code></td><td>on</td></tr>
+        <tr><td><code>get repeat</code></td><td>on</td></tr>
+        <tr><td><code>get radio2.status</code></td><td>rxtx, errors=0, test=4/4,4/4 ready (after the self-test).</td></tr>
+        <tr><td><code>get radio2.timing</code></td><td>need=32,40; test=4/4,4/4 ready. Timings vary by board.</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>Wait for the timing self-test.</strong> The first reply may say preamble=512 and wait=120s; let it finish before reading the result. A radio2 preamble of 40, shown as <strong>40 (auto)</strong>, is normal.</p>
+    <p>Example from a passing unit (December 8):</p>
+    <pre class="wiki-code"><code>get radio2.status  -&gt; rxtx; RX=2,0 TX=2,0 ... errors=0 max=489us
+                      preamble=32,40; test=4/4,4/4 ready budget=538us
+get radio2.timing  -&gt; chirps=4.60,45.07; need=32,40; switch=538us
+                      loop=0us; test=4/4,4/4 ready</code></pre>
+    <p class="guide-muted">Those counters and timings are a sample, not targets. What matters: <strong>ready</strong>, the expected radio settings, cross and repeat <strong>on</strong>, and errors that don't keep rising.</p>
+  </div>
+</div>
+
+<h2>Test and troubleshoot</h2>
+
+<div class="guide-step guide-step-text">
+  <div class="guide-text">
+    <h2><span class="guide-num">6</span> Confirm both directions</h2>
+    <p>Use an SF7 and an SF9 companion with the right channel and scope. Where you can, keep them out of direct range of each other so you know the bridge relayed the message.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Test</th><th>Send from</th><th>Expect at the other end</th></tr></thead>
+      <tbody>
+        <tr><td>A · Direct message</td><td>SF7</td><td>SF9 receives it; the receipt comes back</td></tr>
+        <tr><td>B · Direct message</td><td>SF9</td><td>SF7 receives it; the receipt comes back</td></tr>
+        <tr><td>C · Public</td><td>SF7</td><td>SF9 receives that exact Public message</td></tr>
+        <tr><td>D · Public</td><td>SF9</td><td>SF7 receives that exact Public message</td></tr>
+      </tbody>
+    </table></div>
+    <p class="guide-muted">Tick each test only after you've seen it yourself. Direct messages with receipts don't prove Public floods cross, and the sender's “heard repeats” isn't proof either, because the rebroadcast happens on the other spreading factor.</p>
+  </div>
+</div>
+
+<div class="guide-step guide-step-text">
+  <div class="guide-text">
+    <h2><span class="guide-num">7</span> If one direction fails</h2>
+    <p>At a quiet time, read the counters, send exactly one unique message, then read them again:</p>
+    <pre class="wiki-code"><code>get radio2.status
+[send one unique SF9 Public message]
+get radio2.status</code></pre>
+    <div class="table-wrap"><table>
+      <thead><tr><th>What you see</th><th>Look at next</th></tr></thead>
+      <tbody>
+        <tr><td>SF9 RX doesn't rise</td><td>Primary SF9 radio settings, link quality, preamble / scan timing.</td></tr>
+        <tr><td>SF9 RX rises, SF7 TX doesn't</td><td>Hop limit, flood rules, region / scope, duplicate handling.</td></tr>
+        <tr><td>SF9 RX and SF7 TX both rise</td><td>The destination's channel / scope and reception. Counters include other traffic.</td></tr>
+        <tr><td>Switch errors keep rising</td><td>Power, timing, firmware and the radio hardware.</td></tr>
+      </tbody>
+    </table></div>
+    <p>Read-only commands that help:</p>
+    <pre class="wiki-code"><code>get flood.filter
+get fr.2
+get fr.3
+region
+region get *
+get flood.max
+get flood.moderation</code></pre>
+    <p class="guide-muted">Don't delete flood filters blindly: a rule for #wardriving, for example, doesn't affect ordinary Public traffic.</p>
+  </div>
+</div>
+
+<div class="guide-step guide-step-text">
+  <div class="guide-text">
+    <h2><span class="guide-num">8</span> Deployment checklist</h2>
+    <ul class="check-list">
+      <li>Exact board and the right Keymind Cascade repeater build confirmed</li>
+      <li>SF9 (<code>radio</code>) and SF7 (<code>radio2</code>) settings confirmed, both on 910.525 MHz</li>
+      <li><code>radio2.cross</code> and <code>repeat</code> both <strong>on</strong></li>
+      <li>Timing self-test shows <strong>ready</strong></li>
+      <li>Switch errors not rising</li>
+      <li>Direct messages tested SF7 → SF9 and SF9 → SF7</li>
+      <li>Public tested in both directions</li>
+      <li>Antenna, stable power and admin access confirmed</li>
+      <li>Regions set, <code>us-la-lft</code> at minimum (<a href="{{ '/wiki/manage-regions/' | relative_url }}">Add regions</a>)</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Links</h2>
+<ul>
+  <li>Keymind Cascade firmware and USB flasher: <a href="https://mikecarper.github.io/meshfirmware/" target="_blank" rel="noopener">mikecarper.github.io/meshfirmware</a></li>
+  <li>Firmware file picker: <a href="https://mikecarper.github.io/MeshCore/firmware_picker/" target="_blank" rel="noopener">mikecarper.github.io/MeshCore/firmware_picker</a></li>
+  <li>RAK 1W BME280 telemetry discussion: <a href="https://github.com/meshcore-dev/MeshCore/issues/2902" target="_blank" rel="noopener">MeshCore issue #2902</a></li>
+</ul>
+<p class="guide-muted">Questions? Ask on the <a href="{{ site.discord_url }}">Discord</a> or email <a href="mailto:info@acadianamesh.com">info@acadianamesh.com</a>.</p>
+</div>
